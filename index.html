@@ -259,550 +259,413 @@
             <span id="best-seller-ui-pill" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full theme-accent-badge border truncate max-w-[210px]"></span>
           </div>
         </div>
-        <button id="header-cart-btn" type="button" onclick="openCartDrawer(getActiveCartPos())" title="Open Cart"
-          class="relative w-10 h-10 rounded-2xl bg-white hover:bg-pink-50 active:scale-95 text-slate-600 border border-pink-200/80 flex items-center justify-center shadow-xs shrink-0 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-          </svg>
-          <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center ring-2 ring-[#FDF2F8]">0</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2">
-        <button type="button" onclick="openBarcodeScanner('pos')"
-          class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 active:scale-95 text-slate-900 border border-slate-200 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5"
-          title="Scan Barcode">
-          <svg class="w-4 h-4 text-brand-purple shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" />
-            <path stroke-linecap="round" d="M7 7v10M10 7v10M13 7v10M17 7v10" />
-          </svg>
-          <span>Scan</span>
-        </button>
-        <button id="header-add-btn" type="button" onclick="openEditorModal(currentTab === 'softdrinks' ? 'softdrinks' : currentTab === 'cigarettes' ? 'cigarettes' : 'store')"
-          class="theme-accent-btn min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-2 rounded-xl active:scale-95 text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center justify-center gap-1">
-          <span>+</span>
-          <span class="truncate">Add Product</span>
-        </button>
-        <button type="button" onclick="openExpenseModal()"
-          class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 active:scale-95 text-rose-600 border border-rose-200 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1">
-          <span>-</span>
-          <span>Expense</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="header-bell-btn" type="button" onclick="openStockBellModal()" title="Out of Stock & Low Stock Alerts"
+            class="relative w-10 h-10 rounded-2xl bg-white hover:bg-amber-50 active:scale-95 text-slate-600 border border-pink-200/80 flex items-center justify-center shadow-xs shrink-0 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="header-bell-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black flex items-center justify-center ring-2 ring-[#FDF2F8]">0</span>
+          </button>
+          <button id="header-cart-btn" type="button" onclick="openCartDrawer(getActiveCartPos())" title="Open Cart"
+            class="relative w-10 h-10 rounded-2xl bg-white hover:bg-pink-50 active:scale-95 text-slate-600 border border-pink-200/80 flex items-center justify-center shadow-xs shrink-0 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center ring-2 ring-[#FDF2F8]">0</span>
+          </button>
+        </div>
       </div>
     </header>
 
+    <!-- TOAST BANNER -->
+    <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none">
+      <div id="toast-inner" class="rounded-2xl px-4 py-2.5 text-xs font-extrabold shadow-float bg-slate-900 text-white text-center"></div>
+    </div>
+
     <!-- MAIN CONTENT -->
-    <main class="flex-1 px-4 md:px-6 pt-3 md:pt-5 space-y-4 md:space-y-5">
+    <main class="flex-1 px-4 md:px-6 pt-3 pb-6 space-y-4">
 
       <!-- TAB 1: STORE POS -->
       <section id="tab-store" class="space-y-3.5">
         <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-purple-200">
-                Store Counter
-              </span>
-              <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                <span id="store-sales-banner" class="text-2xl font-black tracking-tight">₱0.00</span>
-                <span class="text-xs font-semibold text-slate-300">Daily Sales</span>
-              </div>
-              <p class="text-xs font-semibold text-emerald-300 mt-0.5">
-                Daily Profit: <span id="store-profit-banner">₱0.00</span>
-              </p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Store Daily Sales</p>
+              <p id="store-sales-banner" class="text-xl font-black mt-0.5">₱0.00</p>
             </div>
             <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Amount</p>
-              <p id="total-amount-store" class="text-sm font-black text-teal-300">₱0.00</p>
-              <div class="mt-1.5 bg-white/10 rounded-xl px-2.5 py-1 text-[10px] leading-tight">
-                <p class="text-slate-300 font-semibold">Cost: <span id="store-orig-total" class="font-black text-white">₱0.00</span></p>
-                <p class="text-emerald-300 font-semibold">Retail: <span id="store-sell-total" class="font-black text-emerald-200">₱0.00</span></p>
-              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
+              <p id="store-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Weekly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="store-weekly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="store-weekly-profit">₱0.00</span></span></p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Total Amount</p>
+              <p id="total-amount-store" class="text-xs font-black">₱0.00</p>
             </div>
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Monthly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="store-monthly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="store-monthly-profit">₱0.00</span></span></p>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Weekly Sales</p>
+              <p id="store-weekly-sales" class="text-xs font-black">₱0.00</p>
             </div>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Monthly Net</p>
+              <p id="store-monthly-sales" class="text-xs font-black">₱0.00</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 pt-1 border-t border-white/10">
+            <span>Capital Value: <strong id="store-orig-total" class="text-white">₱0.00</strong></span>
+            <span>Retail Value: <strong id="store-sell-total" class="text-emerald-300">₱0.00</strong></span>
           </div>
         </div>
 
-        <div id="store-out-of-stock-alert" onclick="openLowStockModal('store', 'out')" role="button" tabindex="0"
-          class="hidden cursor-pointer bg-rose-50 hover:bg-rose-100/80 active:scale-99 border border-rose-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-          <p id="store-out-of-stock-text" class="text-xs font-extrabold text-rose-900"></p>
-          <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 shrink-0">View All</span>
+        <div class="flex items-center gap-2">
+          <input id="store-search" type="search" oninput="renderStoreCatalog()" placeholder="Search store products or barcode..."
+            class="flex-1 rounded-2xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+          <button type="button" onclick="openBarcodeScanner('pos')" title="Scan Barcode"
+            class="px-3 py-2.5 rounded-2xl bg-white border border-pink-200/80 text-slate-700 text-xs font-extrabold shrink-0">
+            Scan
+          </button>
+          <button type="button" onclick="openEditorModal('store')"
+            class="px-3.5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">
+            + Item
+          </button>
         </div>
 
-        <div id="store-low-stock-alert" onclick="openLowStockModal('store', 'low')" role="button" tabindex="0"
-          class="hidden cursor-pointer bg-amber-50 hover:bg-amber-100/80 active:scale-99 border border-amber-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-          <p id="store-low-stock-text" class="text-xs font-extrabold text-amber-900"></p>
-          <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 shrink-0">View All</span>
-        </div>
-
-        <div class="space-y-2.5">
-          <div class="relative">
-            <input id="store-search" type="search" oninput="renderStoreCatalog()" placeholder="Search store items (rice, noodles, soap...)"
-              class="w-full bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 border border-slate-200/80 focus:outline-none focus:border-brand-purple shadow-xs" />
-          </div>
-          <div id="store-categories" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-        </div>
-
-        <div id="store-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4"></div>
+        <div id="store-category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="store-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- TAB 2: SOFTDRINKS POS -->
       <section id="tab-softdrinks" class="hidden space-y-3.5">
         <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-400/20 text-teal-200">
-                Softdrinks Counter
-              </span>
-              <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                <span id="softdrinks-sales-banner" class="text-2xl font-black tracking-tight">₱0.00</span>
-                <span class="text-xs font-semibold text-slate-300">Daily Sales</span>
-              </div>
-              <p class="text-xs font-semibold text-emerald-300 mt-0.5">
-                Daily Profit: <span id="softdrinks-profit-banner">₱0.00</span>
-              </p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Softdrinks Daily Sales</p>
+              <p id="softdrinks-sales-banner" class="text-xl font-black mt-0.5">₱0.00</p>
             </div>
             <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Amount</p>
-              <p id="total-amount-softdrinks" class="text-sm font-black text-teal-300">₱0.00</p>
-              <div class="mt-1.5 bg-white/10 rounded-xl px-2.5 py-1 text-[10px] leading-tight">
-                <p class="text-slate-300 font-semibold">Cost: <span id="softdrinks-orig-total" class="font-black text-white">₱0.00</span></p>
-                <p class="text-emerald-300 font-semibold">Retail: <span id="softdrinks-sell-total" class="font-black text-emerald-200">₱0.00</span></p>
-              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
+              <p id="softdrinks-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Weekly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="softdrinks-weekly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="softdrinks-weekly-profit">₱0.00</span></span></p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Total Amount</p>
+              <p id="total-amount-softdrinks" class="text-xs font-black">₱0.00</p>
             </div>
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Monthly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="softdrinks-monthly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="softdrinks-monthly-profit">₱0.00</span></span></p>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Weekly Sales</p>
+              <p id="softdrinks-weekly-sales" class="text-xs font-black">₱0.00</p>
             </div>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Monthly Net</p>
+              <p id="softdrinks-monthly-sales" class="text-xs font-black">₱0.00</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 pt-1 border-t border-white/10">
+            <span>Capital Value: <strong id="softdrinks-orig-total" class="text-white">₱0.00</strong></span>
+            <span>Retail Value: <strong id="softdrinks-sell-total" class="text-emerald-300">₱0.00</strong></span>
           </div>
         </div>
 
-        <div id="softdrinks-out-of-stock-alert" onclick="openLowStockModal('softdrinks', 'out')" role="button" tabindex="0"
-          class="hidden cursor-pointer bg-rose-50 hover:bg-rose-100/80 active:scale-99 border border-rose-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-          <p id="softdrinks-out-of-stock-text" class="text-xs font-extrabold text-rose-900"></p>
-          <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 shrink-0">View All</span>
+        <div class="flex items-center gap-2">
+          <input id="softdrinks-search" type="search" oninput="renderSoftdrinksCatalog()" placeholder="Search softdrinks..."
+            class="flex-1 rounded-2xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+          <button type="button" onclick="openEditorModal('softdrinks')"
+            class="px-3.5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">
+            + Drink
+          </button>
         </div>
 
-        <div id="softdrinks-low-stock-alert" onclick="openLowStockModal('softdrinks', 'low')" role="button" tabindex="0"
-          class="hidden cursor-pointer bg-amber-50 hover:bg-amber-100/80 active:scale-99 border border-amber-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-          <p id="softdrinks-low-stock-text" class="text-xs font-extrabold text-amber-900"></p>
-          <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 shrink-0">View All</span>
-        </div>
-
-        <div class="relative">
-          <input id="softdrinks-search" type="search" oninput="renderSoftdrinksCatalog()" placeholder="Search softdrinks (Coke, Sprite, Royal...)"
-            class="w-full bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 border border-slate-200/80 focus:outline-none focus:border-brand-purple shadow-xs" />
-        </div>
-
-        <div id="softdrinks-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4"></div>
+        <div id="softdrinks-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- TAB 3: CIGARETTES POS -->
       <section id="tab-cigarettes" class="hidden space-y-3.5">
         <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">
-                Cigarettes Counter
-              </span>
-              <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                <span id="cigarettes-sales-banner" class="text-2xl font-black tracking-tight">₱0.00</span>
-                <span class="text-xs font-semibold text-slate-300">Daily Sales</span>
-              </div>
-              <p class="text-xs font-semibold text-emerald-300 mt-0.5">
-                Daily Profit: <span id="cigarettes-profit-banner">₱0.00</span>
-              </p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Cigarettes Daily Sales</p>
+              <p id="cigarettes-sales-banner" class="text-xl font-black mt-0.5">₱0.00</p>
             </div>
             <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Amount</p>
-              <p id="total-amount-cigarettes" class="text-sm font-black text-teal-300">₱0.00</p>
-              <div class="mt-1.5 bg-white/10 rounded-xl px-2.5 py-1 text-[10px] leading-tight">
-                <p class="text-slate-300 font-semibold">Cost: <span id="cigarettes-orig-total" class="font-black text-white">₱0.00</span></p>
-                <p class="text-emerald-300 font-semibold">Retail: <span id="cigarettes-sell-total" class="font-black text-emerald-200">₱0.00</span></p>
-              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
+              <p id="cigarettes-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Weekly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="cigarettes-weekly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="cigarettes-weekly-profit">₱0.00</span></span></p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Total Amount</p>
+              <p id="total-amount-cigarettes" class="text-xs font-black">₱0.00</p>
             </div>
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Monthly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="cigarettes-monthly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="cigarettes-monthly-profit">₱0.00</span></span></p>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Weekly Sales</p>
+              <p id="cigarettes-weekly-sales" class="text-xs font-black">₱0.00</p>
             </div>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Monthly Net</p>
+              <p id="cigarettes-monthly-sales" class="text-xs font-black">₱0.00</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 pt-1 border-t border-white/10">
+            <span>Capital Value: <strong id="cigarettes-orig-total" class="text-white">₱0.00</strong></span>
+            <span>Retail Value: <strong id="cigarettes-sell-total" class="text-emerald-300">₱0.00</strong></span>
           </div>
         </div>
 
-        <div id="cigarettes-out-of-stock-alert" onclick="openLowStockModal('cigarettes', 'out')" role="button" tabindex="0"
-          class="hidden cursor-pointer bg-rose-50 hover:bg-rose-100/80 active:scale-99 border border-rose-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-          <p id="cigarettes-out-of-stock-text" class="text-xs font-extrabold text-rose-900"></p>
-          <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 shrink-0">View All</span>
+        <div class="flex items-center gap-2">
+          <input id="cigarettes-search" type="search" oninput="renderCigarettesCatalog()" placeholder="Search cigarettes / yosi..."
+            class="flex-1 rounded-2xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+          <button type="button" onclick="openEditorModal('cigarettes')"
+            class="px-3.5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">
+            + Yosi
+          </button>
         </div>
 
-        <div id="cigarettes-low-stock-alert" onclick="openLowStockModal('cigarettes', 'low')" role="button" tabindex="0"
-          class="hidden cursor-pointer bg-amber-50 hover:bg-amber-100/80 active:scale-99 border border-amber-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
-          <p id="cigarettes-low-stock-text" class="text-xs font-extrabold text-amber-900"></p>
-          <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 shrink-0">View All</span>
-        </div>
-
-        <div class="relative">
-          <input id="cigarettes-search" type="search" oninput="renderCigarettesCatalog()" placeholder="Search yosi / sticks / packs..."
-            class="w-full bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 border border-slate-200/80 focus:outline-none focus:border-brand-purple shadow-xs" />
-        </div>
-
-        <div id="cigarettes-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4"></div>
+        <div id="cigarettes-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- TAB 4: GCASH & E-LOAD -->
-      <section id="tab-gcash" class="hidden w-full space-y-4">
-        <div class="bg-brand-dark text-white rounded-3xl p-4 md:p-6 shadow-card space-y-3">
-          <div class="flex items-start justify-between gap-2">
+      <section id="tab-gcash" class="hidden space-y-3.5">
+        <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200">
-                GCash &amp; E-Load
-              </span>
-              <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                <span id="gcash-sales-banner" class="text-2xl md:text-3xl font-black tracking-tight">₱0.00</span>
-                <span class="text-xs font-semibold text-slate-300">Daily Profit</span>
-              </div>
-              <p class="text-xs font-semibold text-emerald-300 mt-0.5">
-                Daily Fee Earned: <span id="gcash-profit-banner">₱0.00</span>
-              </p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300">GCash Wallet Capital</p>
+              <p id="gcash-puhunan-banner" class="text-xl font-black mt-0.5">₱0.00</p>
             </div>
             <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Amount</p>
-              <p id="total-amount-gcash" class="text-sm md:text-base font-black text-teal-300">₱0.00</p>
-              <div class="mt-1.5 bg-white/10 rounded-xl px-2.5 py-1 text-[10px] md:text-xs leading-tight">
-                <p class="text-sky-200 font-semibold">Capital: <span id="gcash-puhunan-banner" class="font-black text-white">₱0.00</span></p>
-              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Today's Fee Profit</p>
+              <p id="gcash-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2 md:gap-4 pt-2 border-t border-white/10 text-[11px] md:text-xs">
-            <div class="bg-white/5 rounded-2xl px-3 py-2.5">
-              <p class="text-slate-400 font-semibold">Weekly Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="gcash-weekly-sales">₱0.00</span> <span class="text-emerald-300">/ Fee <span id="gcash-weekly-profit">₱0.00</span></span></p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Cash Out (Mo)</p>
+              <p id="gcash-cash-out-total" class="text-xs font-black">₱0.00</p>
             </div>
-            <div class="bg-white/5 rounded-2xl px-3 py-2.5">
-              <p class="text-slate-400 font-semibold">Monthly Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="gcash-monthly-sales">₱0.00</span> <span class="text-emerald-300">/ Fee <span id="gcash-monthly-profit">₱0.00</span></span></p>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Cash In (Mo)</p>
+              <p id="gcash-cash-in-total" class="text-xs font-black">₱0.00</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">E-Load (Mo)</p>
+              <p id="gcash-eload-total" class="text-xs font-black">₱0.00</p>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-          <div class="md:col-span-5 bg-white rounded-3xl p-4 md:p-5 shadow-card border border-slate-100 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2 flex-wrap text-xs font-extrabold mb-1">
-                  <span class="text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">
-                    Cash Out: <span id="gcash-cash-out-total" class="font-black">₱0.00</span>
-                  </span>
-                  <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                    Cash In: <span id="gcash-cash-in-total" class="font-black">₱0.00</span>
-                  </span>
-                  <span class="text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
-                    E-Load: <span id="gcash-eload-total" class="font-black">₱0.00</span>
-                  </span>
-                </div>
-                <h2 class="text-sm font-black text-slate-900">GCash Capital</h2>
-                <p class="text-xs font-semibold text-slate-500 mt-0.5">Current: <span id="gcash-puhunan-display" class="font-black text-sky-700">₱0.00</span></p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="gcash-puhunan-input" type="number" step="0.01" min="0" placeholder="Capital (₱)"
-                class="min-w-0 flex-1 min-h-[44px] rounded-xl border border-slate-200 px-3 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-              <button type="button" onclick="setGcashPuhunan()"
-                class="min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-extrabold transition shrink-0">
-                Set
-              </button>
-              <button type="button" onclick="addGcashPuhunan()"
-                class="min-h-[44px] px-4 py-2.5 rounded-xl bg-brand-purple hover:bg-brand-purpleDark active:scale-95 text-white text-xs sm:text-sm font-extrabold transition shrink-0">
-                + Add
-              </button>
-            </div>
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-700">GCash / E-Load Transaction</h3>
+            <span class="text-[11px] font-bold text-slate-500">Bal: <strong id="gcash-puhunan-display" class="text-slate-900">₱0.00</strong></span>
           </div>
-
-          <div class="md:col-span-7 bg-white rounded-3xl p-4 md:p-5 shadow-card border border-slate-100 space-y-3">
-            <h2 class="text-sm font-black text-slate-900">Record GCash / E-Load Transaction</h2>
-
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" id="gcash-type-cash_in" onclick="setGcashType('cash_in')"
-                class="gcash-type-btn min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-purple text-white transition">
-                Cash In
-              </button>
-              <button type="button" id="gcash-type-cash_out" onclick="setGcashType('cash_out')"
-                class="gcash-type-btn min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition">
-                Cash Out
-              </button>
-              <button type="button" id="gcash-type-eload" onclick="setGcashType('eload')"
-                class="gcash-type-btn min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition">
-                E-Load
-              </button>
-            </div>
-
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="gcash-type-cash_in" onclick="setGcashType('cash_in')" class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-purple text-white transition">Cash In</button>
+            <button type="button" id="gcash-type-cash_out" onclick="setGcashType('cash_out')" class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition">Cash Out</button>
+            <button type="button" id="gcash-type-eload" onclick="setGcashType('eload')" class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition">E-Load</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="setGcashAmount(100)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱100</button>
+            <button type="button" onclick="setGcashAmount(300)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱300</button>
+            <button type="button" onclick="setGcashAmount(500)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱500</button>
+            <button type="button" onclick="setGcashAmount(1000)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱1,000</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Amount (₱)</label>
-              <input id="gcash-amount" type="number" step="0.01" min="1" oninput="autoSuggestGcashFee()" placeholder="0.00"
-                class="w-full min-h-[44px] rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-              <div class="grid grid-cols-4 sm:flex items-center gap-1.5 sm:gap-2 mt-2 flex-wrap">
-                <button type="button" onclick="setGcashAmount(100)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-extrabold text-slate-700">₱100</button>
-                <button type="button" onclick="setGcashAmount(200)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-extrabold text-slate-700">₱200</button>
-                <button type="button" onclick="setGcashAmount(500)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-extrabold text-slate-700">₱500</button>
-                <button type="button" onclick="setGcashAmount(1000)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-extrabold text-slate-700">₱1,000</button>
-              </div>
+              <input id="gcash-amount" type="number" step="0.01" oninput="autoSuggestGcashFee()" placeholder="0.00"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
             </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Service Fee (₱)</label>
+              <input id="gcash-fee" type="number" step="0.01" placeholder="10.00"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 font-bold text-emerald-700 focus:outline-none focus:border-brand-purple" />
+            </div>
+          </div>
+          <input id="gcash-note" type="text" placeholder="Customer name or mobile # (optional)"
+            class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+          <button type="button" onclick="recordGcashTransaction()"
+            class="w-full py-3 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-xs sm:text-sm font-black shadow-card">
+            Record GCash / E-Load
+          </button>
+        </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Service Fee / Kita (₱)</label>
-                <input id="gcash-fee" type="number" step="0.01" min="0" placeholder="10.00"
-                  class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Reference / Mobile</label>
-                <input id="gcash-note" type="text" placeholder="Optional note"
-                  class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" onclick="recordGcashTransaction()"
-                class="flex-1 min-h-[46px] py-3 px-4 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark active:scale-95 text-white text-xs sm:text-sm font-black shadow-sm transition">
-                Record GCash Entry
-              </button>
-              <button type="button" onclick="clearGcashForm()"
-                class="min-h-[46px] px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs sm:text-sm font-extrabold transition">
-                Clear
-              </button>
-            </div>
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Manage GCash Capital / Puhunan</h4>
+          <div class="flex items-center gap-2">
+            <input id="gcash-puhunan-input" type="number" step="0.01" placeholder="Enter amount..."
+              class="flex-1 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <button type="button" onclick="addGcashPuhunan()" class="px-3 py-2 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold">+ Add</button>
+            <button type="button" onclick="setGcashPuhunan()" class="px-3 py-2 rounded-2xl bg-slate-800 text-white text-xs font-extrabold">Set</button>
           </div>
         </div>
       </section>
 
       <!-- TAB 5: UTANG TRACKER -->
       <section id="tab-utang" class="hidden space-y-3.5">
-        <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">
-                Utang / Credit List
-              </span>
-              <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                <span id="utang-unpaid-banner" class="text-2xl font-black tracking-tight text-amber-300">₱0.00</span>
-                <span class="text-xs font-semibold text-slate-300">Unpaid Utang</span>
-              </div>
-              <p class="text-xs font-semibold text-emerald-300 mt-0.5">
-                Paid Credit: <span id="utang-paid-banner">₱0.00</span>
-              </p>
-            </div>
-            <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Accounts</p>
-              <p id="utang-count-banner" class="text-sm font-black text-white">0</p>
-            </div>
+        <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card grid grid-cols-3 gap-2 text-center">
+          <div>
+            <p class="text-[10px] font-bold uppercase text-amber-300">Unpaid Total</p>
+            <p id="utang-unpaid-banner" class="text-sm font-black text-amber-300 mt-0.5">₱0.00</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase text-emerald-300">Total Paid</p>
+            <p id="utang-paid-banner" class="text-sm font-black text-emerald-300 mt-0.5">₱0.00</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase text-slate-300">Customers</p>
+            <p id="utang-count-banner" class="text-sm font-black mt-0.5">0</p>
           </div>
         </div>
 
-        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-3">
-          <h2 class="text-sm font-black text-slate-900">Record Utang (Manual / Customer)</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Customer Name</label>
-              <input id="utang-customer-input" type="text" placeholder="e.g. Ate Maria"
-                class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Items / Note</label>
-              <input id="utang-note-input" type="text" placeholder="e.g. Bigas, Sardinas"
-                class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Amount (₱)</label>
-              <input id="utang-amount-input" type="number" step="0.01" min="1" placeholder="0.00"
-                class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            </div>
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-700">+ Add Customer Utang</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="utang-customer-input" type="text" placeholder="Customer name..."
+              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <input id="utang-amount-input" type="number" step="0.01" placeholder="Amount (₱)"
+              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
           </div>
-          <button type="button" onclick="addManualUtang()"
-            class="w-full min-h-[44px] py-2.5 px-4 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark active:scale-95 text-white text-xs sm:text-sm font-black shadow-sm transition">
-            + Add Utang Record
-          </button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="utang-search" type="search" oninput="renderUtangTab()" placeholder="Search customer name or item..."
-            class="flex-1 min-h-[44px] bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 border border-slate-200/80 focus:outline-none focus:border-brand-purple" />
-          <div class="grid grid-cols-3 sm:flex items-center gap-1.5">
-            <button type="button" id="utang-filter-unpaid" onclick="setUtangFilter('unpaid')"
-              class="min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-brand-purple text-white transition">Unpaid</button>
-            <button type="button" id="utang-filter-paid" onclick="setUtangFilter('paid')"
-              class="min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 transition">Paid</button>
-            <button type="button" id="utang-filter-all" onclick="setUtangFilter('all')"
-              class="min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 transition">All</button>
+          <div class="flex items-center gap-2">
+            <input id="utang-note-input" type="text" placeholder="Items / note (e.g. 2x Pancit Canton, Coke)"
+              class="flex-1 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <button type="button" onclick="addManualUtang()" class="px-4 py-2 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">Save</button>
           </div>
         </div>
 
-        <div id="utang-list" class="space-y-2.5 md:grid md:grid-cols-2 md:gap-3 md:space-y-0"></div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="utang-filter-unpaid" onclick="setUtangFilter('unpaid')" class="min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-brand-purple text-white transition">Unpaid</button>
+            <button type="button" id="utang-filter-paid" onclick="setUtangFilter('paid')" class="min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 transition">Paid</button>
+            <button type="button" id="utang-filter-all" onclick="setUtangFilter('all')" class="min-h-[40px] px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 transition">All</button>
+          </div>
+          <input id="utang-search" type="search" oninput="renderUtangTab()" placeholder="Search customer..."
+            class="flex-1 min-w-[140px] rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+        </div>
+
+        <div id="utang-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </section>
 
       <!-- TAB 6: REPORTS & LEDGER -->
-      <section id="tab-reports" class="hidden space-y-3.5">
+      <section id="tab-reports" class="hidden space-y-4">
         <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-400/20 text-purple-200">
-                Reports &amp; Ledger
-              </span>
-              <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                <span id="rep-gross-sales" class="text-2xl font-black tracking-tight">₱0.00</span>
-                <span class="text-xs font-semibold text-slate-300">Daily Gross Sales</span>
-              </div>
-              <p class="text-xs font-semibold text-emerald-300 mt-0.5">
-                Daily Profit: <span id="rep-gross-profit">₱0.00</span> • Expenses: <span id="rep-total-expenses" class="text-rose-300">₱0.00</span>
-              </p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Today's Gross Sales</p>
+              <p id="rep-gross-sales" class="text-xl font-black mt-0.5">₱0.00</p>
             </div>
             <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Amount</p>
-              <p id="rep-total-amount" class="text-sm font-black text-teal-300">₱0.00</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Today's Profit</p>
+              <p id="rep-gross-profit" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Weekly Sales / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="rep-weekly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="rep-weekly-profit">₱0.00</span></span></p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Total Amount</p>
+              <p id="rep-total-amount" class="text-xs font-black">₱0.00</p>
             </div>
-            <div class="bg-white/5 rounded-2xl px-3 py-2">
-              <p class="text-slate-400 font-semibold">Monthly Net / Profit</p>
-              <p class="font-extrabold text-white mt-0.5"><span id="rep-monthly-sales">₱0.00</span> <span class="text-emerald-300">/ <span id="rep-monthly-profit">₱0.00</span></span></p>
-              <p class="text-[10px] text-rose-300 mt-0.5">Monthly Expenses: <span id="rep-monthly-expenses">₱0.00</span></p>
+            <div>
+              <p class="text-[10px] text-rose-300 font-semibold">Today Expenses</p>
+              <p id="rep-total-expenses" class="text-xs font-black text-rose-300">₱0.00</p>
             </div>
+            <div>
+              <p class="text-[10px] text-emerald-300 font-semibold">Monthly Net</p>
+              <p id="rep-monthly-sales" class="text-xs font-black text-emerald-300">₱0.00</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 pt-1 border-t border-white/10">
+            <span>Weekly Profit: <strong id="rep-weekly-profit" class="text-white">₱0.00</strong></span>
+            <span>Monthly Profit: <strong id="rep-monthly-profit" class="text-emerald-300">₱0.00</strong></span>
+            <button type="button" onclick="openExpenseModal()" class="px-2.5 py-1 rounded-xl bg-rose-600 text-white text-[11px] font-black">+ Expense</button>
           </div>
         </div>
 
-        <!-- COUNTER BREAKDOWN -->
+        <div id="rep-counter-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <!-- Daily Top 10 Chart -->
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
-          <h2 class="text-xs font-black text-slate-900">Counter Breakdown</h2>
-          <div id="rep-counter-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">Daily Top 10 Best-Selling</h3>
+            <span id="rep-daily-top10-summary" class="text-[11px] font-extrabold text-brand-purple">0 sold today</span>
+          </div>
+          <div id="rep-daily-top10-chart" class="space-y-2.5"></div>
         </div>
 
-        <!-- DAILY TOP 10 & OVERALL BEST-SELLING CHARTS -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-xs font-black text-slate-900">Daily Top 10 Best-Selling Products</h2>
-              <span id="rep-daily-top10-summary" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-brand-purple">0 sold today</span>
-            </div>
-            <div id="rep-daily-top10-chart" class="space-y-2.5"></div>
+        <!-- Overall Top 10 Ranking -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">Overall Best-Selling Ranking (Top 10)</h3>
+            <span id="rep-product-chart-summary" class="text-[11px] font-extrabold text-emerald-700">Top 10</span>
           </div>
-
-          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-xs font-black text-slate-900">Overall Best-Selling Ranking</h2>
-              <span id="rep-product-chart-summary" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0 items</span>
-            </div>
-            <div id="rep-product-sales-chart" class="space-y-2.5"></div>
-          </div>
+          <div id="rep-product-sales-chart" class="space-y-2.5"></div>
         </div>
 
-        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-3.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <p id="ledger-scope-label" class="text-xs font-black text-slate-900">Today's Transactions</p>
-            <p class="text-[10px] font-semibold text-slate-500">Select a specific date or view all past transactions</p>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <select id="report-date-select" onchange="onReportDateChange(this.value)"
-              class="min-h-[34px] px-2.5 py-1 rounded-xl bg-white text-slate-800 border border-slate-200 text-[11px] font-extrabold focus:outline-none focus:border-brand-purple">
-              <option value="">Today</option>
-            </select>
-            <input type="date" id="report-date-picker" onchange="onReportDateChange(this.value)"
-              class="min-h-[34px] px-2.5 py-1 rounded-xl bg-white text-slate-800 border border-slate-200 text-[11px] font-extrabold focus:outline-none focus:border-brand-purple" />
-            <button type="button" id="clear-report-date-btn" onclick="clearReportDateFilter()"
-              class="hidden min-h-[34px] px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-brand-purple text-[11px] font-extrabold shrink-0 transition">
-              Today
-            </button>
-            <button type="button" id="toggle-past-ledger-btn" onclick="togglePastLedgerView()"
-              class="min-h-[34px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-extrabold shrink-0 transition">
-              Show Past Days
-            </button>
-          </div>
-        </div>
-
-        <div id="report-date-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-
-        <div id="selected-date-summary-card" class="hidden bg-brand-dark text-white rounded-2xl p-3.5 shadow-card grid grid-cols-3 gap-2 text-center">
-          <div>
-            <p class="text-[10px] font-bold uppercase text-purple-200">Date Sales</p>
-            <p id="sel-date-sales" class="text-sm font-black text-white mt-0.5">₱0.00</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold uppercase text-emerald-300">Date Profit</p>
-            <p id="sel-date-profit" class="text-sm font-black text-emerald-300 mt-0.5">₱0.00</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold uppercase text-rose-300">Date Expenses</p>
-            <p id="sel-date-expenses" class="text-sm font-black text-rose-300 mt-0.5">₱0.00</p>
-          </div>
-        </div>
-
-        <div id="report-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-        <div id="transactions-ledger" class="space-y-2.5 md:grid md:grid-cols-2 md:gap-3 md:space-y-0"></div>
-        </div>
-
-        <!-- BACKUP, IMPORT / EXPORT JSON & CLOUD SYNC -->
+        <!-- Transactions & Date Filter -->
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <h2 class="text-xs font-black text-slate-900">Backup, JSON &amp; Cross-Device Sync</h2>
-              <p id="autosync-status-text" class="text-[10px] font-semibold text-slate-500">Local Only</p>
+              <h3 id="ledger-scope-label" class="text-xs font-black uppercase tracking-wider text-slate-800">Today's Transactions</h3>
+              <p class="text-[11px] font-semibold text-slate-400">Pick a date below to view past sales &amp; transactions</p>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" id="autosync-toggle-btn" onclick="toggleAutoSync()"
-                class="min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold transition">
-                Auto Sync: ON
-              </button>
-              <button type="button" onclick="openCloudSyncModal()"
-                class="min-h-[36px] px-3 py-1.5 rounded-xl bg-brand-dark text-white text-xs font-extrabold transition">
-                Sync Room
-              </button>
+              <select id="report-date-select" onchange="onReportDateChange(this.value)"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-extrabold text-slate-800"></select>
+              <input id="report-date-picker" type="date" onchange="onReportDateChange(this.value)"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800" />
+              <button type="button" id="clear-report-date-btn" onclick="clearReportDateFilter()"
+                class="hidden px-2.5 py-1.5 rounded-xl bg-brand-purple text-white text-xs font-extrabold">Today</button>
+              <button type="button" id="toggle-past-ledger-btn" onclick="togglePastLedgerView()"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">Show Past Days</button>
             </div>
           </div>
 
+          <div id="report-date-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <div id="selected-date-summary-card" class="hidden bg-slate-900 text-white rounded-2xl p-3 grid grid-cols-3 gap-2 text-center">
+            <div>
+              <p class="text-[10px] font-bold uppercase text-pink-200">Date Sales</p>
+              <p id="sel-date-sales" class="text-xs font-black mt-0.5">₱0.00</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase text-emerald-300">Date Profit</p>
+              <p id="sel-date-profit" class="text-xs font-black text-emerald-300 mt-0.5">₱0.00</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase text-rose-300">Date Expenses</p>
+              <p id="sel-date-expenses" class="text-xs font-black text-rose-300 mt-0.5">₱0.00</p>
+            </div>
+          </div>
+
+          <div id="report-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="transactions-ledger" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Backup, Import/Export JSON & Sync -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">Backup, JSON &amp; Cross-Device Sync</h3>
+              <p id="autosync-status-text" class="text-[11px] font-semibold text-slate-500">Local Only</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="autosync-toggle-btn" onclick="toggleAutoSync()"
+                class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold transition">Auto Sync: ON</button>
+              <button type="button" onclick="openCloudSyncModal()"
+                class="min-h-[38px] px-3 py-1.5 rounded-xl bg-brand-dark text-white text-xs font-extrabold">Sync Room</button>
+            </div>
+          </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button type="button" onclick="exportBackupJSON()"
-              class="min-h-[40px] px-3 py-2 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-xs font-extrabold transition">
-              Export JSON
-            </button>
-            <label class="min-h-[40px] px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold flex items-center justify-center cursor-pointer transition">
-              <span>Import JSON</span>
+              class="py-2.5 px-3 rounded-2xl bg-brand-purple text-white text-xs font-black">Export JSON</button>
+            <label class="py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-black text-center cursor-pointer">
+              Import JSON
               <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
             </label>
             <button type="button" onclick="copyJsonBackup()"
-              class="min-h-[40px] px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
-              Copy JSON
-            </button>
+              class="py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">Copy JSON</button>
             <button type="button" onclick="openJsonRestoreModal()"
-              class="min-h-[40px] px-3 py-2 rounded-2xl bg-purple-50 hover:bg-purple-100 text-brand-purple border border-purple-200 text-xs font-extrabold transition">
-              Paste JSON
-            </button>
+              class="py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">Paste JSON</button>
           </div>
         </div>
       </section>
@@ -810,285 +673,236 @@
     </main>
 
     <!-- FLOATING CART BAR -->
-    <div id="floating-cart-bar" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-xl px-4 z-30">
+    <div id="floating-cart-bar" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md">
       <button type="button" onclick="openCartDrawer(getActiveCartPos())"
-        class="theme-accent-btn w-full active:scale-99 rounded-2xl px-4 py-3 shadow-float flex items-center justify-between gap-2 transition">
-        <div class="flex items-center gap-2">
-          <span id="cart-badge-count" class="bg-white theme-accent-text font-black text-xs px-2 py-0.5 rounded-full">0</span>
-          <span class="text-xs font-extrabold">View Cart &amp; Checkout</span>
-        </div>
-        <span id="cart-badge-total" class="text-sm font-black">₱0.00</span>
+        class="w-full py-3 px-4 rounded-2xl bg-brand-purple text-white shadow-float flex items-center justify-between font-black text-xs sm:text-sm">
+        <span>View Cart (<span id="cart-badge-count">0</span> items)</span>
+        <span id="cart-badge-total">₱0.00</span>
       </button>
     </div>
 
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="liquid-glass-dock fixed bottom-2 left-1/2 -translate-x-1/2 w-[calc(100%-1rem)] max-w-md md:max-w-2xl rounded-3xl md:bottom-3 px-1.5 py-1.5 z-30 grid grid-cols-6 gap-1">
-      <button type="button" id="nav-store" onclick="switchTab('store')" class="flex flex-col items-center py-1.5 rounded-2xl text-white font-extrabold transition active:scale-90 nav-btn-float nav-btn-active-highlight">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10l1-5h16l1 5M5 10v10h14V10M9 20v-6h6v6" />
+    <!-- BOTTOM NAVIGATION DOCK -->
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[95%] max-w-md md:max-w-2xl liquid-glass-dock rounded-3xl p-1.5 grid grid-cols-6 gap-1">
+      <button type="button" id="nav-store" onclick="switchTab('store')" class="py-1.5 px-1 rounded-2xl text-[10px] font-extrabold text-white nav-btn-float nav-btn-active-highlight transition flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9h18M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M9 20v-6h6v6" />
         </svg>
-        <span class="text-[11px] font-black leading-none">Store</span>
+        <span>Store</span>
       </button>
-      <button type="button" id="nav-softdrinks" onclick="switchTab('softdrinks')" class="flex flex-col items-center py-1.5 rounded-2xl theme-accent-badge font-bold transition active:scale-90">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l-1 4H9L8 3zm1 4h6l-1 13a2 2 0 01-2 1.8h0A2 2 0 0110 20L9 7z" />
+      <button type="button" id="nav-softdrinks" onclick="switchTab('softdrinks')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l-1 4v13a1 1 0 01-1 1h-4a1 1 0 01-1-1V7L8 3zm1 6h6" />
         </svg>
-        <span class="text-[11px] font-black leading-none">Drinks</span>
+        <span>Drinks</span>
       </button>
-      <button type="button" id="nav-cigarettes" onclick="switchTab('cigarettes')" class="flex flex-col items-center py-1.5 rounded-2xl theme-accent-badge font-bold transition active:scale-90">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17h14v3H3v-3zm17 0h1v3h-1v-3zM18 13c0-1.5 2-2 2-3.5S18 7 18 5.5" />
+      <button type="button" id="nav-cigarettes" onclick="switchTab('cigarettes')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15h14v4H3v-4zm14 0h4v4h-4v-4zm1-4c0-1.5 1.5-2 1.5-3.5S18 5.5 18 4m-3 7c0-1.5 1.5-2 1.5-3.5S15 5.5 15 4" />
         </svg>
-        <span class="text-[11px] font-black leading-none">Yosi</span>
+        <span>Yosi</span>
       </button>
-      <button type="button" id="nav-gcash" onclick="switchTab('gcash')" class="flex flex-col items-center py-1.5 rounded-2xl theme-accent-badge font-bold transition active:scale-90">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m-3-3h7m0 0l-2.5-2.5M21 12l-2.5 2.5" />
+      <button type="button" id="nav-gcash" onclick="switchTab('gcash')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm2 7h6m-6 4h4" />
         </svg>
-        <span class="text-[11px] font-black">GCash</span>
+        <span>GCash</span>
       </button>
-      <button type="button" id="nav-utang" onclick="switchTab('utang')" class="flex flex-col items-center py-1.5 rounded-2xl theme-accent-badge font-bold transition active:scale-90">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h4m5-11H6a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2z" />
+      <button type="button" id="nav-utang" onclick="switchTab('utang')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h4" />
         </svg>
-        <span class="text-[11px] font-black">Utang</span>
+        <span>Utang</span>
       </button>
-      <button type="button" id="nav-reports" onclick="switchTab('reports')" class="flex flex-col items-center py-1.5 rounded-2xl theme-accent-badge font-bold transition active:scale-90">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m6 10V5m6 14v-7m4 7H2" />
+      <button type="button" id="nav-reports" onclick="switchTab('reports')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
-        <span class="text-[11px] font-black">Reports</span>
+        <span>Reports</span>
       </button>
     </nav>
 
-    <!-- TOAST BANNER -->
-    <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-lg px-4 z-50 pointer-events-none">
-      <div id="toast-inner" class="rounded-2xl px-4 py-2.5 text-xs font-extrabold shadow-float flex items-center justify-center text-center bg-slate-900 text-white"></div>
-    </div>
-
-    <!-- PRODUCT DETAIL MODAL -->
-    <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
-        <div id="detail-content"></div>
+    <!-- CART DRAWER MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="cart-modal-title" class="text-base font-black text-slate-900">Cart &amp; Checkout</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="clearCurrentCart()" class="text-xs font-extrabold text-rose-600 px-2.5 py-1 rounded-lg bg-rose-50">Clear</button>
+            <button type="button" onclick="closeCartDrawer()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+          </div>
+        </div>
+        <div id="cart-items-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Method</label>
+            <select id="cart-payment-method" onchange="toggleCartUtangCustomer()"
+              class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-900">
+              <option value="Cash">Cash</option>
+              <option value="GCash">GCash</option>
+              <option value="Utang">Utang / Credit</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Discount (₱)</label>
+            <input id="cart-discount" type="number" step="0.01" min="0" oninput="renderCartTotals()" placeholder="0.00"
+              class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
+          </div>
+        </div>
+        <div id="cart-utang-customer-wrap" class="hidden">
+          <label class="block text-[11px] font-bold text-amber-800 mb-1">Customer Name (for Utang)</label>
+          <input id="cart-utang-customer" type="text" placeholder="Enter customer name..."
+            class="w-full rounded-2xl border border-amber-300 bg-amber-50/50 px-3.5 py-2 text-xs font-bold text-slate-900" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex-1">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Cash Tendered (₱)</label>
+            <input id="cart-cash-tendered" type="number" step="0.01" oninput="updateCartChangePreview()" placeholder="0.00"
+              class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] font-bold text-slate-500">Total Payable</p>
+            <p id="cart-summary-total" class="text-lg font-black text-brand-purple">₱0.00</p>
+            <p id="cart-change-preview" class="text-xs font-extrabold"></p>
+          </div>
+        </div>
+        <button type="button" onclick="completeCartCheckout()"
+          class="w-full py-3 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-sm font-black shadow-card">
+          Complete Checkout
+        </button>
       </div>
     </div>
 
     <!-- PRODUCT EDITOR MODAL -->
-    <div id="editor-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="product-editor-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[92vh] overflow-y-auto">
-        <div class="flex items-center justify-between">
-          <h3 id="editor-title" class="text-base font-black text-slate-900">Add Product</h3>
-          <button type="button" onclick="closeEditorModal()" class="text-xs font-extrabold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Close</button>
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="editor-modal-title" class="text-base font-black text-slate-900">Product Details</h3>
+          <button type="button" onclick="closeEditorModal()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
         </div>
-        <form id="editor-form" onsubmit="saveProductFromForm(event)" class="space-y-3">
-          <input type="hidden" id="editor-id" />
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Counter / POS</label>
-            <select id="editor-pos" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 bg-white">
-              <option value="store">Store</option>
-              <option value="softdrinks">Softdrinks</option>
-              <option value="cigarettes">Cigarettes / Yosi</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
+        <form onsubmit="saveProductFromEditor(event)" class="space-y-3">
+          <input type="hidden" id="editor-product-id" />
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Product Name</label>
-              <input id="editor-name" type="text" required placeholder="e.g. Coke Mismo"
-                class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900" />
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Counter</label>
+              <select id="editor-pos" class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-900">
+                <option value="store">Store</option>
+                <option value="softdrinks">Softdrinks</option>
+                <option value="cigarettes">Cigarettes</option>
+              </select>
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Category</label>
-              <input id="editor-category" type="text" required placeholder="e.g. Drinks, Pantry"
-                class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900" />
+              <input id="editor-category" type="text" placeholder="e.g. Noodles, Snacks"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Barcode (optional)</label>
-            <div class="flex items-center gap-1.5">
-              <input id="editor-barcode" type="text" placeholder="Scan or enter barcode number"
-                class="flex-1 rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-              <button type="button" onclick="openBarcodeScanner('editor')"
-                class="px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold shrink-0">
-                Scan
-              </button>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Product Name</label>
+            <input id="editor-name" type="text" required placeholder="Product name..."
+              class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-900" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Selling Price (₱)</label>
+              <input id="editor-price" type="number" step="0.01" required placeholder="0.00"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Capital / Cost (₱)</label>
+              <input id="editor-cost" type="number" step="0.01" placeholder="0.00"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Price (₱)</label>
-              <input id="editor-price" type="number" step="0.01" min="0" required
-                class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 font-bold text-slate-900" />
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Current Stock</label>
+              <input id="editor-stock" type="number" step="1" required placeholder="0"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Cost (₱)</label>
-              <input id="editor-cost" type="number" step="0.01" min="0" required
-                class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 font-bold text-slate-900" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Stock</label>
-              <input id="editor-stock" type="number" step="1" min="0" required
-                class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 font-bold text-slate-900" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Low Stock Alert At</label>
-              <input id="editor-low-stock" type="number" step="1" min="0" required placeholder="5"
-                class="w-full rounded-2xl border border-amber-200 bg-amber-50/40 px-3.5 py-2.5 font-bold text-slate-900" />
+              <input id="editor-low-stock" type="number" step="1" value="5"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Expiry Date (optional)</label>
-              <input id="editor-expiry" type="date"
-                class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Barcode</label>
+            <div class="flex items-center gap-2">
+              <input id="editor-barcode" type="text" placeholder="Optional barcode..."
+                class="flex-1 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
+              <button type="button" onclick="openBarcodeScanner('editor')" class="px-3 py-2 rounded-2xl bg-slate-100 text-xs font-extrabold text-slate-700">Scan</button>
             </div>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Image URL (optional)</label>
             <input id="editor-image" type="text" placeholder="https://..."
-              class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-semibold text-slate-900" />
+              class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900" />
           </div>
           <div class="flex items-center gap-2 pt-1">
             <button type="button" id="editor-delete-btn" onclick="deleteProductFromEditor()"
-              class="hidden px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-extrabold transition">
-              Delete
-            </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-sm font-black shadow-sm transition">
-              Save Product
-            </button>
+              class="hidden px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-600 text-xs font-extrabold">Delete</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-brand-purple text-white text-xs sm:text-sm font-black">Save Product</button>
           </div>
         </form>
-      </div>
-    </div>
-
-    <!-- CART & CHECKOUT DRAWER MODAL -->
-    <div id="cart-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 id="cart-modal-title" class="text-base font-black text-slate-900">Cart &amp; Checkout</h3>
-            <p id="cart-modal-subtitle" class="text-[11px] font-semibold text-slate-500">Review items before completing sale</p>
-          </div>
-          <button type="button" onclick="closeCartDrawer()" class="text-xs font-extrabold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
-        </div>
-
-        <div id="cart-items-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
-
-        <div class="border-t border-slate-100 pt-3 space-y-2.5">
-          <div class="flex items-center justify-between text-sm font-black">
-            <span>Total</span>
-            <span id="cart-summary-total" class="text-brand-purple text-base">₱0.00</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Method</label>
-              <select id="cart-payment-method" onchange="toggleCartUtangCustomer()" class="w-full rounded-2xl border border-slate-200 px-3 py-2 font-bold text-slate-900 bg-white">
-                <option value="Cash">Cash</option>
-                <option value="GCash">GCash</option>
-                <option value="Utang">Utang</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Discount (₱)</label>
-              <input id="cart-discount" type="number" step="0.01" min="0" oninput="renderCartTotals()" placeholder="0.00"
-                class="w-full rounded-2xl border border-slate-200 px-3 py-2 font-bold text-slate-900" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Cash Tendered (₱)</label>
-            <input id="cart-cash-tendered" type="number" step="0.01" min="0" oninput="updateCartChangePreview()" placeholder="Auto"
-              class="w-full rounded-2xl border border-slate-200 px-3 py-2 font-bold text-slate-900" />
-          </div>
-          <div id="cart-utang-customer-wrap" class="hidden">
-            <label class="block text-[11px] font-bold text-amber-700 mb-1">Customer Name (for Utang)</label>
-            <input id="cart-utang-customer" type="text" placeholder="Enter customer name..."
-              class="w-full rounded-2xl border border-amber-300 bg-amber-50/40 px-3 py-2 font-bold text-slate-900" />
-          </div>
-          <p id="cart-change-preview" class="text-xs font-extrabold text-emerald-700"></p>
-          <div class="flex items-center gap-2 pt-1">
-            <button type="button" onclick="clearCurrentCart()" class="min-h-[44px] px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs sm:text-sm font-extrabold">
-              Clear
-            </button>
-            <button type="button" onclick="completeCartCheckout()" class="flex-1 min-h-[44px] py-3 px-4 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark active:scale-95 text-white text-xs sm:text-sm font-black shadow-sm">
-              Complete Sale
-            </button>
-          </div>
-        </div>
       </div>
     </div>
 
     <!-- EXPENSE MODAL -->
     <div id="expense-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5">
+      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-black text-slate-900">Record Expense</h3>
-          <button type="button" onclick="closeExpenseModal()" class="text-xs font-extrabold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+          <h3 class="text-base font-black text-slate-900">Record Store Expense</h3>
+          <button type="button" onclick="closeExpenseModal()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
         </div>
         <form onsubmit="recordExpense(event)" class="space-y-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Counter / Tag</label>
-            <select id="expense-counter" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 bg-white">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Counter</label>
+            <select id="expense-counter" class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 text-xs font-extrabold text-slate-900">
               <option value="store">Store</option>
               <option value="softdrinks">Softdrinks</option>
-              <option value="cigarettes">Cigarettes / Yosi</option>
+              <option value="cigarettes">Cigarettes</option>
               <option value="gcash">GCash</option>
-              <option value="general">General</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Description</label>
-            <input id="expense-desc" type="text" required placeholder="e.g. Ice, plastic bags, delivery"
-              class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900" />
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Expense Description</label>
+            <input id="expense-desc" type="text" required placeholder="e.g. Plastic bags, Ice, Delivery fee"
+              class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-900" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Amount (₱)</label>
             <input id="expense-amount" type="number" step="0.01" min="0.01" required placeholder="0.00"
-              class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900" />
+              class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-900" />
           </div>
-          <button type="submit" class="w-full min-h-[44px] py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs sm:text-sm font-black shadow-sm">
-            Save Expense
-          </button>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-black">Save Expense</button>
         </form>
       </div>
     </div>
 
-    <!-- VOID CONFIRMATION MODAL -->
+    <!-- VOID TRANSACTION MODAL -->
     <div id="void-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
-        <div>
-          <h3 class="text-base font-black text-slate-900">Confirm Void Transaction</h3>
-          <p id="void-modal-desc" class="text-xs font-semibold text-slate-600 mt-1"></p>
+      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-slate-900">Void Transaction</h3>
+          <button type="button" onclick="closeVoidModal()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
         </div>
+        <p id="void-modal-desc" class="text-xs font-semibold text-slate-600"></p>
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Void Password (default: <span id="void-password-hint" class="font-black text-brand-purple">1234</span>)</label>
-          <input id="void-password-input" type="password" placeholder="Enter void password"
-            class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-          <p id="void-password-error" class="hidden text-[11px] font-bold text-rose-600 mt-1">Incorrect password. Please try again.</p>
-          <button type="button" id="change-void-pass-btn" onclick="toggleChangeVoidPasswordBox()" class="mt-1.5 text-[11px] font-extrabold text-brand-purple hover:underline">
-            Change Void Password
-          </button>
-          <div id="change-void-pass-box" class="hidden mt-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
-            <p class="text-[11px] font-extrabold text-slate-800">Set New Void Password</p>
-            <input id="void-current-pass-input" type="password" placeholder="Current password (1234 if default)"
-              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            <input id="void-new-pass-input" type="password" placeholder="New void password"
-              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            <div class="flex items-center justify-end gap-1.5 pt-0.5">
-              <button type="button" onclick="toggleChangeVoidPasswordBox(false)" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-[11px] font-extrabold">
-                Cancel
-              </button>
-              <button type="button" onclick="saveNewVoidPassword()" class="px-3 py-1.5 rounded-xl bg-brand-purple text-white text-[11px] font-extrabold">
-                Save Password
-              </button>
-            </div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Void Password (Default: <span id="void-password-hint">1234</span>)</label>
+          <input id="void-password-input" type="password" placeholder="Enter password..."
+            class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-900" />
+          <p id="void-password-error" class="hidden text-xs font-bold text-rose-600 mt-1">Incorrect password.</p>
+        </div>
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="toggleChangeVoidPasswordBox()" class="text-[11px] font-extrabold text-brand-purple hover:underline">Change Password</button>
+          <button type="button" id="void-confirm-btn" class="px-4 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-black">Confirm Void</button>
+        </div>
+        <div id="change-void-pass-box" class="hidden pt-2 border-t border-slate-100 space-y-2">
+          <input id="void-current-pass-input" type="password" placeholder="Current password" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold" />
+          <div class="flex items-center gap-2">
+            <input id="void-new-pass-input" type="password" placeholder="New password" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold" />
+            <button type="button" onclick="saveNewVoidPassword()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-extrabold">Update</button>
           </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeVoidModal()" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">
-            Cancel
-          </button>
-          <button type="button" id="void-confirm-btn" class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
-            Void Transaction
-          </button>
         </div>
       </div>
     </div>
@@ -1546,27 +1360,33 @@
     }
 
     function applyBestSellerColorTheme() {
-      const qtyByProduct = {};
+      const todayKey = getLocalDayKey();
+      const qtyByProductToday = {};
+
       state.transactions.forEach((tx) => {
         if (!tx || tx.voided || tx.kind !== 'sale' || !Array.isArray(tx.items)) return;
+        const parsed = tx.createdAt ? new Date(tx.createdAt) : null;
+        const hasValidDate = parsed && !Number.isNaN(parsed.getTime());
+        const isToday = !tx.createdAt || !hasValidDate || getLocalDayKey(parsed) === todayKey;
+        if (!isToday) return;
+
         tx.items.forEach((it) => {
           const key = it.productId || it.name;
           if (!key) return;
-          if (!qtyByProduct[key]) {
-            qtyByProduct[key] = { productId: it.productId, name: it.name, qty: 0 };
+          if (!qtyByProductToday[key]) {
+            qtyByProductToday[key] = { productId: it.productId, name: it.name, qty: 0 };
           }
-          qtyByProduct[key].qty += Number(it.qty) || 0;
+          qtyByProductToday[key].qty += Number(it.qty) || 0;
         });
       });
 
-      const sorted = Object.values(qtyByProduct)
+      const sortedDailyTop10 = Object.values(qtyByProductToday)
         .filter((item) => item.qty > 0)
-        .sort((a, b) => b.qty - a.qty);
+        .sort((a, b) => b.qty - a.qty)
+        .slice(0, 10);
 
-      // Adopt the color of the exact #5 best-selling product (index 4),
-      // falling back to the last ranked item if fewer than 5 products have sales.
-      const rankIndex = sorted.length >= 5 ? 4 : Math.max(0, sorted.length - 1);
-      const targetEntry = sorted.length > 0 ? sorted[rankIndex] : null;
+      // Strictly use rank #10 (index 9) from the Daily Top 10 best-selling products
+      const targetEntry = sortedDailyTop10.length >= 10 ? sortedDailyTop10[9] : null;
       const pill = document.getElementById('best-seller-ui-pill');
 
       let targetProduct = null;
@@ -1592,8 +1412,7 @@
 
       if (pill) {
         if (targetProduct && targetEntry) {
-          const rankLabel = rankIndex + 1;
-          pill.textContent = `#${rankLabel} ${targetProduct.name} (${targetEntry.qty})`;
+          pill.textContent = `Daily #10 ${targetProduct.name} (${targetEntry.qty})`;
           pill.classList.remove('hidden');
         } else {
           pill.classList.add('hidden');
@@ -2308,245 +2127,50 @@
       setTxt(`${pos}-orig-total`, formatCurrency(origTotal));
       setTxt(`${pos}-sell-total`, formatCurrency(sellTotal));
 
-      const outItems = counterProds.filter((p) => (Number(p.stock) || 0) <= 0);
-      const lowItems = counterProds.filter((p) => {
+      // Keep inline alert banners hidden since Out of Stock & Low Stock alerts live in the header Bell icon
+      const outAlert = document.getElementById(`${pos}-out-of-stock-alert`);
+      if (outAlert) outAlert.classList.add('hidden');
+      const lowAlert = document.getElementById(`${pos}-low-stock-alert`);
+      if (lowAlert) lowAlert.classList.add('hidden');
+
+      updateHeaderStockBellBadge();
+    }
+
+    function getStockAlertCounts() {
+      let outCount = 0;
+      let lowCount = 0;
+      state.products.forEach((p) => {
         const st = Number(p.stock) || 0;
         const th = Number(p.lowStockThreshold) || 5;
-        return st > 0 && st <= th;
+        if (st <= 0) outCount += 1;
+        else if (st <= th) lowCount += 1;
       });
-
-      const outAlert = document.getElementById(`${pos}-out-of-stock-alert`);
-      const outText = document.getElementById(`${pos}-out-of-stock-text`);
-      if (outAlert && outText) {
-        if (outItems.length > 0) {
-          outText.textContent = `${outItems.length} item(s) OUT OF STOCK: ${outItems.slice(0, 2).map((i) => i.name).join(', ')}${outItems.length > 2 ? '...' : ''}`;
-          outAlert.classList.remove('hidden');
-        } else {
-          outAlert.classList.add('hidden');
-        }
-      }
-
-      const lowAlert = document.getElementById(`${pos}-low-stock-alert`);
-      const lowText = document.getElementById(`${pos}-low-stock-text`);
-      if (lowAlert && lowText) {
-        if (lowItems.length > 0) {
-          lowText.textContent = `${lowItems.length} item(s) LOW ON STOCK: ${lowItems.slice(0, 2).map((i) => `${i.name} (${i.stock})`).join(', ')}${lowItems.length > 2 ? '...' : ''}`;
-          lowAlert.classList.remove('hidden');
-        } else {
-          lowAlert.classList.add('hidden');
-        }
-      }
+      return { outCount, lowCount, total: outCount + lowCount };
     }
 
-    function renderStoreCatalog() {
-      updateCounterBannerAndAlerts('store');
-      const storeProds = state.products.filter((p) => (p.pos || 'store') === 'store');
-      const categories = ['All', ...new Set(storeProds.map((p) => p.category || 'General'))];
-      if (!categories.includes(selectedStoreCategory)) selectedStoreCategory = 'All';
-
-      const catWrap = document.getElementById('store-categories');
-      if (catWrap) {
-        catWrap.innerHTML = categories.map((cat) => {
-          const active = cat === selectedStoreCategory;
-          return `<button type="button" onclick="selectedStoreCategory='${escapeHtml(cat)}';renderStoreCatalog();"
-            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition ${active ? 'bg-brand-purple text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
-            ${escapeHtml(cat)}
-          </button>`;
-        }).join('');
-      }
-
-      const q = (document.getElementById('store-search')?.value || '').trim().toLowerCase();
-      const filtered = storeProds.filter((p) => {
-        const matchCat = selectedStoreCategory === 'All' || (p.category || 'General') === selectedStoreCategory;
-        const matchSearch = !q || p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
-        return matchCat && matchSearch;
-      });
-
-      const grid = document.getElementById('store-grid');
-      if (grid) {
-        grid.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-10 text-xs font-bold text-slate-400">No store products found.</div>`;
-      }
-    }
-
-    function renderSoftdrinksCatalog() {
-      updateCounterBannerAndAlerts('softdrinks');
-      const prods = state.products.filter((p) => p.pos === 'softdrinks');
-      const q = (document.getElementById('softdrinks-search')?.value || '').trim().toLowerCase();
-      const filtered = prods.filter((p) => !q || p.name.toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q));
-      const grid = document.getElementById('softdrinks-grid');
-      if (grid) {
-        grid.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-10 text-xs font-bold text-slate-400">No softdrinks found.</div>`;
-      }
-    }
-
-    function renderCigarettesCatalog() {
-      updateCounterBannerAndAlerts('cigarettes');
-      const prods = state.products.filter((p) => p.pos === 'cigarettes');
-      const q = (document.getElementById('cigarettes-search')?.value || '').trim().toLowerCase();
-      const filtered = prods.filter((p) => !q || p.name.toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q));
-      const grid = document.getElementById('cigarettes-grid');
-      if (grid) {
-        grid.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-10 text-xs font-bold text-slate-400">No cigarettes found.</div>`;
-      }
-    }
-
-    function renderCatalogByPos(pos) {
-      if (pos === 'softdrinks') renderSoftdrinksCatalog();
-      else if (pos === 'cigarettes') renderCigarettesCatalog();
-      else renderStoreCatalog();
-    }
-
-    function openProductDetail(productId) {
-      const p = state.products.find((x) => x.id === productId);
-      if (!p) return;
-      const margin = (Number(p.price) || 0) - (Number(p.cost) || 0);
-      const fallbackImg = `https://placehold.co/300x300/fce7f3/be185d?text=${encodeURIComponent(p.name.slice(0, 14))}`;
-      document.getElementById('detail-content').innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-brand-purple">${escapeHtml(p.pos || 'store')}</span>
-          <button type="button" onclick="closeProductDetail()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
-        </div>
-        <div class="flex items-center gap-3.5">
-          <img src="${escapeHtml(p.image || fallbackImg)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';"
-            class="w-20 h-20 rounded-2xl object-contain bg-slate-50 p-1 border border-slate-100" />
-          <div class="min-w-0">
-            <h3 class="text-base font-black text-slate-900">${escapeHtml(p.name)}</h3>
-            <p class="text-xs font-semibold text-slate-500">${escapeHtml(p.category || 'General')}</p>
-            <p class="text-sm font-black text-brand-purple mt-1">${formatCurrency(p.price)}</p>
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-2xl p-3">
-          <div>
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Cost</p>
-            <p class="text-xs font-black text-slate-800 mt-0.5">${formatCurrency(p.cost)}</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Profit/pc</p>
-            <p class="text-xs font-black text-emerald-700 mt-0.5">${formatCurrency(margin)}</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Stock</p>
-            <p class="text-xs font-black text-slate-800 mt-0.5">${p.stock}</p>
-          </div>
-        </div>
-        ${p.barcode ? `<p class="text-xs font-semibold text-slate-500">Barcode: <span class="font-mono font-bold text-slate-800">${escapeHtml(p.barcode)}</span></p>` : ''}
-        ${p.expiryDate ? `<p class="text-xs font-semibold text-slate-500">Expiry Date: <span class="font-bold text-slate-800">${escapeHtml(p.expiryDate)}</span></p>` : ''}
-        <div class="flex items-center gap-2 pt-1">
-          <button type="button" onclick="closeProductDetail();openEditorModal('${p.pos || 'store'}', '${p.id}')"
-            class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">
-            Edit Product
-          </button>
-          <button type="button" ${Number(p.stock) <= 0 ? 'disabled' : ''} onclick="addToCart('${p.id}', 1);closeProductDetail()"
-            class="flex-1 py-2.5 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-xs font-black disabled:opacity-50">
-            + Add to Cart
-          </button>
-        </div>
-      `;
-      document.getElementById('detail-modal').classList.remove('hidden');
-    }
-
-    function closeProductDetail() {
-      document.getElementById('detail-modal').classList.add('hidden');
-    }
-
-    function openEditorModal(defaultPos = 'store', productId = null) {
-      const modal = document.getElementById('editor-modal');
-      const deleteBtn = document.getElementById('editor-delete-btn');
-      if (productId) {
-        const p = state.products.find((x) => x.id === productId);
-        if (!p) return;
-        document.getElementById('editor-title').textContent = 'Edit Product';
-        document.getElementById('editor-id').value = p.id;
-        document.getElementById('editor-pos').value = p.pos || 'store';
-        document.getElementById('editor-name').value = p.name || '';
-        document.getElementById('editor-category').value = p.category || '';
-        document.getElementById('editor-barcode').value = p.barcode || '';
-        document.getElementById('editor-price').value = p.price ?? '';
-        document.getElementById('editor-cost').value = p.cost ?? '';
-        document.getElementById('editor-stock').value = p.stock ?? 0;
-        document.getElementById('editor-low-stock').value = p.lowStockThreshold ?? 5;
-        document.getElementById('editor-expiry').value = p.expiryDate || '';
-        document.getElementById('editor-image').value = p.image || '';
-        deleteBtn.classList.remove('hidden');
+    function updateHeaderStockBellBadge() {
+      const badge = document.getElementById('header-bell-badge');
+      const btn = document.getElementById('header-bell-btn');
+      if (!badge || !btn) return;
+      const { outCount, lowCount, total } = getStockAlertCounts();
+      if (total > 0) {
+        badge.textContent = String(total);
+        badge.classList.remove('hidden');
+        badge.className = `absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full ${outCount > 0 ? 'bg-rose-600 text-white' : 'bg-amber-400 text-slate-950'} text-[10px] font-black flex items-center justify-center ring-2 ring-[#FDF2F8]`;
+        btn.title = `${outCount} Out of Stock, ${lowCount} Low Stock`;
       } else {
-        document.getElementById('editor-title').textContent = 'Add Product';
-        document.getElementById('editor-id').value = '';
-        document.getElementById('editor-pos').value = defaultPos;
-        document.getElementById('editor-name').value = '';
-        document.getElementById('editor-category').value = defaultPos === 'softdrinks' ? 'Softdrinks' : defaultPos === 'cigarettes' ? 'Sticks' : 'General';
-        document.getElementById('editor-barcode').value = '';
-        document.getElementById('editor-price').value = '';
-        document.getElementById('editor-cost').value = '';
-        document.getElementById('editor-stock').value = '10';
-        document.getElementById('editor-low-stock').value = '5';
-        document.getElementById('editor-expiry').value = '';
-        document.getElementById('editor-image').value = '';
-        deleteBtn.classList.add('hidden');
+        badge.classList.add('hidden');
+        btn.title = 'No Out of Stock or Low Stock alerts';
       }
-      modal.classList.remove('hidden');
     }
 
-    function closeEditorModal() {
-      document.getElementById('editor-modal').classList.add('hidden');
-    }
-
-    function saveProductFromForm(e) {
-      e.preventDefault();
-      const id = document.getElementById('editor-id').value;
-      const payload = {
-        pos: document.getElementById('editor-pos').value,
-        name: document.getElementById('editor-name').value.trim(),
-        category: document.getElementById('editor-category').value.trim() || 'General',
-        barcode: document.getElementById('editor-barcode').value.trim(),
-        price: Math.max(0, Number(document.getElementById('editor-price').value) || 0),
-        cost: Math.max(0, Number(document.getElementById('editor-cost').value) || 0),
-        stock: Math.max(0, parseInt(document.getElementById('editor-stock').value, 10) || 0),
-        lowStockThreshold: Math.max(0, parseInt(document.getElementById('editor-low-stock').value, 10) || 5),
-        expiryDate: document.getElementById('editor-expiry').value || '',
-        image: document.getElementById('editor-image').value.trim()
-      };
-
-      if (!payload.name) return;
-
-      if (id) {
-        const idx = state.products.findIndex((p) => p.id === id);
-        if (idx !== -1) {
-          state.products[idx] = { ...state.products[idx], ...payload };
-        }
-        showToast('Product updated!', 'success');
-      } else {
-        state.products.unshift({
-          id: `prod-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          ...payload
-        });
-        showToast('Product added!', 'success');
-      }
-      saveState();
-      closeEditorModal();
-      renderAll();
-    }
-
-    function deleteProductFromEditor() {
-      const id = document.getElementById('editor-id').value;
-      if (!id) return;
-      state.products = state.products.filter((p) => p.id !== id);
-      saveState();
-      closeEditorModal();
-      renderAll();
-      showToast('Product deleted.', 'info');
-    }
-
-    function openLowStockModal(pos = 'store', type = 'out') {
-      lowStockModalPos = pos;
-      lowStockModalAllCounters = false;
-      lowStockModalType = type;
-      renderLowStockModal(pos, false, type);
+    function openStockBellModal() {
+      const { outCount } = getStockAlertCounts();
+      const activePos = ['store', 'softdrinks', 'cigarettes'].includes(currentTab) ? currentTab : 'store';
+      lowStockModalPos = activePos;
+      lowStockModalAllCounters = true;
+      lowStockModalType = outCount > 0 ? 'out' : 'low';
+      renderLowStockModal(activePos, true, lowStockModalType);
       document.getElementById('low-stock-modal').classList.remove('hidden');
     }
 
@@ -3955,16 +3579,177 @@
       document.getElementById('editor-barcode').value = code;
     }
 
+    // CATALOG RENDERING & PRODUCT EDITOR
+    function renderCatalogByPos(pos) {
+      if (pos === 'softdrinks') renderSoftdrinksCatalog();
+      else if (pos === 'cigarettes') renderCigarettesCatalog();
+      else renderStoreCatalog();
+    }
+
+    function renderStoreCatalog() {
+      updateCounterBannerAndAlerts('store');
+      const storeProducts = state.products.filter((p) => (p.pos || 'store') === 'store');
+      const categories = ['All', ...new Set(storeProducts.map((p) => (p.category || 'General').trim()).filter(Boolean))];
+      if (!categories.includes(selectedStoreCategory)) selectedStoreCategory = 'All';
+
+      const chipsEl = document.getElementById('store-category-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = categories.map((cat) => {
+          const active = selectedStoreCategory === cat;
+          return `<button type="button" onclick="selectedStoreCategory='${escapeHtml(cat)}';renderStoreCatalog();"
+            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition ${active ? 'bg-brand-purple text-white' : 'bg-white text-slate-600 border border-pink-200/80'}">
+            ${escapeHtml(cat)}
+          </button>`;
+        }).join('');
+      }
+
+      const q = (document.getElementById('store-search')?.value || '').trim().toLowerCase();
+      const filtered = storeProducts.filter((p) => {
+        if (selectedStoreCategory !== 'All' && (p.category || 'General').trim() !== selectedStoreCategory) return false;
+        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.barcode || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('store-catalog-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length
+          ? filtered.map(renderProductCard).join('')
+          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No store products found.</div>`;
+      }
+    }
+
+    function renderSoftdrinksCatalog() {
+      updateCounterBannerAndAlerts('softdrinks');
+      const q = (document.getElementById('softdrinks-search')?.value || '').trim().toLowerCase();
+      const filtered = state.products.filter((p) => {
+        if ((p.pos || 'store') !== 'softdrinks') return false;
+        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.barcode || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const grid = document.getElementById('softdrinks-catalog-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length
+          ? filtered.map(renderProductCard).join('')
+          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No softdrinks found.</div>`;
+      }
+    }
+
+    function renderCigarettesCatalog() {
+      updateCounterBannerAndAlerts('cigarettes');
+      const q = (document.getElementById('cigarettes-search')?.value || '').trim().toLowerCase();
+      const filtered = state.products.filter((p) => {
+        if ((p.pos || 'store') !== 'cigarettes') return false;
+        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.barcode || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const grid = document.getElementById('cigarettes-catalog-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length
+          ? filtered.map(renderProductCard).join('')
+          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No cigarettes found.</div>`;
+      }
+    }
+
+    function openProductDetail(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      openEditorModal(prod.pos || 'store', prod.id);
+    }
+
+    function openEditorModal(pos = 'store', productId = '') {
+      const prod = productId ? state.products.find((p) => p.id === productId) : null;
+      document.getElementById('editor-modal-title').textContent = prod ? 'Edit Product' : 'Add New Product';
+      document.getElementById('editor-product-id').value = prod ? prod.id : '';
+      document.getElementById('editor-pos').value = prod ? (prod.pos || pos) : pos;
+      document.getElementById('editor-category').value = prod ? (prod.category || '') : (pos === 'softdrinks' ? 'Softdrinks' : pos === 'cigarettes' ? 'Sticks' : 'General');
+      document.getElementById('editor-name').value = prod ? (prod.name || '') : '';
+      document.getElementById('editor-price').value = prod ? (prod.price ?? '') : '';
+      document.getElementById('editor-cost').value = prod ? (prod.cost ?? '') : '';
+      document.getElementById('editor-stock').value = prod ? (prod.stock ?? 0) : '';
+      document.getElementById('editor-low-stock').value = prod ? (prod.lowStockThreshold ?? 5) : 5;
+      document.getElementById('editor-barcode').value = prod ? (prod.barcode || '') : '';
+      document.getElementById('editor-image').value = prod ? (prod.image || '') : '';
+
+      const delBtn = document.getElementById('editor-delete-btn');
+      if (delBtn) delBtn.classList.toggle('hidden', !prod);
+      document.getElementById('product-editor-modal').classList.remove('hidden');
+    }
+
+    function closeEditorModal() {
+      document.getElementById('product-editor-modal').classList.add('hidden');
+    }
+
+    function saveProductFromEditor(e) {
+      e.preventDefault();
+      const id = document.getElementById('editor-product-id').value;
+      const pos = document.getElementById('editor-pos').value || 'store';
+      const category = (document.getElementById('editor-category').value || 'General').trim();
+      const name = (document.getElementById('editor-name').value || '').trim();
+      const price = Math.max(0, Number(document.getElementById('editor-price').value) || 0);
+      const cost = Math.max(0, Number(document.getElementById('editor-cost').value) || 0);
+      const stock = Math.max(0, Number(document.getElementById('editor-stock').value) || 0);
+      const lowStockThreshold = Math.max(0, Number(document.getElementById('editor-low-stock').value) || 5);
+      const barcode = (document.getElementById('editor-barcode').value || '').trim();
+      const customImg = (document.getElementById('editor-image').value || '').trim();
+      const fallbackImg = `https://placehold.co/300x300/fce7f3/be185d?text=${encodeURIComponent(name.slice(0, 14) || 'Item')}`;
+
+      if (!name) return;
+
+      if (id) {
+        const existing = state.products.find((p) => p.id === id);
+        if (existing) {
+          existing.pos = pos;
+          existing.category = category;
+          existing.name = name;
+          existing.price = price;
+          existing.cost = cost;
+          existing.stock = stock;
+          existing.lowStockThreshold = lowStockThreshold;
+          existing.barcode = barcode;
+          existing.image = customImg || existing.image || fallbackImg;
+        }
+      } else {
+        state.products.unshift({
+          id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          pos,
+          category,
+          name,
+          price,
+          cost,
+          stock,
+          lowStockThreshold,
+          barcode,
+          image: customImg || fallbackImg
+        });
+      }
+
+      saveState();
+      closeEditorModal();
+      renderAll();
+      showToast(id ? 'Product updated!' : 'New product added!', 'success');
+    }
+
+    function deleteProductFromEditor() {
+      const id = document.getElementById('editor-product-id').value;
+      if (!id) return;
+      state.products = state.products.filter((p) => p.id !== id);
+      saveState();
+      closeEditorModal();
+      renderAll();
+      showToast('Product deleted.', 'info');
+    }
+
     function renderAll() {
-      applyBestSellerColorTheme();
-      renderStoreCatalog();
-      renderSoftdrinksCatalog();
-      renderCigarettesCatalog();
-      renderGcashTab();
-      renderUtangTab();
-      renderReports();
-      updateFloatingCartBar();
-      updateAutoSyncUI();
+      try { applyBestSellerColorTheme(); } catch (e) {}
+      try { renderStoreCatalog(); } catch (e) {}
+      try { renderSoftdrinksCatalog(); } catch (e) {}
+      try { renderCigarettesCatalog(); } catch (e) {}
+      try { renderGcashTab(); } catch (e) {}
+      try { renderUtangTab(); } catch (e) {}
+      try { renderReports(); } catch (e) {}
+      try { updateFloatingCartBar(); } catch (e) {}
+      try { updateAutoSyncUI(); } catch (e) {}
+      try { updateHeaderStockBellBadge(); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
