@@ -1238,95 +1238,159 @@
       const r = parseInt(clean.slice(0, 2), 16);
       const g = parseInt(clean.slice(2, 4), 16);
       const b = parseInt(clean.slice(4, 6), 16);
-      if ([r, g, b].some(Number.isNaN)) return null;
-
-      if (r > 200 && g > 200 && b > 200) return null;
-      if (r > b + 45 && g > b + 20 && r - g < 55) return 'amber';
-      if (r > g + 45 && g > b + 25) return 'orange';
-      if (r > g + 40 && b > g + 25) return 'pink';
-      if (r > g + 45 && r > b + 45) return 'red';
-      if (g > r + 25 && g > b + 20) return 'green';
-      if (b > r + 35 && b > g + 20) return 'blue';
-      if (b > g + 35 && r > g + 20) return 'purple';
-      return null;
+      return classifyColorKeyFromRgb(r, g, b);
     }
 
     function classifyColorKeyFromRgb(r, g, b) {
       if ([r, g, b].some(Number.isNaN)) return null;
-      const maxC = Math.max(r, g, b);
-      const minC = Math.min(r, g, b);
-      const sat = maxC - minC;
+      const rNorm = r / 255;
+      const gNorm = g / 255;
+      const bNorm = b / 255;
+      const maxC = Math.max(rNorm, gNorm, bNorm);
+      const minC = Math.min(rNorm, gNorm, bNorm);
+      const d = maxC - minC;
+      const l = (maxC + minC) / 2;
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
 
-      // Ignore near-white, near-black, or low-saturation gray background pixels
-      if (maxC > 228 && sat < 28) return null;
-      if (maxC < 32 && sat < 20) return null;
-      if (sat < 22) return null;
+      // Ignore near-white, near-black, or very dull gray backgrounds
+      if (l > 0.92 || l < 0.10 || s < 0.16) return null;
 
-      if (r > b + 45 && g > b + 20 && r - g < 55) return 'amber';
-      if (r > g + 42 && g > b + 22) return 'orange';
-      if (r > g + 38 && b > g + 22) return 'pink';
-      if (r > g + 42 && r > b + 42) return 'red';
-      if (g > r + 22 && g > b + 18) return 'green';
-      if (b > r + 32 && b > g + 18) return 'blue';
-      if (b > g + 32 && r > g + 18) return 'purple';
-      return null;
+      let h = 0;
+      if (d !== 0) {
+        if (maxC === rNorm) h = ((gNorm - bNorm) / d) % 6;
+        else if (maxC === gNorm) h = (bNorm - rNorm) / d + 2;
+        else h = (rNorm - gNorm) / d + 4;
+        h = Math.round(h * 60);
+        if (h < 0) h += 360;
+      }
+
+      if (h >= 340 || h < 14) return 'red';
+      if (h >= 14 && h < 36) return 'orange';
+      if (h >= 36 && h < 66) return 'amber';
+      if (h >= 66 && h < 168) return 'green';
+      if (h >= 168 && h < 252) return 'blue';
+      if (h >= 252 && h < 296) return 'purple';
+      return 'pink';
     }
 
-    function sampleImageDominantColorKey(imgUrl) {
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+    }
+
+    function mixRgb(c1, c2, weight) {
+      return [
+        c1[0] * (1 - weight) + c2[0] * weight,
+        c1[1] * (1 - weight) + c2[1] * weight,
+        c1[2] * (1 - weight) + c2[2] * weight
+      ];
+    }
+
+    function buildCustomPaletteFromRgb(r, g, b) {
+      const base = [r, g, b];
+      const white = [255, 255, 255];
+      const black = [15, 23, 42];
+      const bg = rgbToHex(...mixRgb(base, white, 0.92));
+      const border = rgbToHex(...mixRgb(base, white, 0.72));
+      const accent = rgbToHex(...mixRgb(base, black, 0.12));
+      const accentDark = rgbToHex(...mixRgb(base, black, 0.28));
+      const accentLight = rgbToHex(...mixRgb(base, white, 0.12));
+      const accentSoft = rgbToHex(...mixRgb(base, white, 0.84));
+      return {
+        bg,
+        surface: '#FFFFFF',
+        border,
+        accent,
+        accentDark,
+        accentLight,
+        accentSoft,
+        accentText: accentDark,
+        glow: `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, 0.45)`
+      };
+    }
+
+    function sampleImageDominantColor(imgUrl) {
       return new Promise((resolve) => {
         const cleanUrl = String(imgUrl || '').trim();
         if (!cleanUrl) return resolve(null);
 
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          try {
-            const canvas = document.createElement('canvas');
-            const size = 24;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return resolve(null);
+        const tryLoad = (useCors) => {
+          const img = new Image();
+          if (useCors) img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              const size = 32;
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) return resolve(null);
 
-            ctx.drawImage(img, 0, 0, size, size);
-            const data = ctx.getImageData(0, 0, size, size).data;
-            const scores = {};
+              ctx.drawImage(img, 0, 0, size, size);
+              const data = ctx.getImageData(0, 0, size, size).data;
+              const buckets = {};
 
-            for (let i = 0; i < data.length; i += 4) {
-              const alpha = data[i + 3];
-              if (alpha < 128) continue;
-              const r = data[i];
-              const g = data[i + 1];
-              const b = data[i + 2];
-              const key = classifyColorKeyFromRgb(r, g, b);
-              if (!key) continue;
+              for (let i = 0; i < data.length; i += 4) {
+                const alpha = data[i + 3];
+                if (alpha < 128) continue;
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                const key = classifyColorKeyFromRgb(r, g, b);
+                if (!key) continue;
 
-              const maxC = Math.max(r, g, b);
-              const minC = Math.min(r, g, b);
-              const vibrancy = (maxC - minC) + 1;
-              scores[key] = (scores[key] || 0) + vibrancy;
-            }
-
-            let bestKey = null;
-            let bestScore = 0;
-            Object.entries(scores).forEach(([k, sc]) => {
-              if (sc > bestScore) {
-                bestScore = sc;
-                bestKey = k;
+                const maxC = Math.max(r, g, b);
+                const minC = Math.min(r, g, b);
+                const vibrancy = (maxC - minC) + 1;
+                if (!buckets[key]) {
+                  buckets[key] = { score: 0, rSum: 0, gSum: 0, bSum: 0, weightSum: 0 };
+                }
+                buckets[key].score += vibrancy;
+                buckets[key].rSum += r * vibrancy;
+                buckets[key].gSum += g * vibrancy;
+                buckets[key].bSum += b * vibrancy;
+                buckets[key].weightSum += vibrancy;
               }
-            });
-            resolve(bestKey);
-          } catch (e) {
-            resolve(null);
-          }
+
+              let bestKey = null;
+              let bestBucket = null;
+              Object.entries(buckets).forEach(([k, bucket]) => {
+                if (!bestBucket || bucket.score > bestBucket.score) {
+                  bestKey = k;
+                  bestBucket = bucket;
+                }
+              });
+
+              if (!bestBucket || bestBucket.weightSum <= 0) return resolve(null);
+              resolve({
+                key: bestKey,
+                rgb: [
+                  bestBucket.rSum / bestBucket.weightSum,
+                  bestBucket.gSum / bestBucket.weightSum,
+                  bestBucket.bSum / bestBucket.weightSum
+                ]
+              });
+            } catch (e) {
+              resolve(null);
+            }
+          };
+          img.onerror = () => {
+            if (useCors) {
+              tryLoad(false);
+            } else {
+              resolve(null);
+            }
+          };
+          img.src = cleanUrl;
         };
-        img.onerror = () => resolve(null);
-        img.src = cleanUrl;
+
+        tryLoad(true);
       });
     }
 
-    function applyPaletteToRoot(colorKey) {
-      const palette = THEME_PALETTES[colorKey] || THEME_PALETTES.pink;
+    function applyPaletteToRoot(colorKeyOrObj) {
+      const palette = (colorKeyOrObj && typeof colorKeyOrObj === 'object')
+        ? colorKeyOrObj
+        : (THEME_PALETTES[colorKeyOrObj] || THEME_PALETTES.pink);
       const root = document.documentElement;
       root.style.setProperty('--ui-bg', palette.bg);
       root.style.setProperty('--ui-surface', palette.surface);
@@ -1337,6 +1401,12 @@
       root.style.setProperty('--ui-accent-soft', palette.accentSoft);
       root.style.setProperty('--ui-accent-text', palette.accentText);
       root.style.setProperty('--ui-glow', palette.glow);
+
+      const shell = document.getElementById('app-shell');
+      if (shell) {
+        shell.style.backgroundColor = palette.bg;
+        shell.style.borderColor = palette.border;
+      }
     }
 
     function detectBestSellerColorKey(product) {
@@ -1344,9 +1414,11 @@
       const img = String(product.image || '');
       const hexMatches = img.match(/\/([0-9a-fA-F]{6})(?=\/|\?|$)/g);
       if (hexMatches && hexMatches.length > 0) {
-        const lastHex = hexMatches[hexMatches.length - 1].replace('/', '');
-        const fromHex = classifyColorKeyFromHex(lastHex);
-        if (fromHex) return fromHex;
+        for (let i = hexMatches.length - 1; i >= 0; i -= 1) {
+          const hex = hexMatches[i].replace('/', '');
+          const fromHex = classifyColorKeyFromHex(hex);
+          if (fromHex) return fromHex;
+        }
       }
 
       const text = `${product.name || ''} ${product.category || ''}`.toLowerCase();
@@ -1397,15 +1469,19 @@
         };
       }
 
-      const colorKey = detectBestSellerColorKey(targetProduct);
-      applyPaletteToRoot(colorKey);
+      const fallbackKey = detectBestSellerColorKey(targetProduct);
+      applyPaletteToRoot(fallbackKey);
 
       const imgSrc = targetProduct && targetProduct.image ? String(targetProduct.image) : '';
-      if (imgSrc && imgSrc !== lastAppliedThemeImageSrc) {
+      if (imgSrc) {
         lastAppliedThemeImageSrc = imgSrc;
-        sampleImageDominantColorKey(imgSrc).then((sampledKey) => {
-          if (sampledKey && THEME_PALETTES[sampledKey] && lastAppliedThemeImageSrc === imgSrc) {
-            applyPaletteToRoot(sampledKey);
+        sampleImageDominantColor(imgSrc).then((sampled) => {
+          if (sampled && lastAppliedThemeImageSrc === imgSrc) {
+            if (sampled.rgb) {
+              applyPaletteToRoot(buildCustomPaletteFromRgb(...sampled.rgb));
+            } else if (sampled.key) {
+              applyPaletteToRoot(sampled.key);
+            }
           }
         });
       }
