@@ -2147,31 +2147,18 @@
       });
 
       if (paymentMethod === 'Utang') {
-        const existingUtang = state.utangRecords.find(
-          (u) => !u.paid && String(u.customerName || '').trim().toLowerCase() === customerName.toLowerCase()
-        );
-        if (existingUtang) {
-          existingUtang.amount = (Number(existingUtang.amount) || 0) + total;
-          existingUtang.note = existingUtang.note ? `${existingUtang.note}, ${itemSummary}` : itemSummary;
-          if (!Array.isArray(existingUtang.txIds)) {
-            existingUtang.txIds = existingUtang.txId ? [existingUtang.txId] : [];
-          }
-          existingUtang.txIds.push(txId);
-          existingUtang.createdAt = nowIso;
-        } else {
-          state.utangRecords.unshift({
-            id: `utang-${Date.now()}`,
-            txId,
-            txIds: [txId],
-            customerName,
-            note: itemSummary,
-            amount: total,
-            paidAmount: 0,
-            paid: false,
-            payments: [],
-            createdAt: nowIso
-          });
-        }
+        state.utangRecords.unshift({
+          id: `utang-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          txId,
+          txIds: [txId],
+          customerName,
+          note: itemSummary,
+          amount: total,
+          paidAmount: 0,
+          paid: false,
+          payments: [],
+          createdAt: nowIso
+        });
       }
 
       carts[activeCartDrawerPos] = [];
@@ -2512,26 +2499,17 @@
 
       const nowIso = new Date().toISOString();
       const cleanNote = note || 'Store credit';
-      const existingUtang = state.utangRecords.find(
-        (u) => !u.paid && String(u.customerName || '').trim().toLowerCase() === customerName.toLowerCase()
-      );
 
-      if (existingUtang) {
-        existingUtang.amount = (Number(existingUtang.amount) || 0) + amount;
-        existingUtang.note = existingUtang.note ? `${existingUtang.note}, ${cleanNote}` : cleanNote;
-        existingUtang.createdAt = nowIso;
-      } else {
-        state.utangRecords.unshift({
-          id: `utang-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          customerName,
-          note: cleanNote,
-          amount,
-          paidAmount: 0,
-          paid: false,
-          payments: [],
-          createdAt: nowIso
-        });
-      }
+      state.utangRecords.unshift({
+        id: `utang-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        customerName,
+        note: cleanNote,
+        amount,
+        paidAmount: 0,
+        paid: false,
+        payments: [],
+        createdAt: nowIso
+      });
 
       document.getElementById('utang-customer-input').value = '';
       document.getElementById('utang-note-input').value = '';
