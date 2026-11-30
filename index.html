@@ -289,14 +289,25 @@
       <!-- TAB 1: STORE POS -->
       <section id="tab-store" class="space-y-3.5">
         <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-3">
             <div>
               <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Store Daily Sales</p>
               <p id="store-sales-banner" class="text-xl font-black mt-0.5">₱0.00</p>
             </div>
-            <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
-              <p id="store-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
+            <div class="flex items-center gap-2.5">
+              <div id="store-best-seller-banner-box" class="hidden items-center gap-2 bg-white/10 border border-white/15 rounded-2xl px-2.5 py-1.5 max-w-[165px]">
+                <img id="store-best-seller-banner-img" src="" alt="Best Selling Today"
+                  onerror="this.onerror=null;this.src='https://placehold.co/120x120/fce7f3/be185d?text=Top+1';"
+                  class="w-9 h-9 rounded-xl object-contain bg-white shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-[9px] font-extrabold uppercase tracking-wider text-amber-300 leading-none">Best Today</p>
+                  <p id="store-best-seller-banner-name" class="text-[10px] font-bold text-white truncate mt-0.5"></p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
+                <p id="store-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
+              </div>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
@@ -1190,6 +1201,7 @@
     let selectedUtangFilter = 'unpaid';
     let activeCartPos = 'store';
     let carts = { store: [], softdrinks: [], cigarettes: [] };
+    let activeGradientButtonEl = null;
     let lowStockModalPos = 'store';
     let lowStockModalAllCounters = false;
     let lowStockModalType = 'out';
@@ -1355,6 +1367,101 @@
       renderAll();
     }
 
+    // STORE CATALOG, CATEGORIES & PRODUCT CARDS
+    function setStoreCategory(cat) {
+      selectedStoreCategory = cat || 'All';
+      renderStoreCatalog();
+    }
+
+    function renderProductCard(p) {
+      const stock = Number(p.stock) || 0;
+      const lowTh = Number(p.lowStockThreshold) || 5;
+      const isOut = stock <= 0;
+      const isLow = !isOut && stock <= lowTh;
+      const safeName = escapeHtml(p.name || 'Product');
+      const safeCat = escapeHtml(p.category || 'General');
+      const safePos = escapeHtml(p.pos || 'store');
+      const safeId = escapeHtml(p.id);
+      const fallbackImg = `https://placehold.co/300x300/fce7f3/be185d?text=${encodeURIComponent(p.name || 'Item')}`;
+      const imgSrc = escapeHtml((p.image || '').trim() || fallbackImg);
+
+      return `
+        <div class="smooth-card bg-white rounded-3xl p-3 border border-pink-100/90 shadow-card flex flex-col justify-between gap-2.5">
+          <div class="relative w-full aspect-square rounded-2xl bg-pink-50/50 border border-pink-100/60 overflow-hidden flex items-center justify-center">
+            <img src="${imgSrc}" alt="${safeName}"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+              class="w-full h-full object-contain p-1.5" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-black ${
+              isOut
+                ? 'bg-rose-600 text-white'
+                : isLow
+                  ? 'bg-amber-400 text-slate-950'
+                  : 'bg-white/95 text-slate-700 border border-slate-200/80'
+            }">${isOut ? 'Out' : stock + ' left'}</span>
+            <button type="button" onclick="openEditorModal('${safePos}', '${safeId}')" title="Edit Product"
+              class="absolute top-2 right-2 w-7 h-7 rounded-xl bg-white/95 hover:bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] font-black flex items-center justify-center shadow-xs">
+              ✎
+            </button>
+          </div>
+          <div class="space-y-0.5 min-w-0">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 truncate">${safeCat}</p>
+            <h4 class="text-xs font-black text-slate-900 leading-snug line-clamp-2">${safeName}</h4>
+          </div>
+          <div class="flex items-center justify-between gap-1.5 pt-1">
+            <span class="text-sm font-black theme-accent-text">${formatCurrency(p.price)}</span>
+            <button type="button" onclick="addToCart('${safeId}')" ${isOut ? 'disabled' : ''}
+              class="px-3 py-1.5 rounded-xl text-xs font-black transition ${
+                isOut
+                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                  : 'bg-brand-purple hover:bg-brand-purpleDark text-white shadow-xs'
+              }">${isOut ? 'Sold Out' : '+ Cart'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStoreCatalog() {
+      updateCounterBanners('store');
+      const storeProducts = state.products.filter((p) => p.pos === 'store');
+      const categories = ['All', ...Array.from(new Set(storeProducts.map((p) => (p.category || 'General').trim()).filter(Boolean)))];
+      if (!categories.includes(selectedStoreCategory)) {
+        selectedStoreCategory = 'All';
+      }
+
+      const chipsEl = document.getElementById('store-category-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = categories
+          .map((cat) => {
+            const isSelected = cat === selectedStoreCategory;
+            return `<button type="button" onclick="setStoreCategory('${escapeHtml(cat)}')"
+              class="px-3.5 py-2 rounded-2xl text-xs font-extrabold shrink-0 transition ${
+                isSelected
+                  ? 'nav-btn-active-highlight text-white shadow-xs'
+                  : 'bg-white hover:bg-pink-50 text-slate-700 border border-pink-200/80'
+              }">${escapeHtml(cat)}</button>`;
+          })
+          .join('');
+      }
+
+      const q = (document.getElementById('store-search')?.value || '').trim().toLowerCase();
+      const filtered = storeProducts.filter((p) => {
+        const matchesCat = selectedStoreCategory === 'All' || (p.category || 'General').trim() === selectedStoreCategory;
+        const matchesQuery =
+          !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q) ||
+          (p.barcode || '').toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      const gridEl = document.getElementById('store-catalog-grid');
+      if (gridEl) {
+        gridEl.innerHTML = filtered.length
+          ? filtered.map(renderProductCard).join('')
+          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No store products found.</div>`;
+      }
+    }
+
     // METRICS & CALCULATIONS
     function isSameWeek(dayKey, refDate = new Date()) {
       const [y, m, d] = dayKey.split('-').map(Number);
@@ -1366,6 +1473,34 @@
       const end = new Date(start);
       end.setDate(start.getDate() + 7);
       return target >= start && target < end;
+    }
+
+    function getTransactionGrossAmount(tx) {
+      if (!tx) return 0;
+      if (tx.counter === 'gcash') {
+        const principal = Number(tx.principal);
+        if (!Number.isNaN(principal) && principal > 0) return principal;
+      }
+      if (typeof tx.total === 'number' && !Number.isNaN(tx.total)) {
+        return Number(tx.total);
+      }
+      if (Array.isArray(tx.items) && tx.items.length) {
+        const itemsSum = tx.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
+        return Math.max(0, itemsSum - (Number(tx.discount) || 0));
+      }
+      return 0;
+    }
+
+    function getTransactionProfitAmount(tx) {
+      if (!tx) return 0;
+      if (typeof tx.profit === 'number' && !Number.isNaN(tx.profit)) {
+        return Number(tx.profit);
+      }
+      const gross = getTransactionGrossAmount(tx);
+      const costSum = Array.isArray(tx.items)
+        ? tx.items.reduce((sum, it) => sum + (Number(it.cost) || 0) * (Number(it.qty) || 1), 0)
+        : 0;
+      return gross - costSum;
     }
 
     function computeTimeMetrics(posFilter = null) {
@@ -1382,11 +1517,12 @@
 
       state.transactions.forEach((tx) => {
         if (tx.voided) return;
-        if (posFilter && tx.counter !== posFilter) return;
+        const txCounter = (tx.counter || 'store').toLowerCase();
+        if (posFilter && txCounter !== posFilter.toLowerCase()) return;
         const dk = tx.dayKey || getLocalDayKey(tx.timestamp);
         const mk = dk.slice(0, 7);
-        const amount = Number(tx.total) || 0;
-        const profit = Number(tx.profit) || 0;
+        const amount = getTransactionGrossAmount(tx);
+        const profit = getTransactionProfitAmount(tx);
 
         if (dk === todayKey) {
           dailySales += amount;
@@ -1403,7 +1539,8 @@
       });
 
       state.expenses.forEach((exp) => {
-        if (posFilter && exp.counter !== posFilter) return;
+        const expCounter = (exp.counter || 'store').toLowerCase();
+        if (posFilter && expCounter !== posFilter.toLowerCase()) return;
         const dk = exp.dayKey || getLocalDayKey(exp.timestamp);
         const mk = dk.slice(0, 7);
         const amt = Number(exp.amount) || 0;
@@ -1433,8 +1570,8 @@
         if (tx.voided) return;
         const dk = tx.dayKey || getLocalDayKey(tx.timestamp);
         if (dk === dayKey) {
-          sales += Number(tx.total) || 0;
-          profit += Number(tx.profit) || 0;
+          sales += getTransactionGrossAmount(tx);
+          profit += getTransactionProfitAmount(tx);
         }
       });
 
@@ -1466,86 +1603,24 @@
       setTxt(`${pos}-monthly-sales`, formatCurrency(m.monthlyNet));
       setTxt(`${pos}-orig-total`, formatCurrency(origTotal));
       setTxt(`${pos}-sell-total`, formatCurrency(sellTotal));
-    }
 
-    // CATALOG RENDERING
-    function renderProductCard(p) {
-      const stock = Number(p.stock) || 0;
-      const lowLimit = Number(p.lowStockThreshold) || 5;
-      const isOut = stock <= 0;
-      const isLow = stock > 0 && stock <= lowLimit;
-      const imgSrc = p.image || `https://placehold.co/300x300/fce7f3/be185d?text=${encodeURIComponent(p.name)}`;
-
-      const badgeHtml = isOut
-        ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">OUT OF STOCK</span>`
-        : isLow
-          ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">LOW: ${stock}</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Stock: ${stock}</span>`;
-
-      return `
-        <div class="smooth-card bg-white rounded-3xl p-3 border border-slate-100 shadow-card flex flex-col justify-between gap-2">
-          <div onclick="addToCart('${escapeHtml(p.id)}')" class="cursor-pointer space-y-2">
-            <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}"
-                onerror="this.onerror=null;this.src='https://placehold.co/300x300/fce7f3/be185d?text=Item';"
-                class="w-full h-full object-cover ${isOut ? 'opacity-45 grayscale' : ''}" />
-              <div class="absolute top-1.5 left-1.5">${badgeHtml}</div>
-            </div>
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">${escapeHtml(p.category || 'General')}</p>
-              <h4 class="text-xs font-extrabold text-slate-900 line-clamp-2 leading-snug min-h-[2.2rem]">${escapeHtml(p.name)}</h4>
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100">
-            <span class="text-sm font-black theme-accent-text">${formatCurrency(p.price)}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="openEditorModal('${escapeHtml(p.pos)}', '${escapeHtml(p.id)}')"
-                class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold">Edit</button>
-              <button type="button" onclick="addToCart('${escapeHtml(p.id)}')" ${isOut ? 'disabled' : ''}
-                class="px-2.5 py-1.5 rounded-xl text-[11px] font-black ${
-                  isOut ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-brand-purple text-white'
-                }">+ Add</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderStoreCatalog() {
-      updateCounterBanners('store');
-      const storeProducts = state.products.filter((p) => p.pos === 'store');
-      const categories = ['All', ...new Set(storeProducts.map((p) => p.category || 'General'))];
-      if (!categories.includes(selectedStoreCategory)) selectedStoreCategory = 'All';
-
-      const chipsEl = document.getElementById('store-category-chips');
-      if (chipsEl) {
-        chipsEl.innerHTML = categories
-          .map((cat) => {
-            const active = cat === selectedStoreCategory;
-            return `<button type="button" onclick="selectedStoreCategory='${escapeHtml(cat)}';renderStoreCatalog()"
-              class="px-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 transition ${
-                active ? 'bg-brand-purple text-white' : 'bg-white text-slate-600 border border-slate-200'
-              }">${escapeHtml(cat)}</button>`;
-          })
-          .join('');
-      }
-
-      const q = (document.getElementById('store-search')?.value || '').trim().toLowerCase();
-      const filtered = storeProducts.filter((p) => {
-        const matchCat = selectedStoreCategory === 'All' || (p.category || 'General') === selectedStoreCategory;
-        const matchQuery =
-          !q ||
-          (p.name || '').toLowerCase().includes(q) ||
-          (p.category || '').toLowerCase().includes(q) ||
-          (p.barcode || '').toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      });
-
-      const gridEl = document.getElementById('store-catalog-grid');
-      if (gridEl) {
-        gridEl.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No store products found.</div>`;
+      if (pos === 'store') {
+        const top1 = getDailyTop10Products()[0];
+        const box = document.getElementById('store-best-seller-banner-box');
+        const img = document.getElementById('store-best-seller-banner-img');
+        const nameEl = document.getElementById('store-best-seller-banner-name');
+        if (box && img && nameEl) {
+          if (top1) {
+            const prod = state.products.find((p) => p.id === top1.productId || p.name === top1.name);
+            img.src = top1.image || prod?.image || `https://placehold.co/120x120/fce7f3/be185d?text=${encodeURIComponent(top1.name)}`;
+            nameEl.textContent = top1.name;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+          } else {
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+          }
+        }
       }
     }
 
