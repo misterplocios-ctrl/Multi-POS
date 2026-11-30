@@ -226,51 +226,11 @@
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
-      min-height: 40px;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
-    }
-    @media (max-width: 639px) {
-      .modal-panel-polished {
-        max-height: 92vh;
-        padding: 1rem !important;
-      }
     }
     button:active:not(:disabled),
     [role="button"]:active:not(:disabled) {
       transform: scale(0.94);
-      background-image: linear-gradient(135deg, var(--ui-accent-light) 0%, var(--ui-accent) 52%, var(--ui-accent-dark) 100%) !important;
-      color: #FFFFFF !important;
-      border-color: transparent !important;
-      box-shadow: 0 8px 20px -6px var(--ui-glow) !important;
-    }
-    button.btn-press-gradient,
-    [role="button"].btn-press-gradient {
-      background-image: linear-gradient(135deg, var(--ui-accent-light) 0%, var(--ui-accent) 52%, var(--ui-accent-dark) 100%) !important;
-      color: #FFFFFF !important;
-      border-color: transparent !important;
-      box-shadow: 0 8px 20px -6px var(--ui-glow) !important;
-    }
-    .category-chip-active {
-      background-image: linear-gradient(135deg, var(--ui-accent-light) 0%, var(--ui-accent) 52%, var(--ui-accent-dark) 100%) !important;
-      color: #FFFFFF !important;
-      border-color: transparent !important;
-      box-shadow: 0 8px 20px -6px var(--ui-glow) !important;
-    }
-    @keyframes buttonPressFlash {
-      0% {
-        background-image: linear-gradient(135deg, var(--ui-accent-light) 0%, var(--ui-accent) 52%, var(--ui-accent-dark) 100%);
-        color: #FFFFFF;
-        border-color: transparent;
-        box-shadow: 0 8px 20px -6px var(--ui-glow);
-      }
-      100% {
-        background-image: none;
-        box-shadow: none;
-      }
-    }
-    button.btn-press-flash,
-    [role="button"].btn-press-flash {
-      animation: buttonPressFlash 0.24s ease-out forwards;
     }
     @media (prefers-reduced-motion: reduce) {
       .tab-smooth-enter,
@@ -290,22 +250,14 @@
     <!-- TOP HEADER -->
     <header style="background-color: color-mix(in srgb, var(--ui-bg) 92%, white 8%); border-color: var(--ui-border);" class="sticky top-0 z-30 backdrop-blur px-4 md:px-6 pt-3 pb-2.5 border-b flex flex-col gap-2 md:rounded-t-[2rem] transition-colors duration-300">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button type="button" onclick="switchTab('reports')" title="Reports & Menu"
-            class="w-10 h-10 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 border border-slate-200/90 flex items-center justify-center shadow-xs shrink-0 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
-            </svg>
-          </button>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="text-base md:text-lg font-black tracking-tight text-slate-900 leading-tight truncate">Sari-Sari Counter</h1>
-              <span class="hidden sm:inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200/80">Storefront</span>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
-              <p id="header-subtitle" class="text-[11px] font-semibold text-slate-500 leading-tight truncate">Store POS</p>
-              <span id="best-seller-ui-pill" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full theme-accent-badge border truncate max-w-[210px]"></span>
-            </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base md:text-lg font-black tracking-tight text-slate-900 leading-tight truncate">Sari-Sari Counter</h1>
+            <span class="hidden sm:inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200/80">Storefront</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+            <p id="header-subtitle" class="text-[11px] font-semibold text-slate-500 leading-tight truncate">Store POS</p>
+            <span id="best-seller-ui-pill" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full theme-accent-badge border truncate max-w-[210px]"></span>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -336,74 +288,53 @@
     <main class="flex-1 px-4 md:px-6 pt-3 pb-6 space-y-4">
 
       <!-- TAB 1: STORE POS -->
-      <section id="tab-store" class="space-y-4">
-        <!-- Pill Search Bar with Filter/Scan & + Item -->
-        <div class="flex items-center gap-2">
-          <div class="flex-1 flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2.5 shadow-xs">
-            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-            </svg>
-            <input id="store-search" type="search" oninput="renderStoreCatalog()" placeholder="What are you looking for?"
-              class="w-full bg-transparent text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-            <button type="button" onclick="openBarcodeScanner('pos')" title="Scan Barcode"
-              class="text-slate-600 hover:text-slate-900 p-1 rounded-full shrink-0 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10M10 18h4" />
-              </svg>
-            </button>
+      <section id="tab-store" class="space-y-3.5">
+        <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Store Daily Sales</p>
+              <p id="store-sales-banner" class="text-xl font-black mt-0.5">₱0.00</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
+              <p id="store-profit-banner" class="text-lg font-black text-emerald-300 mt-0.5">₱0.00</p>
+            </div>
           </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Total Amount</p>
+              <p id="total-amount-store" class="text-xs font-black">₱0.00</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Weekly Sales</p>
+              <p id="store-weekly-sales" class="text-xs font-black">₱0.00</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-300 font-semibold">Monthly Net</p>
+              <p id="store-monthly-sales" class="text-xs font-black">₱0.00</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 pt-1 border-t border-white/10">
+            <span>Capital Value: <strong id="store-orig-total" class="text-white">₱0.00</strong></span>
+            <span>Retail Value: <strong id="store-sell-total" class="text-emerald-300">₱0.00</strong></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="store-search" type="search" oninput="renderStoreCatalog()" placeholder="Search store products or barcode..."
+            class="flex-1 rounded-2xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+          <button type="button" onclick="openBarcodeScanner('pos')" title="Scan Barcode"
+            class="px-3 py-2.5 rounded-2xl bg-white border border-pink-200/80 text-slate-700 text-xs font-extrabold shrink-0">
+            Scan
+          </button>
           <button type="button" onclick="openEditorModal('store')"
-            class="px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-full bg-brand-purple text-white text-xs sm:text-sm font-black shrink-0 shadow-xs">
+            class="px-3.5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">
             + Item
           </button>
         </div>
 
-        <!-- Featured Hero Sales Banner Card -->
-        <div id="store-hero-banner" style="background: linear-gradient(125deg, var(--ui-accent) 0%, var(--ui-accent-dark) 100%);" class="relative overflow-hidden text-white rounded-[1.75rem] p-4 sm:p-5 shadow-card space-y-3">
-          <img id="store-banner-bestseller-img" src="" alt="Best Selling Today"
-            class="hidden w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain bg-white/95 p-1.5 shadow-md shrink-0 border border-white/40" />
-          <div class="relative z-10 flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap">
-            <div class="min-w-0 flex-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-white/95 text-slate-900 text-[10px] font-black tracking-wide">Daily Store Sales</span>
-              <p id="store-sales-banner" class="text-xl sm:text-2xl font-black tracking-tight mt-2">₱0.00</p>
-              <p class="text-[11px] font-semibold text-white/90">Daily Profit: <strong id="store-profit-banner" class="text-white">₱0.00</strong></p>
-              <p id="store-banner-bestseller-label" class="hidden text-[10px] font-extrabold text-white/90 mt-1 truncate">🏆 Best Seller Today: <span id="store-banner-bestseller-name"></span></p>
-            </div>
-            <img id="store-banner-bestseller-img-slot" src="" alt="" style="display:none;" />
-          </div>
-        <div class="relative z-10 grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2 pt-2.5 border-t border-white/20 text-center">
-            <div class="bg-white/15 rounded-2xl py-1.5 px-1">
-              <p class="text-[9px] text-white/80 font-bold uppercase">Weekly Sales</p>
-              <p id="store-weekly-sales" class="text-xs font-black">₱0.00</p>
-            </div>
-            <div class="bg-white/15 rounded-2xl py-1.5 px-1">
-              <p class="text-[9px] text-white/80 font-bold uppercase">Monthly Net</p>
-              <p id="store-monthly-sales" class="text-xs font-black">₱0.00</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] font-bold text-white/90 pt-0.5">
-            <span>Capital Value: <strong id="store-orig-total" class="text-white">₱0.00</strong></span>
-            <span>Retail Value: <strong id="store-sell-total" class="text-white">₱0.00</strong></span>
-          </div>
-        </div>
-
-        <!-- Categories Section -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-black text-slate-900">Categories</h2>
-            <button type="button" onclick="selectedStoreCategory='All';renderStoreCatalog()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900">See all</button>
-          </div>
-          <div id="store-category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-        </div>
-
-        <!-- Store Catalog Grid -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-black text-slate-900">Store Items</h2>
-            <span class="text-[11px] font-semibold text-slate-400">Tap item to add</span>
-          </div>
-          <div id="store-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-        </div>
+        <div id="store-category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="store-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- TAB 2: SOFTDRINKS POS -->
@@ -443,12 +374,12 @@
           <input id="softdrinks-search" type="search" oninput="renderSoftdrinksCatalog()" placeholder="Search softdrinks..."
             class="flex-1 rounded-2xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
           <button type="button" onclick="openEditorModal('softdrinks')"
-            class="px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-2xl bg-brand-purple text-white text-xs sm:text-sm font-black shrink-0">
+            class="px-3.5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">
             + Drink
           </button>
         </div>
 
-        <div id="softdrinks-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3"></div>
+        <div id="softdrinks-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- TAB 3: CIGARETTES POS -->
@@ -488,12 +419,12 @@
           <input id="cigarettes-search" type="search" oninput="renderCigarettesCatalog()" placeholder="Search cigarettes / yosi..."
             class="flex-1 rounded-2xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
           <button type="button" onclick="openEditorModal('cigarettes')"
-            class="px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-2xl bg-brand-purple text-white text-xs sm:text-sm font-black shrink-0">
+            class="px-3.5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">
             + Yosi
           </button>
         </div>
 
-        <div id="cigarettes-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3"></div>
+        <div id="cigarettes-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- TAB 4: GCASH & E-LOAD -->
@@ -536,12 +467,12 @@
             <button type="button" id="gcash-type-eload" onclick="setGcashType('eload')" class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition">E-Load</button>
           </div>
           <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" onclick="setGcashAmount(100)" class="min-h-[40px] py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱100</button>
-            <button type="button" onclick="setGcashAmount(300)" class="min-h-[40px] py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱300</button>
-            <button type="button" onclick="setGcashAmount(500)" class="min-h-[40px] py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱500</button>
-            <button type="button" onclick="setGcashAmount(1000)" class="min-h-[40px] py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱1,000</button>
+            <button type="button" onclick="setGcashAmount(100)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱100</button>
+            <button type="button" onclick="setGcashAmount(300)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱300</button>
+            <button type="button" onclick="setGcashAmount(500)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱500</button>
+            <button type="button" onclick="setGcashAmount(1000)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">₱1,000</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Amount (₱)</label>
               <input id="gcash-amount" type="number" step="0.01" oninput="autoSuggestGcashFee()" placeholder="0.00"
@@ -556,20 +487,18 @@
           <input id="gcash-note" type="text" placeholder="Customer name or mobile # (optional)"
             class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
           <button type="button" onclick="recordGcashTransaction()"
-            class="w-full min-h-[44px] py-3 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-xs sm:text-sm font-black shadow-card">
+            class="w-full py-3 rounded-2xl bg-brand-purple hover:bg-brand-purpleDark text-white text-xs sm:text-sm font-black shadow-card">
             Record GCash / E-Load
           </button>
         </div>
 
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
           <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Manage GCash Capital / Puhunan</h4>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="flex items-center gap-2">
             <input id="gcash-puhunan-input" type="number" step="0.01" placeholder="Enter amount..."
-              class="flex-1 rounded-2xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="addGcashPuhunan()" class="flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold">+ Add</button>
-              <button type="button" onclick="setGcashPuhunan()" class="flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-2xl bg-slate-800 text-white text-xs font-extrabold">Set</button>
-            </div>
+              class="flex-1 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <button type="button" onclick="addGcashPuhunan()" class="px-3 py-2 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold">+ Add</button>
+            <button type="button" onclick="setGcashPuhunan()" class="px-3 py-2 rounded-2xl bg-slate-800 text-white text-xs font-extrabold">Set</button>
           </div>
         </div>
       </section>
@@ -593,16 +522,16 @@
 
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
           <h3 class="text-xs font-black uppercase tracking-wider text-slate-700">+ Add Customer Utang</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 gap-2">
             <input id="utang-customer-input" type="text" placeholder="Customer name..."
-              class="rounded-2xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
             <input id="utang-amount-input" type="number" step="0.01" placeholder="Amount (₱)"
-              class="rounded-2xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
           </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="flex items-center gap-2">
             <input id="utang-note-input" type="text" placeholder="Items / note (e.g. 2x Pancit Canton, Coke)"
-              class="flex-1 rounded-2xl border border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
-            <button type="button" onclick="addManualUtang()" class="min-h-[42px] px-5 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">Save</button>
+              class="flex-1 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <button type="button" onclick="addManualUtang()" class="px-4 py-2 rounded-2xl bg-brand-purple text-white text-xs font-black shrink-0">Save</button>
           </div>
         </div>
 
@@ -799,41 +728,41 @@
 
     <!-- BOTTOM NAVIGATION DOCK -->
     <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[95%] max-w-md md:max-w-2xl liquid-glass-dock rounded-full p-1.5 grid grid-cols-6 gap-1">
-      <button type="button" id="nav-store" onclick="switchTab('store')" class="min-h-[42px] py-1.5 px-1 rounded-full text-[10px] sm:text-[11px] font-extrabold text-slate-900 nav-btn-float nav-btn-active-highlight transition flex flex-col items-center justify-center gap-0.5">
+      <button type="button" id="nav-store" onclick="switchTab('store')" class="py-1.5 px-1 rounded-full text-[10px] font-extrabold text-slate-900 nav-btn-float nav-btn-active-highlight transition flex flex-col items-center justify-center gap-0.5">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9h18M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M9 20v-6h6v6" />
         </svg>
-        <span class="truncate max-w-full">Store</span>
+        <span>Store</span>
       </button>
-      <button type="button" id="nav-softdrinks" onclick="switchTab('softdrinks')" class="min-h-[42px] py-1.5 px-1 rounded-2xl text-[10px] sm:text-[11px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+      <button type="button" id="nav-softdrinks" onclick="switchTab('softdrinks')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l-1 4v13a1 1 0 01-1 1h-4a1 1 0 01-1-1V7L8 3zm1 6h6" />
         </svg>
-        <span class="truncate max-w-full">Drinks</span>
+        <span>Drinks</span>
       </button>
-      <button type="button" id="nav-cigarettes" onclick="switchTab('cigarettes')" class="min-h-[42px] py-1.5 px-1 rounded-2xl text-[10px] sm:text-[11px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+      <button type="button" id="nav-cigarettes" onclick="switchTab('cigarettes')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 15h14v4H3v-4zm14 0h4v4h-4v-4zm1-4c0-1.5 1.5-2 1.5-3.5S18 5.5 18 4m-3 7c0-1.5 1.5-2 1.5-3.5S15 5.5 15 4" />
         </svg>
-        <span class="truncate max-w-full">Yosi</span>
+        <span>Yosi</span>
       </button>
-      <button type="button" id="nav-gcash" onclick="switchTab('gcash')" class="min-h-[42px] py-1.5 px-1 rounded-2xl text-[10px] sm:text-[11px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+      <button type="button" id="nav-gcash" onclick="switchTab('gcash')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm2 7h6m-6 4h4" />
         </svg>
-        <span class="truncate max-w-full">GCash</span>
+        <span>GCash</span>
       </button>
-      <button type="button" id="nav-utang" onclick="switchTab('utang')" class="min-h-[42px] py-1.5 px-1 rounded-2xl text-[10px] sm:text-[11px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+      <button type="button" id="nav-utang" onclick="switchTab('utang')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h4" />
         </svg>
-        <span class="truncate max-w-full">Utang</span>
+        <span>Utang</span>
       </button>
-      <button type="button" id="nav-reports" onclick="switchTab('reports')" class="min-h-[42px] py-1.5 px-1 rounded-2xl text-[10px] sm:text-[11px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
+      <button type="button" id="nav-reports" onclick="switchTab('reports')" class="py-1.5 px-1 rounded-2xl text-[10px] font-bold theme-accent-badge transition flex flex-col items-center justify-center gap-0.5">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
-        <span class="truncate max-w-full">Reports</span>
+        <span>Reports</span>
       </button>
     </nav>
 
@@ -915,15 +844,8 @@
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Category</label>
-              <div class="relative">
-                <input id="editor-category" type="text" autocomplete="off"
-                  oninput="handleEditorCategoryInput()" onfocus="handleEditorCategoryInput()"
-                  placeholder="e.g. Noodles, Snacks"
-                  class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
-                <div id="editor-category-suggestions"
-                  class="hidden absolute left-0 right-0 top-full mt-1 z-20 bg-white border border-slate-200 rounded-2xl shadow-float max-h-36 overflow-y-auto divide-y divide-slate-100">
-                </div>
-              </div>
+              <input id="editor-category" type="text" placeholder="e.g. Noodles, Snacks"
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900" />
             </div>
           </div>
           <div>
@@ -1545,51 +1467,6 @@
       setTxt(`${pos}-monthly-sales`, formatCurrency(m.monthlyNet));
       setTxt(`${pos}-orig-total`, formatCurrency(origTotal));
       setTxt(`${pos}-sell-total`, formatCurrency(sellTotal));
-
-      if (pos === 'store') {
-        updateStoreBannerBestSeller();
-      }
-    }
-
-    function updateStoreBannerBestSeller() {
-      const imgEl = document.getElementById('store-banner-bestseller-img');
-      const labelEl = document.getElementById('store-banner-bestseller-label');
-      const nameEl = document.getElementById('store-banner-bestseller-name');
-      const heroEl = document.getElementById('store-hero-banner');
-      if (!imgEl) return;
-
-      const dailyTop10 = getDailyTop10Products();
-      const topToday = dailyTop10[0];
-
-      if (!topToday) {
-        imgEl.classList.add('hidden');
-        imgEl.removeAttribute('src');
-        if (labelEl) labelEl.classList.add('hidden');
-        return;
-      }
-
-      const matchedProd = state.products.find(
-        (p) => (topToday.productId && p.id === topToday.productId) || p.name === topToday.name
-      );
-      const bestImg =
-        topToday.image ||
-        matchedProd?.image ||
-        `https://placehold.co/200x200/ffffff/161815?text=${encodeURIComponent(topToday.name || 'Best')}`;
-
-      imgEl.src = bestImg;
-      imgEl.alt = topToday.name || 'Best Selling Today';
-      imgEl.onerror = () => {
-        imgEl.src = `https://placehold.co/200x200/ffffff/161815?text=${encodeURIComponent(topToday.name || 'Best')}`;
-      };
-      imgEl.classList.remove('hidden');
-
-      if (heroEl && heroEl.firstElementChild !== imgEl) {
-        const headerRow = heroEl.querySelector('.relative.z-10.flex');
-        if (headerRow) headerRow.appendChild(imgEl);
-      }
-
-      if (nameEl) nameEl.textContent = `${topToday.name} (${topToday.qty} sold)`;
-      if (labelEl) labelEl.classList.remove('hidden');
     }
 
     // CATALOG RENDERING
@@ -1604,32 +1481,32 @@
         ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">OUT OF STOCK</span>`
         : isLow
           ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">LOW: ${stock}</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-white/95 text-slate-800 text-[10px] font-extrabold shadow-2xs">Stock: ${stock}</span>`;
+          : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Stock: ${stock}</span>`;
 
       return `
-        <div class="smooth-card bg-white rounded-[1.5rem] p-2.5 border border-slate-200/70 shadow-card flex flex-col justify-between gap-2">
+        <div class="smooth-card bg-white rounded-3xl p-3 border border-slate-100 shadow-card flex flex-col justify-between gap-2">
           <div onclick="addToCart('${escapeHtml(p.id)}')" class="cursor-pointer space-y-2">
-            <div class="relative aspect-square rounded-[1.15rem] overflow-hidden bg-slate-50 p-1.5 flex items-center justify-center">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100">
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}"
                 onerror="this.onerror=null;this.src='https://placehold.co/300x300/fce7f3/be185d?text=Item';"
-                class="w-full h-full object-contain ${isOut ? 'opacity-45 grayscale' : ''}" />
-              <div class="absolute top-2 left-2">${badgeHtml}</div>
-              <button type="button" onclick="event.stopPropagation();openEditorModal('${escapeHtml(p.pos)}', '${escapeHtml(p.id)}')" title="Edit Product"
-                class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 hover:bg-white text-slate-700 border border-slate-200/80 flex items-center justify-center text-[10px] font-extrabold shadow-2xs">
-                ✎
-              </button>
+                class="w-full h-full object-cover ${isOut ? 'opacity-45 grayscale' : ''}" />
+              <div class="absolute top-1.5 left-1.5">${badgeHtml}</div>
             </div>
-            <div class="px-0.5">
+            <div>
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">${escapeHtml(p.category || 'General')}</p>
               <h4 class="text-xs font-extrabold text-slate-900 line-clamp-2 leading-snug min-h-[2.2rem]">${escapeHtml(p.name)}</h4>
             </div>
           </div>
-          <div class="flex items-center justify-between gap-1.5 px-0.5 pt-1 border-t border-slate-100">
-            <span class="text-sm font-black text-slate-900">${formatCurrency(p.price)}</span>
-            <button type="button" onclick="addToCart('${escapeHtml(p.id)}')" ${isOut ? 'disabled' : ''}
-              class="px-3 py-1.5 rounded-full text-[11px] font-black ${
-                isOut ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-brand-purple text-white'
-              }">+ Add</button>
+          <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100">
+            <span class="text-sm font-black theme-accent-text">${formatCurrency(p.price)}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openEditorModal('${escapeHtml(p.pos)}', '${escapeHtml(p.id)}')"
+                class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold">Edit</button>
+              <button type="button" onclick="addToCart('${escapeHtml(p.id)}')" ${isOut ? 'disabled' : ''}
+                class="px-2.5 py-1.5 rounded-xl text-[11px] font-black ${
+                  isOut ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-brand-purple text-white'
+                }">+ Add</button>
+            </div>
           </div>
         </div>
       `;
@@ -1646,19 +1523,10 @@
         chipsEl.innerHTML = categories
           .map((cat) => {
             const active = cat === selectedStoreCategory;
-            const sampleProd = storeProducts.find((item) => (item.category || 'General') === cat) || storeProducts[0];
-            const thumbSrc = sampleProd?.image || `https://placehold.co/80x80/ebf3e2/161815?text=${encodeURIComponent(cat[0] || 'S')}`;
             return `<button type="button" onclick="selectedStoreCategory='${escapeHtml(cat)}';renderStoreCatalog()"
-              class="pl-1.5 pr-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 flex items-center gap-2 border transition ${
-                active
-                  ? 'category-chip-active text-white border-transparent shadow-xs'
-                  : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
-              }">
-              <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(cat)}"
-                onerror="this.onerror=null;this.src='https://placehold.co/80x80/ebf3e2/161815?text=S';"
-                class="w-6 h-6 rounded-xl object-cover bg-slate-100 shrink-0" />
-              <span>${escapeHtml(cat)}</span>
-            </button>`;
+              class="px-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 transition ${
+                active ? 'bg-brand-purple text-white' : 'bg-white text-slate-600 border border-slate-200'
+              }">${escapeHtml(cat)}</button>`;
           })
           .join('');
       }
@@ -2076,69 +1944,10 @@
       }
 
       modal?.classList.remove('hidden');
-      hideEditorCategorySuggestions();
     }
 
     function closeEditorModal() {
-      hideEditorCategorySuggestions();
       document.getElementById('product-editor-modal')?.classList.add('hidden');
-    }
-
-    function getExistingCategories(posFilter = '') {
-      const set = new Set(['General', 'Rice & Grains', 'Noodles', 'Canned Goods', 'Coffee & Drinks', 'Fresh & Dairy', 'Toiletries', 'Softdrinks', 'Sticks', 'Packs']);
-      state.products.forEach((p) => {
-        if (posFilter && p.pos !== posFilter) return;
-        const cat = (p.category || '').trim();
-        if (cat) set.add(cat);
-      });
-      return Array.from(set).sort((a, b) => a.localeCompare(b));
-    }
-
-    function hideEditorCategorySuggestions() {
-      const box = document.getElementById('editor-category-suggestions');
-      if (box) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
-      }
-    }
-
-    function selectEditorCategory(catName) {
-      const input = document.getElementById('editor-category');
-      if (input) input.value = catName;
-      hideEditorCategorySuggestions();
-    }
-
-    function handleEditorCategoryInput() {
-      const input = document.getElementById('editor-category');
-      const box = document.getElementById('editor-category-suggestions');
-      const posVal = document.getElementById('editor-pos')?.value || '';
-      if (!input || !box) return;
-
-      const query = (input.value || '').trim().toLowerCase();
-      const categories = getExistingCategories(posVal);
-      const matches = query
-        ? categories.filter((c) => c.toLowerCase().includes(query))
-        : categories;
-
-      if (!matches.length) {
-        hideEditorCategorySuggestions();
-        return;
-      }
-
-      box.innerHTML = matches
-        .slice(0, 8)
-        .map(
-          (cat) => `
-          <button type="button" onclick="selectEditorCategory('${escapeHtml(cat)}')"
-            class="w-full px-3 py-2 text-left hover:bg-slate-50 active:bg-slate-100 text-xs font-extrabold text-slate-800 flex items-center justify-between transition">
-            <span>${escapeHtml(cat)}</span>
-            <span class="text-[10px] font-bold text-slate-400">Use</span>
-          </button>
-        `
-        )
-        .join('');
-
-      box.classList.remove('hidden');
     }
 
     function saveProductFromEditor(e) {
@@ -3648,32 +3457,7 @@
         if (wrap && !wrap.contains(e.target)) {
           hideCartUtangSuggestions();
         }
-        const catInput = document.getElementById('editor-category');
-        const catBox = document.getElementById('editor-category-suggestions');
-        if (
-          catInput &&
-          catBox &&
-          !catInput.contains(e.target) &&
-          !catBox.contains(e.target)
-        ) {
-          hideEditorCategorySuggestions();
-        }
       });
-
-      const triggerPressGradient = (target) => {
-        const btn = target && target.closest ? target.closest('button, [role="button"]') : null;
-        if (!btn || btn.disabled) return;
-        document.querySelectorAll('.btn-press-gradient').forEach((prevBtn) => {
-          if (prevBtn !== btn) {
-            prevBtn.classList.remove('btn-press-gradient');
-          }
-        });
-        btn.classList.remove('btn-press-flash');
-        btn.classList.add('btn-press-gradient');
-      };
-
-      document.addEventListener('pointerdown', (e) => triggerPressGradient(e.target), { passive: true });
-      document.addEventListener('click', (e) => triggerPressGradient(e.target), { passive: true });
     });
   </script>
 </body>
