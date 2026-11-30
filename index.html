@@ -1156,9 +1156,9 @@
 
     const THEME_PALETTES = {
       pink: {
-        bg: '#FDF2F8',
+        bg: '#FCE7F3',
         surface: '#FFFFFF',
-        border: '#FBCFE8',
+        border: '#F9A8D4',
         accent: '#DB2777',
         accentDark: '#BE185D',
         accentLight: '#EC4899',
@@ -1167,9 +1167,9 @@
         glow: 'rgba(219, 39, 119, 0.48)'
       },
       red: {
-        bg: '#FEF2F2',
+        bg: '#FEE2E2',
         surface: '#FFFFFF',
-        border: '#FECACA',
+        border: '#FCA5A5',
         accent: '#DC2626',
         accentDark: '#B91C1C',
         accentLight: '#EF4444',
@@ -1178,9 +1178,9 @@
         glow: 'rgba(220, 38, 38, 0.45)'
       },
       green: {
-        bg: '#F0FDF4',
+        bg: '#DCFCE7',
         surface: '#FFFFFF',
-        border: '#BBF7D0',
+        border: '#86EFAC',
         accent: '#16A34A',
         accentDark: '#15803D',
         accentLight: '#22C55E',
@@ -1189,9 +1189,9 @@
         glow: 'rgba(22, 163, 74, 0.45)'
       },
       orange: {
-        bg: '#FFF7ED',
+        bg: '#FFEDD5',
         surface: '#FFFFFF',
-        border: '#FED7AA',
+        border: '#FDBA74',
         accent: '#EA580C',
         accentDark: '#C2410C',
         accentLight: '#F97316',
@@ -1200,9 +1200,9 @@
         glow: 'rgba(234, 88, 12, 0.45)'
       },
       amber: {
-        bg: '#FFFBEB',
+        bg: '#FEF3C7',
         surface: '#FFFFFF',
-        border: '#FDE68A',
+        border: '#FCD34D',
         accent: '#D97706',
         accentDark: '#B45309',
         accentLight: '#F59E0B',
@@ -1211,9 +1211,9 @@
         glow: 'rgba(217, 119, 6, 0.45)'
       },
       blue: {
-        bg: '#EFF6FF',
+        bg: '#DBEAFE',
         surface: '#FFFFFF',
-        border: '#BFDBFE',
+        border: '#93C5FD',
         accent: '#2563EB',
         accentDark: '#1D4ED8',
         accentLight: '#3B82F6',
@@ -1222,9 +1222,9 @@
         glow: 'rgba(37, 99, 235, 0.45)'
       },
       purple: {
-        bg: '#FAF5FF',
+        bg: '#F3E8FF',
         surface: '#FFFFFF',
-        border: '#E9D5FF',
+        border: '#D8B4FE',
         accent: '#9333EA',
         accentDark: '#7E22CE',
         accentLight: '#A855F7',
@@ -1291,12 +1291,12 @@
       const base = [r, g, b];
       const white = [255, 255, 255];
       const black = [15, 23, 42];
-      const bg = rgbToHex(...mixRgb(base, white, 0.92));
-      const border = rgbToHex(...mixRgb(base, white, 0.72));
+      const bg = rgbToHex(...mixRgb(base, white, 0.80));
+      const border = rgbToHex(...mixRgb(base, white, 0.58));
       const accent = rgbToHex(...mixRgb(base, black, 0.12));
       const accentDark = rgbToHex(...mixRgb(base, black, 0.28));
       const accentLight = rgbToHex(...mixRgb(base, white, 0.12));
-      const accentSoft = rgbToHex(...mixRgb(base, white, 0.84));
+      const accentSoft = rgbToHex(...mixRgb(base, white, 0.78));
       return {
         bg,
         surface: '#FFFFFF',
@@ -1418,10 +1418,21 @@
       root.style.setProperty('--ui-accent-text', palette.accentText);
       root.style.setProperty('--ui-glow', palette.glow);
 
+      root.style.backgroundColor = palette.bg;
+      if (document.body) {
+        document.body.style.backgroundColor = palette.bg;
+      }
+
       const shell = document.getElementById('app-shell');
       if (shell) {
         shell.style.backgroundColor = palette.bg;
         shell.style.borderColor = palette.border;
+      }
+
+      const header = document.querySelector('#app-shell > header');
+      if (header) {
+        header.style.backgroundColor = palette.bg;
+        header.style.borderColor = palette.border;
       }
     }
 
