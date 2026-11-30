@@ -1002,6 +1002,13 @@
       </div>
     </div>
 
+    <!-- REPORT DATE DETAILS MODAL -->
+    <div id="report-date-detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+        <div id="report-date-detail-content" class="space-y-3"></div>
+      </div>
+    </div>
+
     <!-- LOW STOCK & OUT OF STOCK PRODUCTS MODAL -->
     <div id="low-stock-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
@@ -3050,12 +3057,15 @@
     }
 
     // REPORTS & LEDGER
-    function onReportDateChange(dateVal) {
+    function onReportDateChange(dateVal, openDetails = false) {
       selectedReportDate = (dateVal || '').trim();
       if (selectedReportDate) {
         showPastLedgerDays = false;
       }
       renderReports();
+      if (openDetails && selectedReportDate) {
+        openReportDateDetailModal(selectedReportDate);
+      }
     }
 
     function clearReportDateFilter() {
@@ -3089,7 +3099,121 @@
       if (monthKey) {
         selectedCalendarMonth = monthKey;
       }
-      onReportDateChange(dayKey);
+      onReportDateChange(dayKey, true);
+    }
+
+    function closeReportDateDetailModal() {
+      const modal = document.getElementById('report-date-detail-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openReportDateDetailModal(dayKey) {
+      const modal = document.getElementById('report-date-detail-modal');
+      const content = document.getElementById('report-date-detail-content');
+      if (!modal || !content || !dayKey) return;
+
+      const parsedDate = new Date(`${dayKey}T00:00:00`);
+      const formattedDate = Number.isNaN(parsedDate.getTime())
+        ? dayKey
+        : parsedDate.toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+      const dm = computeSpecificDateMetrics(dayKey);
+      const dayTxList = state.transactions.filter((tx) => {
+        if (!tx) return false;
+        const p = tx.createdAt ? new Date(tx.createdAt) : null;
+        if (!p || Number.isNaN(p.getTime())) return false;
+        return getLocalDayKey(p) === dayKey;
+      });
+
+      const txHtml = dayTxList.length
+        ? dayTxList.map((tx) => {
+            const timeLabel = tx.createdAt
+              ? new Date(tx.createdAt).toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' })
+              : '';
+            const itemsSum = Array.isArray(tx.items)
+              ? tx.items.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
+              : 0;
+            const summaryAmtMatch = String(tx.summary || '').match(/₱\s*([0-9,.]+)/);
+            const summaryAmt = summaryAmtMatch ? (Number(String(summaryAmtMatch[1]).replace(/,/g, '')) || 0) : 0;
+            const rawTotal = Number(tx.total ?? tx.subtotal ?? 0) || 0;
+            const rawAmount = Number(tx.amount ?? 0) || 0;
+            const amt = tx.kind === 'gcash'
+              ? (rawAmount || summaryAmt || rawTotal)
+              : (rawTotal || itemsSum || rawAmount || summaryAmt);
+
+            const feeMatch = String(tx.summary || '').match(/Fee(?:\s*Earned)?:\s*₱?\s*([0-9,.]+)/i);
+            const fallbackGcashFee = (() => {
+              if (tx.kind !== 'gcash') return 0;
+              if (Number(tx.profit) > 0) return Number(tx.profit);
+              if (amt > 0) {
+                const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
+                if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
+                return Math.max(1, Math.ceil(amt / 500)) * 10;
+              }
+              return 0;
+            })();
+            const displayFee = (Number(tx.fee) || 0) || (feeMatch ? (Number(String(feeMatch[1]).replace(/,/g, '')) || 0) : fallbackGcashFee);
+            const displaySummary = tx.summary || (Array.isArray(tx.items) && tx.items.length
+              ? tx.items.map((i) => `${i.qty}x ${i.name}`).join(', ')
+              : `${String(tx.kind || 'sale').toUpperCase()} transaction`);
+
+            const isVoided = Boolean(tx.voided);
+            return `
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70 flex items-start justify-between gap-2 ${isVoided ? 'opacity-50' : ''}">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${tx.kind === 'expense' ? 'bg-rose-100 text-rose-700' : tx.kind === 'gcash' ? 'bg-sky-100 text-sky-700' : 'bg-purple-100 text-brand-purple'}">
+                      ${escapeHtml(tx.counter || resolveTxCounterKey(tx) || tx.kind || 'sale')}
+                    </span>
+                    ${isVoided ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">VOIDED</span>` : ''}
+                    ${timeLabel ? `<span class="text-[10px] font-semibold text-slate-400">${escapeHtml(timeLabel)}</span>` : ''}
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900 mt-1">${escapeHtml(displaySummary)}</p>
+                  ${tx.kind === 'gcash' ? `<p class="text-[11px] font-bold text-emerald-700">Fee Earned: ${formatCurrency(displayFee)}</p>` : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-xs font-black ${tx.kind === 'expense' ? 'text-rose-600' : 'text-slate-900'}">${tx.kind === 'expense' ? '-' : ''}${formatCurrency(amt)}</p>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs font-semibold text-slate-400 text-center py-6">No transactions recorded on this date.</p>`;
+
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-brand-purple">DATE DETAILS</span>
+            <h3 class="text-base font-black text-slate-900 mt-1">${escapeHtml(formattedDate)}</h3>
+          </div>
+          <button type="button" onclick="closeReportDateDetailModal()" class="text-xs font-extrabold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 bg-brand-dark text-white rounded-2xl p-3 text-center">
+          <div>
+            <p class="text-[10px] font-bold text-pink-200 uppercase">Gross Sales</p>
+            <p class="text-xs font-black mt-0.5">${formatCurrency(dm.sales)}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-emerald-300 uppercase">Profit</p>
+            <p class="text-xs font-black text-emerald-300 mt-0.5">${formatCurrency(dm.profit)}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-rose-300 uppercase">Expenses</p>
+            <p class="text-xs font-black text-rose-300 mt-0.5">${formatCurrency(dm.expenses)}</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Transactions (${dayTxList.length})</p>
+          <div class="space-y-2 max-h-64 overflow-y-auto">${txHtml}</div>
+        </div>
+
+        <button type="button" onclick="closeReportDateDetailModal()" class="w-full py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black">
+          Done
+        </button>
+      `;
+
+      modal.classList.remove('hidden');
     }
 
     function renderMonthlySalesCalendar() {
@@ -3435,7 +3559,7 @@
           const isTodayItem = dk === todayKey;
           const isActive = (!selectedReportDate && !showPastLedgerDays && isTodayItem) || (selectedReportDate === dk);
           const clickVal = isTodayItem ? '' : dk;
-          return `<button type="button" onclick="onReportDateChange('${clickVal}')"
+          return `<button type="button" onclick="onReportDateChange('${clickVal}', true)"
             class="px-3 py-1.5 rounded-2xl text-[11px] font-extrabold whitespace-nowrap transition ${isActive ? 'bg-brand-dark text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
             ${escapeHtml(formatShortDateLabel(dk))}
           </button>`;
