@@ -1151,6 +1151,8 @@
     let cloudSyncDebounceTimer = null;
     let lastAppliedThemeProductId = null;
     let lastAppliedThemeImageSrc = null;
+    let currentAppliedPaletteSignature = '';
+    const sampledColorCache = new Map();
 
     const THEME_PALETTES = {
       pink: {
@@ -1312,6 +1314,9 @@
       return new Promise((resolve) => {
         const cleanUrl = String(imgUrl || '').trim();
         if (!cleanUrl) return resolve(null);
+        if (sampledColorCache.has(cleanUrl)) {
+          return resolve(sampledColorCache.get(cleanUrl));
+        }
 
         const tryLoad = (useCors) => {
           const img = new Image();
@@ -1360,16 +1365,22 @@
                 }
               });
 
-              if (!bestBucket || bestBucket.weightSum <= 0) return resolve(null);
-              resolve({
+              if (!bestBucket || bestBucket.weightSum <= 0) {
+                sampledColorCache.set(cleanUrl, null);
+                return resolve(null);
+              }
+              const result = {
                 key: bestKey,
                 rgb: [
                   bestBucket.rSum / bestBucket.weightSum,
                   bestBucket.gSum / bestBucket.weightSum,
                   bestBucket.bSum / bestBucket.weightSum
                 ]
-              });
+              };
+              sampledColorCache.set(cleanUrl, result);
+              resolve(result);
             } catch (e) {
+              sampledColorCache.set(cleanUrl, null);
               resolve(null);
             }
           };
@@ -1377,6 +1388,7 @@
             if (useCors) {
               tryLoad(false);
             } else {
+              sampledColorCache.set(cleanUrl, null);
               resolve(null);
             }
           };
@@ -1391,6 +1403,10 @@
       const palette = (colorKeyOrObj && typeof colorKeyOrObj === 'object')
         ? colorKeyOrObj
         : (THEME_PALETTES[colorKeyOrObj] || THEME_PALETTES.pink);
+      const signature = `${palette.bg}|${palette.accent}|${palette.border}`;
+      if (currentAppliedPaletteSignature === signature) return;
+      currentAppliedPaletteSignature = signature;
+
       const root = document.documentElement;
       root.style.setProperty('--ui-bg', palette.bg);
       root.style.setProperty('--ui-surface', palette.surface);
@@ -1470,20 +1486,37 @@
       }
 
       const fallbackKey = detectBestSellerColorKey(targetProduct);
-      applyPaletteToRoot(fallbackKey);
+      const imgSrc = targetProduct && targetProduct.image ? String(targetProduct.image).trim() : '';
 
-      const imgSrc = targetProduct && targetProduct.image ? String(targetProduct.image) : '';
       if (imgSrc) {
         lastAppliedThemeImageSrc = imgSrc;
-        sampleImageDominantColor(imgSrc).then((sampled) => {
-          if (sampled && lastAppliedThemeImageSrc === imgSrc) {
-            if (sampled.rgb) {
-              applyPaletteToRoot(buildCustomPaletteFromRgb(...sampled.rgb));
-            } else if (sampled.key) {
-              applyPaletteToRoot(sampled.key);
-            }
+        if (sampledColorCache.has(imgSrc)) {
+          const cached = sampledColorCache.get(imgSrc);
+          if (cached && cached.rgb) {
+            applyPaletteToRoot(buildCustomPaletteFromRgb(...cached.rgb));
+          } else if (cached && cached.key) {
+            applyPaletteToRoot(cached.key);
+          } else {
+            applyPaletteToRoot(fallbackKey);
           }
-        });
+        } else {
+          if (!currentAppliedPaletteSignature) {
+            applyPaletteToRoot(fallbackKey);
+          }
+          sampleImageDominantColor(imgSrc).then((sampled) => {
+            if (lastAppliedThemeImageSrc !== imgSrc) return;
+            if (sampled && sampled.rgb) {
+              applyPaletteToRoot(buildCustomPaletteFromRgb(...sampled.rgb));
+            } else if (sampled && sampled.key) {
+              applyPaletteToRoot(sampled.key);
+            } else {
+              applyPaletteToRoot(fallbackKey);
+            }
+          });
+        }
+      } else {
+        lastAppliedThemeImageSrc = null;
+        applyPaletteToRoot(fallbackKey);
       }
 
       if (pill) {
