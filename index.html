@@ -583,6 +583,50 @@
 
         <div id="rep-counter-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
+        <!-- Monthly Gross Sales Calendar -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">Monthly Gross Sales Calendar</h3>
+              <p class="text-[11px] font-semibold text-slate-400">Tap any day to filter transactions &amp; inspect daily gross sales</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeReportCalendarMonth(-1)"
+                class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black flex items-center justify-center">
+                ‹
+              </button>
+              <input id="report-calendar-month" type="month" onchange="onReportCalendarMonthChange(this.value)"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-extrabold text-slate-800" />
+              <button type="button" onclick="changeReportCalendarMonth(1)"
+                class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black flex items-center justify-center">
+                ›
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p id="rep-calendar-month-label" class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Month Gross Sales</p>
+              <p id="rep-calendar-month-gross" class="text-base font-black mt-0.5">₱0.00</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Month Profit</p>
+              <p id="rep-calendar-month-profit" class="text-sm font-black text-emerald-300 mt-0.5">₱0.00</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-black uppercase text-slate-400 pb-0.5">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+          <div id="report-monthly-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
         <!-- Daily Top 10 Chart -->
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
@@ -1133,6 +1177,7 @@
     let selectedStoreCategory = 'All';
     let selectedReportFilter = 'all';
     let selectedReportDate = '';
+    let selectedCalendarMonth = getLocalMonthKey();
     let showPastLedgerDays = false;
     let utangFilter = 'unpaid';
     let gcashType = 'cash_in';
@@ -3022,16 +3067,155 @@
       renderReports();
     }
 
-    function togglePastLedgerView() {
-      showPastLedgerDays = !showPastLedgerDays;
-      if (showPastLedgerDays) {
-        selectedReportDate = '';
-        const picker = document.getElementById('report-date-picker');
-        if (picker) picker.value = '';
-        const sel = document.getElementById('report-date-select');
-        if (sel) sel.value = '';
+    function onReportCalendarMonthChange(monthVal) {
+      if (!monthVal) return;
+      selectedCalendarMonth = monthVal;
+      renderMonthlySalesCalendar();
+    }
+
+    function changeReportCalendarMonth(delta) {
+      const base = selectedCalendarMonth || getLocalMonthKey();
+      const parts = base.split('-').map(Number);
+      const year = parts[0] || new Date().getFullYear();
+      const monthIdx = (parts[1] || (new Date().getMonth() + 1)) - 1;
+      const d = new Date(year, monthIdx + delta, 1);
+      selectedCalendarMonth = getLocalMonthKey(d);
+      renderMonthlySalesCalendar();
+    }
+
+    function selectCalendarDay(dayKey) {
+      if (!dayKey) return;
+      const monthKey = dayKey.slice(0, 7);
+      if (monthKey) {
+        selectedCalendarMonth = monthKey;
       }
-      renderReports();
+      onReportDateChange(dayKey);
+    }
+
+    function renderMonthlySalesCalendar() {
+      const grid = document.getElementById('report-monthly-calendar-grid');
+      const monthInput = document.getElementById('report-calendar-month');
+      const monthLabelEl = document.getElementById('rep-calendar-month-label');
+      const monthGrossEl = document.getElementById('rep-calendar-month-gross');
+      const monthProfitEl = document.getElementById('rep-calendar-month-profit');
+      if (!grid) return;
+
+      const activeMonth = selectedCalendarMonth || getLocalMonthKey();
+      const [yStr, mStr] = activeMonth.split('-');
+      const year = Number(yStr) || new Date().getFullYear();
+      const monthIndex = Math.max(0, Math.min(11, (Number(mStr) || (new Date().getMonth() + 1)) - 1));
+      const normalizedMonthKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+      selectedCalendarMonth = normalizedMonthKey;
+
+      if (monthInput && monthInput.value !== normalizedMonthKey) {
+        monthInput.value = normalizedMonthKey;
+      }
+
+      const monthDate = new Date(year, monthIndex, 1);
+      const formattedMonthTitle = monthDate.toLocaleDateString('en-PH', { month: 'long', year: 'numeric' });
+      if (monthLabelEl) {
+        monthLabelEl.textContent = `${formattedMonthTitle} Gross Sales`;
+      }
+
+      const firstWeekday = new Date(year, monthIndex, 1).getDay();
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+      const todayKey = getLocalDayKey();
+
+      // Aggregate gross sales and profit per day for the selected month
+      const dailyTotals = {};
+      let monthGrossSales = 0;
+      let monthProfit = 0;
+
+      state.transactions.forEach((tx) => {
+        if (!tx || tx.voided) return;
+        const parsed = tx.createdAt ? new Date(tx.createdAt) : null;
+        if (!parsed || Number.isNaN(parsed.getTime())) return;
+        const txMonthKey = getLocalMonthKey(parsed);
+        if (txMonthKey !== normalizedMonthKey) return;
+
+        const kind = tx.kind || 'sale';
+        if (kind === 'expense') return;
+
+        const itemsSubtotal = Array.isArray(tx.items)
+          ? tx.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
+          : 0;
+        const discountVal = Number(tx.discount) || 0;
+        const inferredSaleAmt = Math.max(0, Number(tx.total ?? tx.amount ?? tx.subtotal ?? (itemsSubtotal - discountVal)) || 0);
+        const inferredFee = (() => {
+          if (tx.fee !== undefined && tx.fee !== null && Number(tx.fee) > 0) return Number(tx.fee);
+          if (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) > 0) return Number(tx.profit);
+          if (kind === 'gcash') {
+            const amt = Number(tx.amount ?? tx.total ?? 0) || 0;
+            if (amt > 0) {
+              const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
+              if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
+              return Math.max(1, Math.ceil(amt / 500)) * 10;
+            }
+          }
+          return 0;
+        })();
+        const computedItemProfit = Array.isArray(tx.items)
+          ? tx.items.reduce((sum, it) => sum + ((Number(it.price) || 0) - (Number(it.cost) || 0)) * (Number(it.qty) || 0), 0) - discountVal
+          : 0;
+
+        const dayGross = kind === 'gcash' ? inferredFee : inferredSaleAmt;
+        const dayProfit = kind === 'gcash'
+          ? inferredFee
+          : (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) !== 0 ? (Number(tx.profit) || 0) : computedItemProfit);
+
+        const dayKey = getLocalDayKey(parsed);
+        if (!dailyTotals[dayKey]) {
+          dailyTotals[dayKey] = { gross: 0, profit: 0 };
+        }
+        dailyTotals[dayKey].gross += dayGross;
+        dailyTotals[dayKey].profit += dayProfit;
+        monthGrossSales += dayGross;
+        monthProfit += dayProfit;
+      });
+
+      if (monthGrossEl) monthGrossEl.textContent = formatCurrency(monthGrossSales);
+      if (monthProfitEl) monthProfitEl.textContent = formatCurrency(monthProfit);
+
+      const cells = [];
+      for (let i = 0; i < firstWeekday; i += 1) {
+        cells.push(`<div class="min-h-[54px] rounded-xl bg-slate-50/40"></div>`);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const dayKey = `${normalizedMonthKey}-${String(day).padStart(2, '0')}`;
+        const dayData = dailyTotals[dayKey] || { gross: 0, profit: 0 };
+        const hasSales = dayData.gross > 0;
+        const isSelected = selectedReportDate === dayKey;
+        const isToday = dayKey === todayKey;
+
+        const compactGross = dayData.gross >= 1000
+          ? `₱${(dayData.gross / 1000).toFixed(1).replace(/\.0$/, '')}k`
+          : `₱${Math.round(dayData.gross)}`;
+
+        cells.push(`
+          <button type="button" onclick="selectCalendarDay('${dayKey}')"
+            title="${dayKey}: Gross Sales ${formatCurrency(dayData.gross)} | Profit ${formatCurrency(dayData.profit)}"
+            class="min-h-[56px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition ${
+              isSelected
+                ? 'bg-brand-purple text-white border-brand-purpleDark shadow-xs'
+                : hasSales
+                  ? 'bg-emerald-50/80 hover:bg-emerald-100/80 text-slate-900 border-emerald-200'
+                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/70'
+            } ${isToday && !isSelected ? 'ring-2 ring-brand-purple/50' : ''}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[11px] font-black leading-none">${day}</span>
+              ${isToday ? `<span class="text-[8px] font-black uppercase px-1 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-brand-purple/15 text-brand-purple'}">Now</span>` : ''}
+            </div>
+            <span class="text-[10px] font-extrabold truncate leading-tight ${
+              isSelected ? 'text-white' : hasSales ? 'text-emerald-800' : 'text-slate-400'
+            }">
+              ${hasSales ? compactGross : '₱0'}
+            </span>
+          </button>
+        `);
+      }
+
+      grid.innerHTML = cells.join('');
     }
 
     function getAvailableReportDates() {
@@ -3263,6 +3447,8 @@
       }
 
       if (selectedReportDate) {
+        const dateMonth = selectedReportDate.slice(0, 7);
+        if (dateMonth) selectedCalendarMonth = dateMonth;
         const formattedDate = new Date(`${selectedReportDate}T00:00:00`).toLocaleDateString('en-PH', {
           month: 'short',
           day: 'numeric',
@@ -3380,6 +3566,8 @@
           }).join('');
         }
       }
+
+      renderMonthlySalesCalendar();
     }
 
     // VOID SYSTEM
