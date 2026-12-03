@@ -66,15 +66,9 @@
       scrollbar-width: none;
     }
     @keyframes navButtonFloat {
-      0% {
-        transform: translateY(0) scale(1);
-      }
-      45% {
-        transform: translateY(-7px) scale(1.06);
-      }
-      100% {
-        transform: translateY(-4px) scale(1.03);
-      }
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-7px) scale(1.06); }
+      100% { transform: translateY(-4px) scale(1.03); }
     }
     .nav-btn-float {
       animation: navButtonFloat 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -92,7 +86,6 @@
       -webkit-backdrop-filter: blur(24px) saturate(190%) contrast(106%);
       border: 1px solid var(--ui-border);
       box-shadow: 0 14px 34px -10px var(--ui-glow), 0 4px 12px -3px rgba(15, 23, 42, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
-      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .modal-backdrop-polished {
       background: rgba(15, 23, 42, 0.52);
@@ -101,24 +94,6 @@
     }
     .modal-panel-polished {
       box-shadow: 0 24px 54px -14px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.7);
-    }
-    input[type="search"],
-    input[type="text"],
-    input[type="number"],
-    input[type="password"],
-    input[type="date"],
-    select,
-    textarea {
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-    }
-    input[type="search"]:focus,
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    input[type="password"]:focus,
-    input[type="date"]:focus,
-    select:focus,
-    textarea:focus {
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 18%, transparent);
     }
     .theme-accent-btn {
       background-color: var(--ui-accent) !important;
@@ -161,51 +136,15 @@
       color: var(--ui-accent-text) !important;
     }
     @keyframes smoothTabIn {
-      0% {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    @keyframes buttonOpenPop {
-      0% {
-        opacity: 0.45;
-        transform: translateY(14px) scale(0.84);
-        box-shadow: 0 0 0 0 var(--ui-glow);
-      }
-      60% {
-        opacity: 1;
-        transform: translateY(-4px) scale(1.05);
-        box-shadow: 0 12px 22px -6px var(--ui-glow);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        box-shadow: 0 0 0 0 transparent;
-      }
-    }
-    .btn-bounce-active {
-      animation: buttonOpenPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      transform-origin: center bottom;
-    }
-    .btn-bounce-active.nav-btn-float {
-      animation: buttonOpenPop 0.38s cubic-bezier(0.22, 1, 0.36, 1), navButtonFloat 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards !important;
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
     .tab-smooth-enter {
       animation: smoothTabIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes smoothModalIn {
-      0% {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .modal-smooth-enter {
       animation: smoothModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -217,29 +156,13 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 24px -8px rgba(190, 24, 93, 0.16);
     }
-    .smooth-card:active {
-      transform: scale(0.99);
-    }
-    button,
-    [role="button"] {
+    button, [role="button"] {
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
     }
-    button:active:not(:disabled),
-    [role="button"]:active:not(:disabled) {
-      transform: scale(0.94);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .tab-smooth-enter,
-      .modal-smooth-enter,
-      .nav-btn-float,
-      .btn-bounce-active,
-      .smooth-card {
-        animation: none !important;
-        transition: none !important;
-      }
+    button:active:not(:disabled), [role="button"]:active:not(:disabled) {
+      transform: scale(0.95);
     }
   </style>
 </head>
@@ -289,10 +212,17 @@
       <!-- TAB 1: STORE POS -->
       <section id="tab-store" class="space-y-3.5">
         <div class="bg-brand-dark text-white rounded-3xl p-4 shadow-card space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div>
               <p class="text-[10px] font-bold uppercase tracking-wider text-pink-200">Store Daily Sales</p>
               <p id="store-sales-banner" class="text-xl font-black mt-0.5">₱0.00</p>
+            </div>
+            <div id="store-best-seller-banner" class="hidden flex items-center gap-2 bg-white/10 border border-white/15 rounded-2xl px-2.5 py-1.5 max-w-[185px]">
+              <img id="store-best-seller-img" src="" alt="Best Selling Today" class="w-9 h-9 rounded-xl bg-white object-contain p-0.5 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[9px] font-extrabold uppercase tracking-wider text-amber-300">Best Today</p>
+                <p id="store-best-seller-name" class="text-[11px] font-black text-white truncate"></p>
+              </div>
             </div>
             <div class="text-right">
               <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Daily Profit</p>
@@ -522,10 +452,26 @@
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
           <h3 class="text-xs font-black uppercase tracking-wider text-slate-700">+ Add Customer Utang</h3>
           <div class="grid grid-cols-2 gap-2">
-            <input id="utang-customer-input" type="text" placeholder="Customer name..."
-              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <div class="relative">
+              <input id="utang-customer-input" type="text" autocomplete="off"
+                oninput="onUtangCustomerInputChange(this.value)"
+                onfocus="onUtangCustomerInputChange(this.value)"
+                onblur="hideUtangCustomerSuggestionsDelayed()"
+                placeholder="Customer name..."
+                class="w-full rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+              <div id="utang-customer-suggestions"
+                class="hidden absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-2xl shadow-float max-h-48 overflow-y-auto divide-y divide-slate-100">
+              </div>
+            </div>
             <input id="utang-amount-input" type="number" step="0.01" placeholder="Amount (₱)"
               class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-purple" />
+          </div>
+          <p id="utang-existing-customer-hint" class="hidden text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5"></p>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="utang-contact-input" type="tel" placeholder="Contact # (e.g. 0917...)"
+              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
+            <input id="utang-due-date-input" type="date" title="Due Date"
+              class="rounded-2xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-purple" />
           </div>
           <div class="flex items-center gap-2">
             <input id="utang-note-input" type="text" placeholder="Items / note (e.g. 2x Pancit Canton, Coke)"
@@ -588,7 +534,7 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">Monthly Gross Sales Calendar</h3>
-              <p class="text-[11px] font-semibold text-slate-400">Tap any day to filter transactions &amp; inspect daily gross sales</p>
+              <p class="text-[11px] font-semibold text-slate-400">Tap any day to open date details &amp; daily gross sales</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="changeReportCalendarMonth(-1)"
@@ -653,9 +599,9 @@
               <p class="text-[11px] font-semibold text-slate-400">Pick a date below to view past sales &amp; transactions</p>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <select id="report-date-select" onchange="onReportDateChange(this.value)"
+              <select id="report-date-select" onchange="onReportDateChange(this.value, true)"
                 class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-extrabold text-slate-800"></select>
-              <input id="report-date-picker" type="date" onchange="onReportDateChange(this.value)"
+              <input id="report-date-picker" type="date" onchange="onReportDateChange(this.value, true)"
                 class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800" />
               <button type="button" id="clear-report-date-btn" onclick="clearReportDateFilter()"
                 class="hidden px-2.5 py-1.5 rounded-xl bg-brand-purple text-white text-xs font-extrabold">Today</button>
@@ -794,8 +740,18 @@
         </div>
         <div id="cart-utang-customer-wrap" class="hidden">
           <label class="block text-[11px] font-bold text-amber-800 mb-1">Customer Name (for Utang)</label>
-          <input id="cart-utang-customer" type="text" placeholder="Enter customer name..."
-            class="w-full rounded-2xl border border-amber-300 bg-amber-50/50 px-3.5 py-2 text-xs font-bold text-slate-900" />
+          <div class="relative">
+            <input id="cart-utang-customer" type="text" autocomplete="off"
+              oninput="onCartUtangCustomerInputChange(this.value)"
+              onfocus="onCartUtangCustomerInputChange(this.value)"
+              onblur="hideCartUtangSuggestionsDelayed()"
+              placeholder="Enter customer name..."
+              class="w-full rounded-2xl border border-amber-300 bg-amber-50/50 px-3.5 py-2 text-xs font-bold text-slate-900" />
+            <div id="cart-utang-customer-suggestions"
+              class="hidden absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-2xl shadow-float max-h-44 overflow-y-auto divide-y divide-slate-100">
+            </div>
+          </div>
+          <p id="cart-utang-customer-hint" class="hidden text-[11px] font-bold text-amber-800 mt-1"></p>
         </div>
         <div class="flex items-center justify-between gap-2">
           <div class="flex-1">
@@ -816,8 +772,15 @@
       </div>
     </div>
 
-    <!-- PRODUCT EDITOR MODAL -->
-    <div id="product-editor-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="product-detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-smooth-enter modal-panel-polished w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+        <div id="product-detail-content" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT EDITOR / RESTOCK MODAL -->
+    <div id="product-editor-modal" class="hidden fixed inset-0 z-[70] modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between gap-2">
           <h3 id="editor-modal-title" class="text-base font-black text-slate-900">Product Details</h3>
@@ -1095,7 +1058,7 @@
     </div>
 
     <!-- BARCODE SCANNER MODAL -->
-    <div id="barcode-modal" class="hidden fixed inset-0 z-50 modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="barcode-modal" class="hidden fixed inset-0 z-[80] modal-backdrop-polished flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-smooth-enter modal-panel-polished w-full max-w-md md:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -1193,6 +1156,7 @@
     let lowStockModalPos = 'store';
     let lowStockModalAllCounters = false;
     let lowStockModalType = 'out';
+    let returnToStockAlertModal = false;
     let autoSyncEnabled = localStorage.getItem(AUTOSYNC_KEY) !== 'false';
     let barcodeMode = 'pos';
     let lastUnmatchedBarcode = '';
@@ -1201,114 +1165,33 @@
     let zxingReader = null;
     let isCloudSyncing = false;
     let cloudSyncDebounceTimer = null;
-    let lastAppliedThemeProductId = null;
     let lastAppliedThemeImageSrc = null;
     let currentAppliedPaletteSignature = '';
     const sampledColorCache = new Map();
 
     const THEME_PALETTES = {
-      pink: {
-        bg: '#FCE7F3',
-        surface: '#FFFFFF',
-        border: '#F9A8D4',
-        accent: '#DB2777',
-        accentDark: '#BE185D',
-        accentLight: '#EC4899',
-        accentSoft: '#FCE7F3',
-        accentText: '#BE185D',
-        glow: 'rgba(219, 39, 119, 0.48)'
-      },
-      red: {
-        bg: '#FEE2E2',
-        surface: '#FFFFFF',
-        border: '#FCA5A5',
-        accent: '#DC2626',
-        accentDark: '#B91C1C',
-        accentLight: '#EF4444',
-        accentSoft: '#FEE2E2',
-        accentText: '#B91C1C',
-        glow: 'rgba(220, 38, 38, 0.45)'
-      },
-      green: {
-        bg: '#DCFCE7',
-        surface: '#FFFFFF',
-        border: '#86EFAC',
-        accent: '#16A34A',
-        accentDark: '#15803D',
-        accentLight: '#22C55E',
-        accentSoft: '#DCFCE7',
-        accentText: '#15803D',
-        glow: 'rgba(22, 163, 74, 0.45)'
-      },
-      orange: {
-        bg: '#FFEDD5',
-        surface: '#FFFFFF',
-        border: '#FDBA74',
-        accent: '#EA580C',
-        accentDark: '#C2410C',
-        accentLight: '#F97316',
-        accentSoft: '#FFEDD5',
-        accentText: '#C2410C',
-        glow: 'rgba(234, 88, 12, 0.45)'
-      },
-      amber: {
-        bg: '#FEF3C7',
-        surface: '#FFFFFF',
-        border: '#FCD34D',
-        accent: '#D97706',
-        accentDark: '#B45309',
-        accentLight: '#F59E0B',
-        accentSoft: '#FEF3C7',
-        accentText: '#B45309',
-        glow: 'rgba(217, 119, 6, 0.45)'
-      },
-      blue: {
-        bg: '#DBEAFE',
-        surface: '#FFFFFF',
-        border: '#93C5FD',
-        accent: '#2563EB',
-        accentDark: '#1D4ED8',
-        accentLight: '#3B82F6',
-        accentSoft: '#DBEAFE',
-        accentText: '#1D4ED8',
-        glow: 'rgba(37, 99, 235, 0.45)'
-      },
-      purple: {
-        bg: '#F3E8FF',
-        surface: '#FFFFFF',
-        border: '#D8B4FE',
-        accent: '#9333EA',
-        accentDark: '#7E22CE',
-        accentLight: '#A855F7',
-        accentSoft: '#F3E8FF',
-        accentText: '#7E22CE',
-        glow: 'rgba(147, 51, 234, 0.45)'
-      }
+      pink: { bg: '#FCE7F3', surface: '#FFFFFF', border: '#F9A8D4', accent: '#DB2777', accentDark: '#BE185D', accentLight: '#EC4899', accentSoft: '#FCE7F3', accentText: '#BE185D', glow: 'rgba(219, 39, 119, 0.48)' },
+      red: { bg: '#FEE2E2', surface: '#FFFFFF', border: '#FCA5A5', accent: '#DC2626', accentDark: '#B91C1C', accentLight: '#EF4444', accentSoft: '#FEE2E2', accentText: '#B91C1C', glow: 'rgba(220, 38, 38, 0.45)' },
+      green: { bg: '#DCFCE7', surface: '#FFFFFF', border: '#86EFAC', accent: '#16A34A', accentDark: '#15803D', accentLight: '#22C55E', accentSoft: '#DCFCE7', accentText: '#15803D', glow: 'rgba(22, 163, 74, 0.45)' },
+      orange: { bg: '#FFEDD5', surface: '#FFFFFF', border: '#FDBA74', accent: '#EA580C', accentDark: '#C2410C', accentLight: '#F97316', accentSoft: '#FFEDD5', accentText: '#C2410C', glow: 'rgba(234, 88, 12, 0.45)' },
+      amber: { bg: '#FEF3C7', surface: '#FFFFFF', border: '#FCD34D', accent: '#D97706', accentDark: '#B45309', accentLight: '#F59E0B', accentSoft: '#FEF3C7', accentText: '#B45309', glow: 'rgba(217, 119, 6, 0.45)' },
+      blue: { bg: '#DBEAFE', surface: '#FFFFFF', border: '#93C5FD', accent: '#2563EB', accentDark: '#1D4ED8', accentLight: '#3B82F6', accentSoft: '#DBEAFE', accentText: '#1D4ED8', glow: 'rgba(37, 99, 235, 0.45)' },
+      purple: { bg: '#F3E8FF', surface: '#FFFFFF', border: '#D8B4FE', accent: '#9333EA', accentDark: '#7E22CE', accentLight: '#A855F7', accentSoft: '#F3E8FF', accentText: '#7E22CE', glow: 'rgba(147, 51, 234, 0.45)' }
     };
 
     function classifyColorKeyFromHex(hex) {
       const clean = String(hex || '').replace('#', '').trim();
       if (clean.length !== 6) return null;
-      const r = parseInt(clean.slice(0, 2), 16);
-      const g = parseInt(clean.slice(2, 4), 16);
-      const b = parseInt(clean.slice(4, 6), 16);
-      return classifyColorKeyFromRgb(r, g, b);
+      return classifyColorKeyFromRgb(parseInt(clean.slice(0, 2), 16), parseInt(clean.slice(2, 4), 16), parseInt(clean.slice(4, 6), 16));
     }
 
     function classifyColorKeyFromRgb(r, g, b) {
       if ([r, g, b].some(Number.isNaN)) return null;
-      const rNorm = r / 255;
-      const gNorm = g / 255;
-      const bNorm = b / 255;
-      const maxC = Math.max(rNorm, gNorm, bNorm);
-      const minC = Math.min(rNorm, gNorm, bNorm);
-      const d = maxC - minC;
-      const l = (maxC + minC) / 2;
+      const rNorm = r / 255, gNorm = g / 255, bNorm = b / 255;
+      const maxC = Math.max(rNorm, gNorm, bNorm), minC = Math.min(rNorm, gNorm, bNorm);
+      const d = maxC - minC, l = (maxC + minC) / 2;
       const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-
-      // Ignore near-white, near-black, or very dull gray backgrounds
       if (l > 0.92 || l < 0.10 || s < 0.16) return null;
-
       let h = 0;
       if (d !== 0) {
         if (maxC === rNorm) h = ((gNorm - bNorm) / d) % 6;
@@ -1317,7 +1200,6 @@
         h = Math.round(h * 60);
         if (h < 0) h += 360;
       }
-
       if (h >= 340 || h < 14) return 'red';
       if (h >= 14 && h < 36) return 'orange';
       if (h >= 36 && h < 66) return 'amber';
@@ -1332,31 +1214,20 @@
     }
 
     function mixRgb(c1, c2, weight) {
-      return [
-        c1[0] * (1 - weight) + c2[0] * weight,
-        c1[1] * (1 - weight) + c2[1] * weight,
-        c1[2] * (1 - weight) + c2[2] * weight
-      ];
+      return [c1[0] * (1 - weight) + c2[0] * weight, c1[1] * (1 - weight) + c2[1] * weight, c1[2] * (1 - weight) + c2[2] * weight];
     }
 
     function buildCustomPaletteFromRgb(r, g, b) {
-      const base = [r, g, b];
-      const white = [255, 255, 255];
-      const black = [15, 23, 42];
-      const bg = rgbToHex(...mixRgb(base, white, 0.80));
-      const border = rgbToHex(...mixRgb(base, white, 0.58));
-      const accent = rgbToHex(...mixRgb(base, black, 0.12));
+      const base = [r, g, b], white = [255, 255, 255], black = [15, 23, 42];
       const accentDark = rgbToHex(...mixRgb(base, black, 0.28));
-      const accentLight = rgbToHex(...mixRgb(base, white, 0.12));
-      const accentSoft = rgbToHex(...mixRgb(base, white, 0.78));
       return {
-        bg,
+        bg: rgbToHex(...mixRgb(base, white, 0.80)),
         surface: '#FFFFFF',
-        border,
-        accent,
+        border: rgbToHex(...mixRgb(base, white, 0.58)),
+        accent: rgbToHex(...mixRgb(base, black, 0.12)),
         accentDark,
-        accentLight,
-        accentSoft,
+        accentLight: rgbToHex(...mixRgb(base, white, 0.12)),
+        accentSoft: rgbToHex(...mixRgb(base, white, 0.78)),
         accentText: accentDark,
         glow: `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, 0.45)`
       };
@@ -1366,68 +1237,43 @@
       return new Promise((resolve) => {
         const cleanUrl = String(imgUrl || '').trim();
         if (!cleanUrl) return resolve(null);
-        if (sampledColorCache.has(cleanUrl)) {
-          return resolve(sampledColorCache.get(cleanUrl));
-        }
-
+        if (sampledColorCache.has(cleanUrl)) return resolve(sampledColorCache.get(cleanUrl));
         const tryLoad = (useCors) => {
           const img = new Image();
           if (useCors) img.crossOrigin = 'anonymous';
           img.onload = () => {
             try {
               const canvas = document.createElement('canvas');
-              const size = 32;
-              canvas.width = size;
-              canvas.height = size;
+              canvas.width = 32; canvas.height = 32;
               const ctx = canvas.getContext('2d');
               if (!ctx) return resolve(null);
-
-              ctx.drawImage(img, 0, 0, size, size);
-              const data = ctx.getImageData(0, 0, size, size).data;
+              ctx.drawImage(img, 0, 0, 32, 32);
+              const data = ctx.getImageData(0, 0, 32, 32).data;
               const buckets = {};
-
               for (let i = 0; i < data.length; i += 4) {
-                const alpha = data[i + 3];
-                if (alpha < 128) continue;
-                const r = data[i];
-                const g = data[i + 1];
-                const b = data[i + 2];
+                if (data[i + 3] < 128) continue;
+                const r = data[i], g = data[i + 1], b = data[i + 2];
                 const key = classifyColorKeyFromRgb(r, g, b);
                 if (!key) continue;
-
-                const maxC = Math.max(r, g, b);
-                const minC = Math.min(r, g, b);
-                const vibrancy = (maxC - minC) + 1;
-                if (!buckets[key]) {
-                  buckets[key] = { score: 0, rSum: 0, gSum: 0, bSum: 0, weightSum: 0 };
-                }
+                const vibrancy = (Math.max(r, g, b) - Math.min(r, g, b)) + 1;
+                if (!buckets[key]) buckets[key] = { score: 0, rSum: 0, gSum: 0, bSum: 0, weightSum: 0 };
                 buckets[key].score += vibrancy;
                 buckets[key].rSum += r * vibrancy;
                 buckets[key].gSum += g * vibrancy;
                 buckets[key].bSum += b * vibrancy;
                 buckets[key].weightSum += vibrancy;
               }
-
-              let bestKey = null;
-              let bestBucket = null;
+              let bestKey = null, bestBucket = null;
               Object.entries(buckets).forEach(([k, bucket]) => {
-                if (!bestBucket || bucket.score > bestBucket.score) {
-                  bestKey = k;
-                  bestBucket = bucket;
-                }
+                if (!bestBucket || bucket.score > bestBucket.score) { bestKey = k; bestBucket = bucket; }
               });
-
               if (!bestBucket || bestBucket.weightSum <= 0) {
                 sampledColorCache.set(cleanUrl, null);
                 return resolve(null);
               }
               const result = {
                 key: bestKey,
-                rgb: [
-                  bestBucket.rSum / bestBucket.weightSum,
-                  bestBucket.gSum / bestBucket.weightSum,
-                  bestBucket.bSum / bestBucket.weightSum
-                ]
+                rgb: [bestBucket.rSum / bestBucket.weightSum, bestBucket.gSum / bestBucket.weightSum, bestBucket.bSum / bestBucket.weightSum]
               };
               sampledColorCache.set(cleanUrl, result);
               resolve(result);
@@ -1437,16 +1283,11 @@
             }
           };
           img.onerror = () => {
-            if (useCors) {
-              tryLoad(false);
-            } else {
-              sampledColorCache.set(cleanUrl, null);
-              resolve(null);
-            }
+            if (useCors) tryLoad(false);
+            else { sampledColorCache.set(cleanUrl, null); resolve(null); }
           };
           img.src = cleanUrl;
         };
-
         tryLoad(true);
       });
     }
@@ -1458,7 +1299,6 @@
       const signature = `${palette.bg}|${palette.accent}|${palette.border}`;
       if (currentAppliedPaletteSignature === signature) return;
       currentAppliedPaletteSignature = signature;
-
       const root = document.documentElement;
       root.style.setProperty('--ui-bg', palette.bg);
       root.style.setProperty('--ui-surface', palette.surface);
@@ -1469,23 +1309,12 @@
       root.style.setProperty('--ui-accent-soft', palette.accentSoft);
       root.style.setProperty('--ui-accent-text', palette.accentText);
       root.style.setProperty('--ui-glow', palette.glow);
-
       root.style.backgroundColor = palette.bg;
-      if (document.body) {
-        document.body.style.backgroundColor = palette.bg;
-      }
-
+      if (document.body) document.body.style.backgroundColor = palette.bg;
       const shell = document.getElementById('app-shell');
-      if (shell) {
-        shell.style.backgroundColor = palette.bg;
-        shell.style.borderColor = palette.border;
-      }
-
+      if (shell) { shell.style.backgroundColor = palette.bg; shell.style.borderColor = palette.border; }
       const header = document.querySelector('#app-shell > header');
-      if (header) {
-        header.style.backgroundColor = palette.bg;
-        header.style.borderColor = palette.border;
-      }
+      if (header) { header.style.backgroundColor = palette.bg; header.style.borderColor = palette.border; }
     }
 
     function detectBestSellerColorKey(product) {
@@ -1494,12 +1323,10 @@
       const hexMatches = img.match(/\/([0-9a-fA-F]{6})(?=\/|\?|$)/g);
       if (hexMatches && hexMatches.length > 0) {
         for (let i = hexMatches.length - 1; i >= 0; i -= 1) {
-          const hex = hexMatches[i].replace('/', '');
-          const fromHex = classifyColorKeyFromHex(hex);
+          const fromHex = classifyColorKeyFromHex(hexMatches[i].replace('/', ''));
           if (fromHex) return fromHex;
         }
       }
-
       const text = `${product.name || ''} ${product.category || ''}`.toLowerCase();
       if (/coke|coca|red|strawberry|sardines|ketchup|spicy|chili|hotdog|tender juicy/.test(text)) return 'red';
       if (/sprite|mountain dew|menthol|green|lime|calamansi|matcha|gulay|apple/.test(text)) return 'green';
@@ -1510,17 +1337,15 @@
       return 'pink';
     }
 
-    function applyBestSellerColorTheme() {
+    function getTodayTopSellingProducts() {
       const todayKey = getLocalDayKey();
       const qtyByProductToday = {};
-
       state.transactions.forEach((tx) => {
         if (!tx || tx.voided || tx.kind !== 'sale' || !Array.isArray(tx.items)) return;
         const parsed = tx.createdAt ? new Date(tx.createdAt) : null;
         const hasValidDate = parsed && !Number.isNaN(parsed.getTime());
         const isToday = !tx.createdAt || !hasValidDate || getLocalDayKey(parsed) === todayKey;
         if (!isToday) return;
-
         tx.items.forEach((it) => {
           const key = it.productId || it.name;
           if (!key) return;
@@ -1530,16 +1355,33 @@
           qtyByProductToday[key].qty += Number(it.qty) || 0;
         });
       });
-
-      const sortedDailyTop10 = Object.values(qtyByProductToday)
+      return Object.values(qtyByProductToday)
         .filter((item) => item.qty > 0)
-        .sort((a, b) => b.qty - a.qty)
-        .slice(0, 10);
+        .sort((a, b) => b.qty - a.qty);
+    }
 
-      // Strictly use rank #10 (index 9) from the Daily Top 10 best-selling products
-      const targetEntry = sortedDailyTop10.length >= 10 ? sortedDailyTop10[9] : null;
+    function applyBestSellerColorTheme() {
+      const sortedDailyTop = getTodayTopSellingProducts();
+      const top1Entry = sortedDailyTop[0] || null;
+      const bannerWrap = document.getElementById('store-best-seller-banner');
+      const bannerImg = document.getElementById('store-best-seller-img');
+      const bannerName = document.getElementById('store-best-seller-name');
+
+      if (bannerWrap && bannerImg && bannerName) {
+        if (top1Entry) {
+          const top1Prod = state.products.find((p) => p.id === top1Entry.productId || p.name === top1Entry.name);
+          const fallbackImg = `https://placehold.co/120x120/fce7f3/be185d?text=${encodeURIComponent((top1Entry.name || 'Top').slice(0, 8))}`;
+          bannerImg.src = (top1Prod && top1Prod.image) ? top1Prod.image : fallbackImg;
+          bannerImg.onerror = () => { bannerImg.onerror = null; bannerImg.src = fallbackImg; };
+          bannerName.textContent = `${top1Entry.name} (${top1Entry.qty})`;
+          bannerWrap.classList.remove('hidden');
+        } else {
+          bannerWrap.classList.add('hidden');
+        }
+      }
+
+      const targetEntry = sortedDailyTop.length >= 10 ? sortedDailyTop[9] : null;
       const pill = document.getElementById('best-seller-ui-pill');
-
       let targetProduct = null;
       if (targetEntry && targetEntry.qty > 0) {
         targetProduct = state.products.find((p) => p.id === targetEntry.productId || p.name === targetEntry.name) || {
@@ -1547,7 +1389,6 @@
           name: targetEntry.name
         };
       }
-
       const fallbackKey = detectBestSellerColorKey(targetProduct);
       const imgSrc = targetProduct && targetProduct.image ? String(targetProduct.image).trim() : '';
 
@@ -1555,26 +1396,16 @@
         lastAppliedThemeImageSrc = imgSrc;
         if (sampledColorCache.has(imgSrc)) {
           const cached = sampledColorCache.get(imgSrc);
-          if (cached && cached.rgb) {
-            applyPaletteToRoot(buildCustomPaletteFromRgb(...cached.rgb));
-          } else if (cached && cached.key) {
-            applyPaletteToRoot(cached.key);
-          } else {
-            applyPaletteToRoot(fallbackKey);
-          }
+          if (cached && cached.rgb) applyPaletteToRoot(buildCustomPaletteFromRgb(...cached.rgb));
+          else if (cached && cached.key) applyPaletteToRoot(cached.key);
+          else applyPaletteToRoot(fallbackKey);
         } else {
-          if (!currentAppliedPaletteSignature) {
-            applyPaletteToRoot(fallbackKey);
-          }
+          if (!currentAppliedPaletteSignature) applyPaletteToRoot(fallbackKey);
           sampleImageDominantColor(imgSrc).then((sampled) => {
             if (lastAppliedThemeImageSrc !== imgSrc) return;
-            if (sampled && sampled.rgb) {
-              applyPaletteToRoot(buildCustomPaletteFromRgb(...sampled.rgb));
-            } else if (sampled && sampled.key) {
-              applyPaletteToRoot(sampled.key);
-            } else {
-              applyPaletteToRoot(fallbackKey);
-            }
+            if (sampled && sampled.rgb) applyPaletteToRoot(buildCustomPaletteFromRgb(...sampled.rgb));
+            else if (sampled && sampled.key) applyPaletteToRoot(sampled.key);
+            else applyPaletteToRoot(fallbackKey);
           });
         }
       } else {
@@ -1590,9 +1421,6 @@
           pill.classList.add('hidden');
         }
       }
-
-      lastAppliedThemeProductId = targetProduct ? targetProduct.id : null;
-      if (!imgSrc) lastAppliedThemeImageSrc = null;
     }
 
     function formatCurrency(val) {
@@ -1623,15 +1451,22 @@
       return `${y}-${m}`;
     }
 
+    function formatDayLabel(dayKey) {
+      if (!dayKey) return '';
+      if (dayKey === getLocalDayKey()) return 'Today';
+      const [y, m, d] = dayKey.split('-').map(Number);
+      if (!y || !m || !d) return dayKey;
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
     function checkDailySalesReset(shouldNotify = false) {
       const todayKey = getLocalDayKey();
       const lastDay = localStorage.getItem(DAILY_RESET_KEY);
       if (lastDay && lastDay !== todayKey) {
         localStorage.setItem(DAILY_RESET_KEY, todayKey);
         renderAll();
-        if (shouldNotify) {
-          showToast('New day started — Daily Sales reset to ₱0.00!', 'success');
-        }
+        if (shouldNotify) showToast('New day started — Daily Sales reset to ₱0.00!', 'success');
       } else if (!lastDay) {
         localStorage.setItem(DAILY_RESET_KEY, todayKey);
       }
@@ -1641,9 +1476,7 @@
       if (lastMonth && lastMonth !== monthKey) {
         localStorage.setItem(MONTHLY_RESET_KEY, monthKey);
         renderAll();
-        if (shouldNotify) {
-          showToast('New month started — GCash Cash Out, Cash In & E-Load reset to ₱0.00!', 'success');
-        }
+        if (shouldNotify) showToast('New month started — GCash monthly counters reset!', 'success');
       } else if (!lastMonth) {
         localStorage.setItem(MONTHLY_RESET_KEY, monthKey);
       }
@@ -1658,9 +1491,7 @@
         (type === 'error' ? 'bg-rose-600 text-white' : type === 'success' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white');
       banner.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 2800);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 2800);
     }
 
     let sharedAudioCtx = null;
@@ -1692,10 +1523,6 @@
           osc.stop(now + idx * 0.055 + 0.2);
         });
       } catch (e) {}
-    }
-
-    function playNavClickSound(tabName = 'store') {
-      // Button click sound disabled
     }
 
     function loadState() {
@@ -1732,9 +1559,7 @@
         localStorage.setItem(UPDATED_AT_KEY, String(state.updatedAt));
         if (triggerCloud && autoSyncEnabled && getSyncCode()) {
           clearTimeout(cloudSyncDebounceTimer);
-          cloudSyncDebounceTimer = setTimeout(() => {
-            pushAllToCloud(false);
-          }, 1200);
+          cloudSyncDebounceTimer = setTimeout(() => pushAllToCloud(false), 1200);
         }
       } catch (err) {
         console.error('Failed saving state', err);
@@ -1749,7 +1574,6 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      playNavClickSound(tab);
       const tabs = ['store', 'softdrinks', 'cigarettes', 'gcash', 'utang', 'reports'];
       const subtitles = {
         store: 'Store POS',
@@ -1835,87 +1659,68 @@
       return raw || 'store';
     }
 
+    function extractTxNumbers(tx) {
+      const kind = tx.kind || 'sale';
+      const itemsSubtotal = Array.isArray(tx.items)
+        ? tx.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
+        : 0;
+      const discountVal = Number(tx.discount) || 0;
+      const inferredSaleAmt = Math.max(0, Number(tx.total ?? tx.amount ?? tx.subtotal ?? (itemsSubtotal - discountVal)) || 0);
+      const inferredFee = (() => {
+        if (tx.fee !== undefined && tx.fee !== null && Number(tx.fee) > 0) return Number(tx.fee);
+        if (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) > 0) return Number(tx.profit);
+        const m = String(tx.summary || '').match(/Fee(?:\s*Earned)?:\s*₱?\s*([0-9,.]+)/i);
+        if (m) return Number(String(m[1]).replace(/,/g, '')) || 0;
+        if (kind === 'gcash') {
+          const amt = Number(tx.amount ?? tx.total ?? 0) || 0;
+          if (amt > 0) {
+            const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
+            if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
+            return Math.max(1, Math.ceil(amt / 500)) * 10;
+          }
+        }
+        return 0;
+      })();
+      const computedItemProfit = Array.isArray(tx.items)
+        ? tx.items.reduce((sum, it) => sum + ((Number(it.price) || 0) - (Number(it.cost) || 0)) * (Number(it.qty) || 0), 0) - discountVal
+        : 0;
+
+      const txSales = kind === 'gcash' ? inferredFee : (kind === 'expense' ? 0 : inferredSaleAmt);
+      const txProfit = kind === 'gcash'
+        ? inferredFee
+        : (kind === 'expense' ? 0 : (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) !== 0 ? (Number(tx.profit) || 0) : computedItemProfit));
+      return { txSales, txProfit, inferredFee };
+    }
+
     function computeTimeMetrics(filterFn = null) {
       const now = new Date();
       const todayKey = getLocalDayKey(now);
       const startOfTodayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
       const dayOfWeek = now.getDay();
-      const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek, 0, 0, 0, 0);
-      const startOfWeekMs = startOfWeek.getTime();
-      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
-      const startOfMonthMs = startOfMonth.getTime();
+      const startOfWeekMs = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek, 0, 0, 0, 0).getTime();
+      const startOfMonthMs = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0).getTime();
 
-      let dailySales = 0;
-      let dailyProfit = 0;
-      let weeklySales = 0;
-      let weeklyProfit = 0;
-      let monthlySales = 0;
-      let monthlyProfit = 0;
+      let dailySales = 0, dailyProfit = 0, weeklySales = 0, weeklyProfit = 0, monthlySales = 0, monthlyProfit = 0;
 
       state.transactions.forEach((tx) => {
         if (!tx || tx.voided) return;
         if (filterFn && !filterFn(tx)) return;
-
         const parsedDate = tx.createdAt ? new Date(tx.createdAt) : now;
         const isValidDate = !Number.isNaN(parsedDate.getTime());
         const effectiveDate = isValidDate ? parsedDate : now;
         const txMs = effectiveDate.getTime();
         const isToday = !tx.createdAt || !isValidDate || getLocalDayKey(effectiveDate) === todayKey || txMs >= startOfTodayMs;
 
-        const kind = tx.kind || 'sale';
-        const itemsSubtotal = Array.isArray(tx.items)
-          ? tx.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
-          : 0;
-        const discountVal = Number(tx.discount) || 0;
-        const inferredSaleAmt = Math.max(0, Number(tx.total ?? tx.amount ?? tx.subtotal ?? (itemsSubtotal - discountVal)) || 0);
-        const inferredFee = (() => {
-          if (tx.fee !== undefined && tx.fee !== null && Number(tx.fee) > 0) return Number(tx.fee);
-          if (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) > 0) return Number(tx.profit);
-          const m = String(tx.summary || '').match(/Fee(?:\s*Earned)?:\s*₱?\s*([0-9,.]+)/i);
-          if (m) return Number(String(m[1]).replace(/,/g, '')) || 0;
-          if (kind === 'gcash') {
-            const amt = Number(tx.amount ?? tx.total ?? 0) || 0;
-            if (amt > 0) {
-              const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
-              if (gType.includes('load') || gType.includes('e-load')) {
-                return amt <= 50 ? 3 : 5;
-              }
-              return Math.max(1, Math.ceil(amt / 500)) * 10;
-            }
-          }
-          return 0;
-        })();
-        const computedItemProfit = Array.isArray(tx.items)
-          ? tx.items.reduce((sum, it) => sum + ((Number(it.price) || 0) - (Number(it.cost) || 0)) * (Number(it.qty) || 0), 0) - discountVal
-          : 0;
-
-        const txSales = kind === 'gcash'
-          ? inferredFee
-          : (kind === 'expense' ? 0 : inferredSaleAmt);
-        const txProfit = kind === 'gcash'
-          ? inferredFee
-          : (kind === 'expense' ? 0 : (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) !== 0 ? (Number(tx.profit) || 0) : computedItemProfit));
-
-        if (isToday) {
-          dailySales += txSales;
-          dailyProfit += txProfit;
-        }
-        if (isToday || txMs >= startOfWeekMs) {
-          weeklySales += txSales;
-          weeklyProfit += txProfit;
-        }
-        if (isToday || txMs >= startOfMonthMs) {
-          monthlySales += txSales;
-          monthlyProfit += txProfit;
-        }
+        const { txSales, txProfit } = extractTxNumbers(tx);
+        if (isToday) { dailySales += txSales; dailyProfit += txProfit; }
+        if (isToday || txMs >= startOfWeekMs) { weeklySales += txSales; weeklyProfit += txProfit; }
+        if (isToday || txMs >= startOfMonthMs) { monthlySales += txSales; monthlyProfit += txProfit; }
       });
 
-      let dailyExpenses = 0;
-      let monthlyExpenses = 0;
-      let monthlyExpenseForCounter = 0;
+      let dailyExpenses = 0, monthlyExpenses = 0, monthlyExpenseForCounter = 0;
       const seenExpenseKeys = new Set();
 
-      const addExpenseEntry = (exp, sourceTag = '') => {
+      const addExpenseEntry = (exp) => {
         if (!exp || exp.voided) return;
         const parsedDate = exp.createdAt ? new Date(exp.createdAt) : now;
         const isValidDate = !Number.isNaN(parsedDate.getTime());
@@ -1931,45 +1736,32 @@
 
         const cleanLabel = String(exp.desc || exp.summary || '').trim().toLowerCase();
         const minuteBucket = isValidDate ? Math.floor(expMs / 60000) : 'now';
-        const dedupKey = exp.id
-          ? `id:${String(exp.id).replace(/^exp-/, '')}`
-          : `sig:${amt}|${cleanLabel}|${minuteBucket}`;
-
+        const dedupKey = exp.id ? `id:${String(exp.id).replace(/^exp-/, '')}` : `sig:${amt}|${cleanLabel}|${minuteBucket}`;
         if (seenExpenseKeys.has(dedupKey)) return;
         seenExpenseKeys.add(dedupKey);
 
         if (!filterFn || filterFn(exp)) {
-          if (isToday) {
-            dailyExpenses += amt;
-          }
-          if (isThisMonth) {
-            monthlyExpenses += amt;
-          }
+          if (isToday) dailyExpenses += amt;
+          if (isThisMonth) monthlyExpenses += amt;
         }
-
         if (filterFn && filterFn(exp) && isThisMonth) {
           monthlyExpenseForCounter += amt;
         }
       };
 
-      state.expenses.forEach((exp) => addExpenseEntry(exp, 'expenses'));
+      state.expenses.forEach((exp) => addExpenseEntry(exp));
       state.transactions.forEach((tx) => {
-        if (tx && !tx.voided && tx.kind === 'expense') {
-          addExpenseEntry(tx, 'transactions');
-        }
+        if (tx && !tx.voided && tx.kind === 'expense') addExpenseEntry(tx);
       });
 
       const netMonthlySales = filterFn ? (monthlySales - monthlyExpenseForCounter) : (monthlySales - monthlyExpenses);
-
-      // Total Amount includes daily sales plus any inferred GCash fee earned today
-      const totalAmountWithFees = dailySales;
 
       return {
         dailySales,
         dailyProfit,
         dailyExpenses,
         monthlyExpenses,
-        dailyAmount: totalAmountWithFees,
+        dailyAmount: dailySales,
         weeklySales,
         weeklyProfit,
         monthlySales: netMonthlySales,
@@ -2065,11 +1857,8 @@
     function toggleCartUtangCustomer() {
       const method = document.getElementById('cart-payment-method').value;
       const wrap = document.getElementById('cart-utang-customer-wrap');
-      if (method === 'Utang') {
-        wrap.classList.remove('hidden');
-      } else {
-        wrap.classList.add('hidden');
-      }
+      if (method === 'Utang') wrap.classList.remove('hidden');
+      else wrap.classList.add('hidden');
       updateCartChangePreview();
     }
 
@@ -2172,9 +1961,7 @@
 
       cart.forEach((item) => {
         const prod = state.products.find((p) => p.id === item.productId);
-        if (prod) {
-          prod.stock = Math.max(0, Number(prod.stock) - item.qty);
-        }
+        if (prod) prod.stock = Math.max(0, Number(prod.stock) - item.qty);
       });
 
       const txId = `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -2199,11 +1986,16 @@
       });
 
       if (paymentMethod === 'Utang') {
+        const existingProfile = getExistingUtangCustomers().find(
+          (c) => c.customerName.toLowerCase() === customerName.toLowerCase()
+        );
         state.utangRecords.unshift({
           id: `utang-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
           txId,
           txIds: [txId],
-          customerName,
+          customerName: existingProfile ? existingProfile.customerName : customerName,
+          contactNumber: existingProfile ? (existingProfile.contactNumber || '') : '',
+          dueDate: existingProfile ? (existingProfile.dueDate || '') : '',
           note: itemSummary,
           amount: total,
           paidAmount: 0,
@@ -2255,7 +2047,7 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 pt-1">
-            <button type="button" onclick="openEditorModal('${escapeHtml(pos)}', '${escapeHtml(p.id)}')"
+            <button type="button" onclick="openEditorModal('${escapeHtml(pos)}', '${escapeHtml(p.id)}', false)"
               class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold shrink-0">
               Edit
             </button>
@@ -2268,6 +2060,78 @@
       `;
     }
 
+    function setStoreCategory(cat) {
+      selectedStoreCategory = cat;
+      renderStoreCatalog();
+    }
+
+    function renderStoreCatalog() {
+      updateCounterBannerAndAlerts('store');
+      const storeProducts = state.products.filter((p) => (p.pos || 'store') === 'store');
+      const categories = ['All', ...Array.from(new Set(storeProducts.map((p) => p.category).filter(Boolean)))];
+      const chipsEl = document.getElementById('store-category-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = categories.map((cat) => `
+          <button type="button" onclick="setStoreCategory('${escapeHtml(cat)}')"
+            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 transition ${selectedStoreCategory === cat ? 'bg-brand-purple text-white' : 'bg-white text-slate-600 border border-pink-200/80'}">
+            ${escapeHtml(cat)}
+          </button>
+        `).join('');
+      }
+
+      const query = (document.getElementById('store-search')?.value || '').trim().toLowerCase();
+      const filtered = storeProducts.filter((p) => {
+        if (selectedStoreCategory !== 'All' && p.category !== selectedStoreCategory) return false;
+        if (!query) return true;
+        return (p.name || '').toLowerCase().includes(query) ||
+               (p.category || '').toLowerCase().includes(query) ||
+               (p.barcode || '').toLowerCase().includes(query);
+      });
+
+      const grid = document.getElementById('store-catalog-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length
+          ? filtered.map((p) => renderProductCard(p)).join('')
+          : `<p class="col-span-full text-xs font-semibold text-slate-400 text-center py-8">No store items found.</p>`;
+      }
+    }
+
+    function renderSoftdrinksCatalog() {
+      updateCounterBannerAndAlerts('softdrinks');
+      const query = (document.getElementById('softdrinks-search')?.value || '').trim().toLowerCase();
+      const filtered = state.products.filter((p) => (p.pos || 'store') === 'softdrinks').filter((p) => {
+        if (!query) return true;
+        return (p.name || '').toLowerCase().includes(query) || (p.barcode || '').toLowerCase().includes(query);
+      });
+      const grid = document.getElementById('softdrinks-catalog-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length
+          ? filtered.map((p) => renderProductCard(p)).join('')
+          : `<p class="col-span-full text-xs font-semibold text-slate-400 text-center py-8">No softdrinks found.</p>`;
+      }
+    }
+
+    function renderCigarettesCatalog() {
+      updateCounterBannerAndAlerts('cigarettes');
+      const query = (document.getElementById('cigarettes-search')?.value || '').trim().toLowerCase();
+      const filtered = state.products.filter((p) => (p.pos || 'store') === 'cigarettes').filter((p) => {
+        if (!query) return true;
+        return (p.name || '').toLowerCase().includes(query) || (p.barcode || '').toLowerCase().includes(query);
+      });
+      const grid = document.getElementById('cigarettes-catalog-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length
+          ? filtered.map((p) => renderProductCard(p)).join('')
+          : `<p class="col-span-full text-xs font-semibold text-slate-400 text-center py-8">No cigarettes found.</p>`;
+      }
+    }
+
+    function renderCatalogByPos(pos) {
+      if (pos === 'softdrinks') renderSoftdrinksCatalog();
+      else if (pos === 'cigarettes') renderCigarettesCatalog();
+      else renderStoreCatalog();
+    }
+
     function updateCounterBannerAndAlerts(pos) {
       const m = computeTimeMetrics(makeCounterFilter(pos));
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -2276,21 +2140,13 @@
       setTxt(`${pos}-profit-banner`, formatCurrency(m.dailyProfit));
       setTxt(`total-amount-${pos}`, formatCurrency(m.dailyAmount));
       setTxt(`${pos}-weekly-sales`, formatCurrency(m.weeklySales));
-      setTxt(`${pos}-weekly-profit`, formatCurrency(m.weeklyProfit));
       setTxt(`${pos}-monthly-sales`, formatCurrency(m.monthlySales));
-      setTxt(`${pos}-monthly-profit`, formatCurrency(m.monthlyProfit));
 
       const counterProds = state.products.filter((p) => (p.pos || 'store') === pos);
       const origTotal = counterProds.reduce((s, p) => s + (Number(p.cost) || 0) * (Number(p.stock) || 0), 0);
       const sellTotal = counterProds.reduce((s, p) => s + (Number(p.price) || 0) * (Number(p.stock) || 0), 0);
       setTxt(`${pos}-orig-total`, formatCurrency(origTotal));
       setTxt(`${pos}-sell-total`, formatCurrency(sellTotal));
-
-      // Keep inline alert banners hidden since Out of Stock & Low Stock alerts live in the header Bell icon
-      const outAlert = document.getElementById(`${pos}-out-of-stock-alert`);
-      if (outAlert) outAlert.classList.add('hidden');
-      const lowAlert = document.getElementById(`${pos}-low-stock-alert`);
-      if (lowAlert) lowAlert.classList.add('hidden');
 
       updateHeaderStockBellBadge();
     }
@@ -2372,12 +2228,144 @@
             <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(p.name)}</p>
             <p class="text-[11px] font-semibold text-slate-500 uppercase">${escapeHtml(p.pos || 'store')} • Stock: <span class="font-black text-rose-600">${p.stock}</span></p>
           </div>
-          <button type="button" onclick="closeLowStockModal();openEditorModal('${p.pos || 'store'}', '${p.id}')"
-            class="px-3 py-1.5 rounded-xl bg-brand-purple text-white text-xs font-extrabold shrink-0">
+          <button type="button" onclick="openEditorModal('${escapeHtml(p.pos || 'store')}', '${escapeHtml(p.id)}', true)"
+            class="px-3.5 py-2 rounded-xl bg-brand-purple text-white text-xs font-extrabold shrink-0">
             Restock
           </button>
         </div>
       `).join('');
+    }
+
+    function openProductDetail(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      const fallbackImg = `https://placehold.co/300x300/fce7f3/be185d?text=${encodeURIComponent((prod.name || 'Item').slice(0, 14))}`;
+      const content = document.getElementById('product-detail-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-black text-slate-900 truncate">${escapeHtml(prod.name)}</h3>
+          <button type="button" onclick="closeProductDetail()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+        </div>
+        <div class="aspect-square max-h-48 mx-auto rounded-2xl bg-slate-50 p-3 flex items-center justify-center">
+          <img src="${escapeHtml(prod.image || fallbackImg)}" alt="${escapeHtml(prod.name)}"
+            onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-contain" />
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-2xl p-3 border border-slate-100">
+          <div>
+            <p class="text-[10px] font-bold text-slate-500">Price</p>
+            <p class="text-sm font-black text-brand-purple">${formatCurrency(prod.price)}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-slate-500">Capital</p>
+            <p class="text-sm font-black text-slate-800">${formatCurrency(prod.cost || 0)}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-slate-500">Stock</p>
+            <p class="text-sm font-black ${Number(prod.stock) <= 0 ? 'text-rose-600' : 'text-emerald-700'}">${prod.stock}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeProductDetail(); openEditorModal('${escapeHtml(prod.pos || 'store')}', '${escapeHtml(prod.id)}', false);"
+            class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">
+            Edit / Restock
+          </button>
+          <button type="button" ${Number(prod.stock) <= 0 ? 'disabled' : ''} onclick="addToCart('${escapeHtml(prod.id)}', 1); closeProductDetail();"
+            class="flex-1 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black disabled:opacity-40">
+            + Add to Cart
+          </button>
+        </div>
+      `;
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+    }
+
+    function closeProductDetail() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+    }
+
+    function openEditorModal(pos = 'store', productId = '', fromStockAlert = false) {
+      returnToStockAlertModal = Boolean(fromStockAlert);
+      if (returnToStockAlertModal) {
+        const lowStockModal = document.getElementById('low-stock-modal');
+        if (lowStockModal) lowStockModal.classList.add('hidden');
+      }
+      const prod = productId ? state.products.find((p) => p.id === productId) : null;
+      document.getElementById('editor-modal-title').textContent = prod ? (returnToStockAlertModal ? `Restock: ${prod.name}` : 'Edit Product') : 'Add New Product';
+      document.getElementById('editor-product-id').value = prod ? prod.id : '';
+      document.getElementById('editor-pos').value = prod ? (prod.pos || pos) : pos;
+      document.getElementById('editor-category').value = prod ? (prod.category || '') : '';
+      document.getElementById('editor-name').value = prod ? (prod.name || '') : '';
+      document.getElementById('editor-price').value = prod ? prod.price : '';
+      document.getElementById('editor-cost').value = prod ? (prod.cost || '') : '';
+      document.getElementById('editor-stock').value = prod ? prod.stock : '';
+      document.getElementById('editor-low-stock').value = prod ? (prod.lowStockThreshold || 5) : 5;
+      document.getElementById('editor-barcode').value = prod ? (prod.barcode || '') : '';
+      document.getElementById('editor-image').value = prod ? (prod.image || '') : '';
+
+      const delBtn = document.getElementById('editor-delete-btn');
+      if (delBtn) delBtn.classList.toggle('hidden', !prod);
+      document.getElementById('product-editor-modal').classList.remove('hidden');
+
+      if (returnToStockAlertModal) {
+        const stockInput = document.getElementById('editor-stock');
+        if (stockInput) {
+          setTimeout(() => {
+            stockInput.focus();
+            stockInput.select();
+          }, 80);
+        }
+      }
+    }
+
+    function closeEditorModal() {
+      document.getElementById('product-editor-modal').classList.add('hidden');
+      if (returnToStockAlertModal) {
+        returnToStockAlertModal = false;
+        renderLowStockModal(lowStockModalPos, lowStockModalAllCounters, lowStockModalType);
+        document.getElementById('low-stock-modal').classList.remove('hidden');
+      }
+    }
+
+    function saveProductFromEditor(e) {
+      e.preventDefault();
+      const id = document.getElementById('editor-product-id').value;
+      const pos = document.getElementById('editor-pos').value || 'store';
+      const category = document.getElementById('editor-category').value.trim() || 'General';
+      const name = document.getElementById('editor-name').value.trim();
+      const price = Math.max(0, Number(document.getElementById('editor-price').value) || 0);
+      const cost = Math.max(0, Number(document.getElementById('editor-cost').value) || 0);
+      const stock = Math.max(0, parseInt(document.getElementById('editor-stock').value, 10) || 0);
+      const lowStockThreshold = Math.max(1, parseInt(document.getElementById('editor-low-stock').value, 10) || 5);
+      const barcode = document.getElementById('editor-barcode').value.trim();
+      const image = document.getElementById('editor-image').value.trim();
+
+      if (!name) return;
+
+      if (id) {
+        const prod = state.products.find((p) => p.id === id);
+        if (prod) {
+          Object.assign(prod, { pos, category, name, price, cost, stock, lowStockThreshold, barcode, image });
+        }
+      } else {
+        state.products.unshift({
+          id: `prod-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          pos, category, name, price, cost, stock, lowStockThreshold, barcode, image
+        });
+      }
+
+      saveState();
+      renderAll();
+      showToast(id ? 'Product updated!' : 'New product added!', 'success');
+      closeEditorModal();
+    }
+
+    function deleteProductFromEditor() {
+      const id = document.getElementById('editor-product-id').value;
+      if (!id) return;
+      state.products = state.products.filter((p) => p.id !== id);
+      saveState();
+      renderAll();
+      showToast('Product deleted.', 'info');
+      closeEditorModal();
     }
 
     // GCASH & E-LOAD
@@ -2387,14 +2375,14 @@
         const btn = document.getElementById(`gcash-type-${t}`);
         if (!btn) return;
         btn.className = t === type
-          ? 'gcash-type-btn min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-purple text-white transition'
-          : 'gcash-type-btn min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition';
+          ? 'min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-purple text-white transition'
+          : 'min-h-[44px] py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 transition';
       });
       autoSuggestGcashFee();
     }
 
-    function setGcashAmount(amount) {
-      document.getElementById('gcash-amount').value = amount;
+    function setGcashAmount(amt) {
+      document.getElementById('gcash-amount').value = amt;
       autoSuggestGcashFee();
     }
 
@@ -2402,131 +2390,274 @@
       const amt = Number(document.getElementById('gcash-amount').value) || 0;
       const feeInput = document.getElementById('gcash-fee');
       if (!feeInput) return;
-      if (amt <= 0) {
-        feeInput.value = '';
-        return;
-      }
+      if (amt <= 0) { feeInput.value = ''; return; }
       if (gcashType === 'eload') {
         feeInput.value = amt <= 50 ? 3 : 5;
       } else {
-        const tiers = Math.max(1, Math.ceil(amt / 500));
-        feeInput.value = tiers * 10;
+        feeInput.value = Math.max(1, Math.ceil(amt / 500)) * 10;
       }
-    }
-
-    function setGcashPuhunan() {
-      const val = Number(document.getElementById('gcash-puhunan-input').value);
-      if (Number.isNaN(val) || val < 0) {
-        showToast('Enter a valid capital amount.', 'error');
-        return;
-      }
-      state.gcashPuhunan = val;
-      document.getElementById('gcash-puhunan-input').value = '';
-      saveState();
-      renderGcashTab();
-      showToast(`GCash Capital set to ${formatCurrency(val)}`, 'success');
-    }
-
-    function addGcashPuhunan() {
-      const val = Number(document.getElementById('gcash-puhunan-input').value);
-      if (Number.isNaN(val) || val <= 0) {
-        showToast('Enter an amount to add.', 'error');
-        return;
-      }
-      state.gcashPuhunan = (Number(state.gcashPuhunan) || 0) + val;
-      document.getElementById('gcash-puhunan-input').value = '';
-      saveState();
-      renderGcashTab();
-      showToast(`Added ${formatCurrency(val)} to GCash Capital`, 'success');
-    }
-
-    function clearGcashForm() {
-      document.getElementById('gcash-amount').value = '';
-      document.getElementById('gcash-fee').value = '';
-      document.getElementById('gcash-note').value = '';
     }
 
     function recordGcashTransaction() {
       const amount = Number(document.getElementById('gcash-amount').value) || 0;
       const fee = Math.max(0, Number(document.getElementById('gcash-fee').value) || 0);
       const note = (document.getElementById('gcash-note').value || '').trim();
-
       if (amount <= 0) {
-        showToast('Please enter a valid GCash / E-Load amount.', 'error');
+        showToast('Enter a valid GCash / E-Load amount.', 'error');
         return;
       }
 
-      if (gcashType === 'cash_out' || gcashType === 'eload') {
-        state.gcashPuhunan = Math.max(0, (Number(state.gcashPuhunan) || 0) - amount);
-      } else if (gcashType === 'cash_in') {
-        state.gcashPuhunan = (Number(state.gcashPuhunan) || 0) + amount;
+      if (gcashType === 'cash_in' || gcashType === 'eload') {
+        state.gcashPuhunan = Math.max(0, state.gcashPuhunan - amount);
+      } else if (gcashType === 'cash_out') {
+        state.gcashPuhunan += amount;
       }
 
       const typeLabel = gcashType === 'cash_in' ? 'GCash Cash In' : gcashType === 'cash_out' ? 'GCash Cash Out' : 'E-Load';
       state.transactions.unshift({
-        id: `gcash-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         kind: 'gcash',
         counter: 'gcash',
         gcashType,
-        summary: `${typeLabel}: ${formatCurrency(amount)}${note ? ` (${note})` : ''}`,
         amount,
         fee,
         total: fee,
         profit: fee,
+        summary: `${typeLabel} ₱${amount.toLocaleString()} (Fee: ₱${fee})${note ? ' - ' + note : ''}`,
         paymentMethod: 'GCash',
         createdAt: new Date().toISOString(),
         voided: false
       });
 
-      clearGcashForm();
+      document.getElementById('gcash-amount').value = '';
+      document.getElementById('gcash-fee').value = '';
+      document.getElementById('gcash-note').value = '';
       saveState();
       playCashierSaleSound();
       renderAll();
-      showToast(`${typeLabel} recorded! Fee: ${formatCurrency(fee)}`, 'success');
+      showToast(`${typeLabel} recorded (+${formatCurrency(fee)} fee)!`, 'success');
+    }
+
+    function addGcashPuhunan() {
+      const val = Number(document.getElementById('gcash-puhunan-input').value) || 0;
+      if (val <= 0) return;
+      state.gcashPuhunan += val;
+      document.getElementById('gcash-puhunan-input').value = '';
+      saveState();
+      renderGcashTab();
+      showToast(`Added ${formatCurrency(val)} to GCash capital.`, 'success');
+    }
+
+    function setGcashPuhunan() {
+      const val = Number(document.getElementById('gcash-puhunan-input').value);
+      if (Number.isNaN(val) || val < 0) return;
+      state.gcashPuhunan = val;
+      document.getElementById('gcash-puhunan-input').value = '';
+      saveState();
+      renderGcashTab();
+      showToast(`GCash capital set to ${formatCurrency(val)}.`, 'success');
     }
 
     function renderGcashTab() {
-      const metrics = computeTimeMetrics(makeCounterFilter('gcash'));
-      const cap = Number(state.gcashPuhunan) || 0;
-      const now = new Date();
-      const currentMonthKey = getLocalMonthKey(now);
-      const startOfMonthMs = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0).getTime();
-
-      let totalCashOut = 0;
-      let totalCashIn = 0;
-      let totalEload = 0;
-      state.transactions.forEach((tx) => {
-        if (!tx || tx.voided || tx.kind !== 'gcash') return;
-        const parsedDate = tx.createdAt ? new Date(tx.createdAt) : now;
-        const isValidDate = !Number.isNaN(parsedDate.getTime());
-        const effectiveDate = isValidDate ? parsedDate : now;
-        const isCurrentMonth = !tx.createdAt ||
-          getLocalMonthKey(effectiveDate) === currentMonthKey ||
-          effectiveDate.getTime() >= startOfMonthMs;
-        if (!isCurrentMonth) return;
-
-        const amt = Number(tx.amount) || 0;
-        if (tx.gcashType === 'cash_out') totalCashOut += amt;
-        else if (tx.gcashType === 'cash_in') totalCashIn += amt;
-        else if (tx.gcashType === 'eload') totalEload += amt;
-      });
-
+      const m = computeTimeMetrics(makeCounterFilter('gcash'));
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('gcash-cash-out-total', formatCurrency(totalCashOut));
-      setTxt('gcash-cash-in-total', formatCurrency(totalCashIn));
-      setTxt('gcash-eload-total', formatCurrency(totalEload));
-      setTxt('gcash-sales-banner', formatCurrency(metrics.dailyProfit));
-      setTxt('gcash-profit-banner', formatCurrency(metrics.dailyProfit));
-      setTxt('total-amount-gcash', formatCurrency(metrics.dailyAmount));
-      setTxt('gcash-puhunan-banner', formatCurrency(cap));
-      setTxt('gcash-puhunan-display', formatCurrency(cap));
-      setTxt('gcash-weekly-sales', formatCurrency(metrics.weeklyProfit));
-      setTxt('gcash-weekly-profit', formatCurrency(metrics.weeklyProfit));
-      setTxt('gcash-monthly-sales', formatCurrency(metrics.monthlyProfit));
-      setTxt('gcash-monthly-profit', formatCurrency(metrics.monthlyProfit));
+      setTxt('gcash-puhunan-banner', formatCurrency(state.gcashPuhunan));
+      setTxt('gcash-puhunan-display', formatCurrency(state.gcashPuhunan));
+      setTxt('gcash-profit-banner', formatCurrency(m.dailyProfit));
+
+      const thisMonthKey = getLocalMonthKey();
+      let cashOutMo = 0, cashInMo = 0, eloadMo = 0;
+      state.transactions.forEach((tx) => {
+        if (!tx || tx.voided || !makeCounterFilter('gcash')(tx)) return;
+        const dt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+        if (getLocalMonthKey(dt) !== thisMonthKey) return;
+        const amt = Number(tx.amount) || 0;
+        if (tx.gcashType === 'cash_out') cashOutMo += amt;
+        else if (tx.gcashType === 'eload') eloadMo += amt;
+        else cashInMo += amt;
+      });
+      setTxt('gcash-cash-out-total', formatCurrency(cashOutMo));
+      setTxt('gcash-cash-in-total', formatCurrency(cashInMo));
+      setTxt('gcash-eload-total', formatCurrency(eloadMo));
     }
 
-    // UTANG TRACKER
+    // UTANG TRACKER & CUSTOMER AUTO-DETECT
+    function getExistingUtangCustomers() {
+      const byName = new Map();
+      state.utangRecords.forEach((u) => {
+        if (!u || !u.customerName) return;
+        const cleanName = String(u.customerName).trim();
+        const key = cleanName.toLowerCase();
+        const rem = Math.max(0, (Number(u.amount) || 0) - (Number(u.paidAmount) || 0));
+        if (!byName.has(key)) {
+          byName.set(key, {
+            customerName: cleanName,
+            contactNumber: u.contactNumber || '',
+            dueDate: u.dueDate || '',
+            unpaidBalance: u.paid ? 0 : rem,
+            recordCount: 1
+          });
+        } else {
+          const item = byName.get(key);
+          item.recordCount += 1;
+          if (!u.paid) item.unpaidBalance += rem;
+          if (!item.contactNumber && u.contactNumber) item.contactNumber = u.contactNumber;
+          if (!item.dueDate && u.dueDate) item.dueDate = u.dueDate;
+        }
+      });
+      return Array.from(byName.values());
+    }
+
+    function onUtangCustomerInputChange(val) {
+      const query = String(val || '').trim();
+      const box = document.getElementById('utang-customer-suggestions');
+      const hint = document.getElementById('utang-existing-customer-hint');
+      if (!box) return;
+
+      const customers = getExistingUtangCustomers();
+      const exact = customers.find((c) => c.customerName.toLowerCase() === query.toLowerCase());
+      if (exact && hint) {
+        hint.textContent = `Existing customer detected: ${exact.customerName} • Current Unpaid: ${formatCurrency(exact.unpaidBalance)}${exact.contactNumber ? ' • ' + exact.contactNumber : ''}`;
+        hint.classList.remove('hidden');
+        const contactEl = document.getElementById('utang-contact-input');
+        const dueEl = document.getElementById('utang-due-date-input');
+        if (contactEl && !contactEl.value && exact.contactNumber) contactEl.value = exact.contactNumber;
+        if (dueEl && !dueEl.value && exact.dueDate) dueEl.value = exact.dueDate;
+      } else if (hint) {
+        hint.classList.add('hidden');
+      }
+
+      if (!query) {
+        box.classList.add('hidden');
+        return;
+      }
+      const matches = customers.filter((c) => c.customerName.toLowerCase().includes(query.toLowerCase())).slice(0, 6);
+      if (!matches.length) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.innerHTML = matches.map((c) => `
+        <button type="button" onmousedown="selectSuggestedUtangCustomer('${escapeHtml(c.customerName)}')"
+          class="w-full text-left px-3 py-2 hover:bg-pink-50 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <p class="font-extrabold text-slate-900 truncate">${escapeHtml(c.customerName)}</p>
+            <p class="text-[10px] font-semibold text-slate-500">${escapeHtml(c.contactNumber || 'No contact #')}${c.dueDate ? ' • Due ' + escapeHtml(c.dueDate) : ''}</p>
+          </div>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${c.unpaidBalance > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} shrink-0">
+            ${c.unpaidBalance > 0 ? formatCurrency(c.unpaidBalance) : 'Settled'}
+          </span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function selectSuggestedUtangCustomer(name) {
+      const input = document.getElementById('utang-customer-input');
+      if (input) input.value = name;
+      const customers = getExistingUtangCustomers();
+      const found = customers.find((c) => c.customerName.toLowerCase() === name.toLowerCase());
+      if (found) {
+        const contactEl = document.getElementById('utang-contact-input');
+        const dueEl = document.getElementById('utang-due-date-input');
+        if (contactEl && found.contactNumber) contactEl.value = found.contactNumber;
+        if (dueEl && found.dueDate) dueEl.value = found.dueDate;
+      }
+      onUtangCustomerInputChange(name);
+      const box = document.getElementById('utang-customer-suggestions');
+      if (box) box.classList.add('hidden');
+    }
+
+    function hideUtangCustomerSuggestionsDelayed() {
+      setTimeout(() => {
+        const box = document.getElementById('utang-customer-suggestions');
+        if (box) box.classList.add('hidden');
+      }, 160);
+    }
+
+    function onCartUtangCustomerInputChange(val) {
+      const query = String(val || '').trim();
+      const box = document.getElementById('cart-utang-customer-suggestions');
+      const hint = document.getElementById('cart-utang-customer-hint');
+      if (!box) return;
+      const customers = getExistingUtangCustomers();
+      const exact = customers.find((c) => c.customerName.toLowerCase() === query.toLowerCase());
+      if (exact && hint) {
+        hint.textContent = `Existing customer: ${exact.customerName} (Unpaid: ${formatCurrency(exact.unpaidBalance)})`;
+        hint.classList.remove('hidden');
+      } else if (hint) {
+        hint.classList.add('hidden');
+      }
+      if (!query) { box.classList.add('hidden'); return; }
+      const matches = customers.filter((c) => c.customerName.toLowerCase().includes(query.toLowerCase())).slice(0, 5);
+      if (!matches.length) { box.classList.add('hidden'); return; }
+      box.innerHTML = matches.map((c) => `
+        <button type="button" onmousedown="selectCartUtangCustomer('${escapeHtml(c.customerName)}')"
+          class="w-full text-left px-3 py-2 hover:bg-amber-50 flex items-center justify-between gap-2 text-xs">
+          <span class="font-extrabold text-slate-900 truncate">${escapeHtml(c.customerName)}</span>
+          <span class="text-[10px] font-black text-amber-800">${formatCurrency(c.unpaidBalance)}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function selectCartUtangCustomer(name) {
+      const input = document.getElementById('cart-utang-customer');
+      if (input) input.value = name;
+      onCartUtangCustomerInputChange(name);
+      const box = document.getElementById('cart-utang-customer-suggestions');
+      if (box) box.classList.add('hidden');
+    }
+
+    function hideCartUtangSuggestionsDelayed() {
+      setTimeout(() => {
+        const box = document.getElementById('cart-utang-customer-suggestions');
+        if (box) box.classList.add('hidden');
+      }, 160);
+    }
+
+    function addManualUtang() {
+      const customerName = (document.getElementById('utang-customer-input').value || '').trim();
+      const amount = Number(document.getElementById('utang-amount-input').value) || 0;
+      const contactNumber = (document.getElementById('utang-contact-input').value || '').trim();
+      const dueDate = (document.getElementById('utang-due-date-input').value || '').trim();
+      const note = (document.getElementById('utang-note-input').value || '').trim() || 'Manual Utang Entry';
+
+      if (!customerName || amount <= 0) {
+        showToast('Enter customer name and valid amount.', 'error');
+        return;
+      }
+
+      const existingProfile = getExistingUtangCustomers().find(
+        (c) => c.customerName.toLowerCase() === customerName.toLowerCase()
+      );
+
+      state.utangRecords.unshift({
+        id: `utang-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        customerName: existingProfile ? existingProfile.customerName : customerName,
+        contactNumber: contactNumber || (existingProfile ? existingProfile.contactNumber : ''),
+        dueDate: dueDate || (existingProfile ? existingProfile.dueDate : ''),
+        note,
+        amount,
+        paidAmount: 0,
+        paid: false,
+        payments: [],
+        createdAt: new Date().toISOString()
+      });
+
+      document.getElementById('utang-customer-input').value = '';
+      document.getElementById('utang-amount-input').value = '';
+      document.getElementById('utang-contact-input').value = '';
+      document.getElementById('utang-due-date-input').value = '';
+      document.getElementById('utang-note-input').value = '';
+      const hint = document.getElementById('utang-existing-customer-hint');
+      if (hint) hint.classList.add('hidden');
+
+      saveState();
+      renderUtangTab();
+      showToast(`Utang recorded for ${customerName}!`, 'success');
+    }
+
     function setUtangFilter(filter) {
       utangFilter = filter;
       ['unpaid', 'paid', 'all'].forEach((f) => {
@@ -2539,319 +2670,13 @@
       renderUtangTab();
     }
 
-    function addManualUtang() {
-      const customerName = (document.getElementById('utang-customer-input').value || '').trim();
-      const note = (document.getElementById('utang-note-input').value || '').trim();
-      const amount = Number(document.getElementById('utang-amount-input').value) || 0;
-
-      if (!customerName || amount <= 0) {
-        showToast('Enter customer name and amount.', 'error');
-        return;
-      }
-
-      const nowIso = new Date().toISOString();
-      const cleanNote = note || 'Store credit';
-
-      state.utangRecords.unshift({
-        id: `utang-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-        customerName,
-        note: cleanNote,
-        amount,
-        paidAmount: 0,
-        paid: false,
-        payments: [],
-        createdAt: nowIso
-      });
-
-      document.getElementById('utang-customer-input').value = '';
-      document.getElementById('utang-note-input').value = '';
-      document.getElementById('utang-amount-input').value = '';
-      saveState();
-      renderUtangTab();
-      showToast(`Utang updated for ${customerName}`, 'success');
-    }
-
-    function getConsolidatedUtangEntries() {
-      const grouped = new Map();
-
-      state.utangRecords.forEach((u) => {
-        if (!u) return;
-        const normName = String(u.customerName || 'Unknown').trim().toLowerCase();
-        const statusBucket = u.paid ? 'paid' : 'unpaid';
-        const key = `${statusBucket}::${normName}`;
-        const total = Number(u.amount) || 0;
-        const paidAmt = u.paid ? total : (Number(u.paidAmount) || 0);
-
-        if (!grouped.has(key)) {
-          grouped.set(key, {
-            id: u.id,
-            ids: [u.id],
-            customerName: String(u.customerName || 'Unknown').trim(),
-            notes: u.note ? [String(u.note).trim()] : [],
-            itemsLog: [{
-              id: u.id,
-              note: String(u.note || 'Store credit').trim(),
-              amount: total,
-              paidAmount: paidAmt,
-              paid: Boolean(u.paid),
-              payments: Array.isArray(u.payments) ? [...u.payments] : [],
-              createdAt: u.createdAt || ''
-            }],
-            amount: total,
-            paidAmount: paidAmt,
-            paid: Boolean(u.paid),
-            createdAt: u.createdAt
-          });
-        } else {
-          const entry = grouped.get(key);
-          entry.ids.push(u.id);
-          if (u.note && !entry.notes.includes(String(u.note).trim())) {
-            entry.notes.push(String(u.note).trim());
-          }
-          entry.itemsLog.push({
-            id: u.id,
-            note: String(u.note || 'Store credit').trim(),
-            amount: total,
-            paidAmount: paidAmt,
-            paid: Boolean(u.paid),
-            payments: Array.isArray(u.payments) ? [...u.payments] : [],
-            createdAt: u.createdAt || ''
-          });
-          entry.amount += total;
-          entry.paidAmount += paidAmt;
-          if (u.createdAt && (!entry.createdAt || new Date(u.createdAt) > new Date(entry.createdAt))) {
-            entry.createdAt = u.createdAt;
-          }
-        }
-      });
-
-      return Array.from(grouped.values()).map((entry) => ({
-        ...entry,
-        note: entry.notes.join(' • ')
-      }));
-    }
-
-    function openCustomerUtangDetail(utangId, isPaidBucket = false) {
-      const anchor = state.utangRecords.find((u) => u.id === utangId);
-      if (!anchor) return;
-      const normName = String(anchor.customerName || 'Unknown').trim().toLowerCase();
-      const matching = state.utangRecords.filter(
-        (u) => Boolean(u.paid) === Boolean(isPaidBucket) && String(u.customerName || 'Unknown').trim().toLowerCase() === normName
-      );
-
-      const totalAmt = matching.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const totalPaid = matching.reduce((s, x) => s + (x.paid ? (Number(x.amount) || 0) : (Number(x.paidAmount) || 0)), 0);
-      const remaining = Math.max(0, totalAmt - totalPaid);
-
-      const allPayments = [];
-      matching.forEach((m) => {
-        if (Array.isArray(m.payments)) {
-          m.payments.forEach((p) => allPayments.push({ ...p, parentNote: m.note || '' }));
-        }
-      });
-
-      // Group entries by exact date borrowed (YYYY-MM-DD)
-      const dateGroups = new Map();
-      matching.forEach((m) => {
-        const parsed = m.createdAt ? new Date(m.createdAt) : null;
-        const hasValid = parsed && !Number.isNaN(parsed.getTime());
-        const dayKey = hasValid ? getLocalDayKey(parsed) : 'no-date';
-        const dateLabel = hasValid
-          ? parsed.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
-          : 'No Date';
-
-        if (!dateGroups.has(dayKey)) {
-          dateGroups.set(dayKey, {
-            dayKey,
-            dateLabel,
-            total: 0,
-            paid: 0,
-            entries: []
-          });
-        }
-        const grp = dateGroups.get(dayKey);
-        const mAmt = Number(m.amount) || 0;
-        const mPaid = m.paid ? mAmt : (Number(m.paidAmount) || 0);
-        grp.total += mAmt;
-        grp.paid += mPaid;
-        grp.entries.push(m);
-      });
-
-      const sortedGroups = Array.from(dateGroups.values()).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
-
-      const entriesHtml = sortedGroups.map((grp, idx) => {
-        const grpRem = Math.max(0, grp.total - grp.paid);
-        const panelId = `utang-date-panel-${idx}`;
-        const arrowId = `utang-date-arrow-${idx}`;
-        const itemsListHtml = grp.entries.map((m) => {
-          const timeStr = m.createdAt
-            ? new Date(m.createdAt).toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' })
-            : '';
-          const mAmt = Number(m.amount) || 0;
-          const mPaid = m.paid ? mAmt : (Number(m.paidAmount) || 0);
-          const mRem = Math.max(0, mAmt - mPaid);
-          const rawProducts = String(m.note || 'Store credit')
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean);
-
-          return `
-            <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 space-y-1">
-              <div class="flex items-start justify-between gap-2">
-                <ul class="text-xs font-bold text-slate-800 space-y-0.5 list-disc pl-4">
-                  ${rawProducts.map((prod) => `<li>${escapeHtml(prod)}</li>`).join('')}
-                </ul>
-                <span class="text-xs font-black text-slate-900 shrink-0">${formatCurrency(mAmt)}</span>
-              </div>
-              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400">
-                <span>${timeStr}</span>
-                <span>${m.paid ? 'Paid' : `Paid: ${formatCurrency(mPaid)} • Bal: ${formatCurrency(mRem)}`}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="bg-slate-50 rounded-2xl border border-slate-200/80 overflow-hidden">
-            <button type="button" onclick="toggleUtangDateGroup('${panelId}', '${arrowId}')"
-              class="w-full p-3 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="${arrowId}" class="text-xs font-black text-brand-purple transition-transform ${idx === 0 ? 'rotate-90' : ''}">▶</span>
-                <div>
-                  <p class="text-xs font-black text-slate-900">${escapeHtml(grp.dateLabel)}</p>
-                  <p class="text-[10px] font-semibold text-slate-500">${grp.entries.length} ${grp.entries.length > 1 ? 'entries' : 'entry'} • Tap to view list</p>
-                </div>
-              </div>
-              <div class="text-right shrink-0">
-                <p class="text-xs font-black text-brand-purple">${formatCurrency(grp.total)}</p>
-                ${!isPaidBucket ? `<p class="text-[10px] font-bold text-amber-700">Bal: ${formatCurrency(grpRem)}</p>` : ''}
-              </div>
-            </button>
-            <div id="${panelId}" class="${idx === 0 ? '' : 'hidden'} px-3 pb-3 pt-1 space-y-2 border-t border-slate-200/60">
-              ${itemsListHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const paymentsHtml = allPayments.length
-        ? `<div class="space-y-1.5 pt-2 border-t border-slate-100">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Payment History</p>
-            ${allPayments.map((p) => {
-              const pDt = p.createdAt ? new Date(p.createdAt).toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-              return `<div class="flex items-center justify-between text-xs bg-emerald-50/70 rounded-xl px-3 py-2 border border-emerald-100">
-                <div>
-                  <span class="font-bold text-emerald-900">${escapeHtml(p.note || 'Partial payment')}</span>
-                  ${pDt ? `<span class="block text-[10px] text-emerald-700">${pDt}</span>` : ''}
-                </div>
-                <span class="font-black text-emerald-700">+${formatCurrency(p.amount)}</span>
-              </div>`;
-            }).join('')}
-          </div>`
-        : '';
-
-      document.getElementById('utang-detail-content').innerHTML = `
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${isPaidBucket ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-              ${isPaidBucket ? 'PAID ACCOUNT' : 'UNPAID ACCOUNT'}
-            </span>
-            <h3 class="text-base font-black text-slate-900 mt-1">${escapeHtml(anchor.customerName)}</h3>
-          </div>
-          <button type="button" onclick="closeCustomerUtangDetail()" class="text-xs font-extrabold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 bg-brand-dark text-white rounded-2xl p-3 text-center">
-          <div>
-            <p class="text-[10px] font-bold text-slate-300 uppercase">Total Utang</p>
-            <p class="text-xs font-black mt-0.5">${formatCurrency(totalAmt)}</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold text-emerald-300 uppercase">Paid</p>
-            <p class="text-xs font-black text-emerald-300 mt-0.5">${formatCurrency(totalPaid)}</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold text-amber-300 uppercase">Balance</p>
-            <p class="text-xs font-black text-amber-300 mt-0.5">${formatCurrency(remaining)}</p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Select Date to Open List (${sortedGroups.length})</p>
-          <div class="space-y-2 max-h-60 overflow-y-auto">${entriesHtml}</div>
-        </div>
-
-        ${paymentsHtml}
-
-        <div class="flex items-center gap-2 pt-1">
-          ${!isPaidBucket ? `
-            <button type="button" onclick="closeCustomerUtangDetail();openPartialUtangModal('${anchor.id}')"
-              class="flex-1 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold">
-              Partial Pay
-            </button>
-            <button type="button" onclick="closeCustomerUtangDetail();markUtangPaid('${anchor.id}')"
-              class="flex-1 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
-              Mark Paid
-            </button>
-          ` : `
-            <button type="button" onclick="closeCustomerUtangDetail()"
-              class="flex-1 py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black">
-              Done
-            </button>
-          `}
-        </div>
-      `;
-      document.getElementById('utang-detail-modal').classList.remove('hidden');
-    }
-
-    function toggleUtangDateGroup(panelId, arrowId) {
-      const panel = document.getElementById(panelId);
-      const arrow = document.getElementById(arrowId);
-      if (!panel) return;
-      const isHidden = panel.classList.toggle('hidden');
-      if (arrow) {
-        arrow.classList.toggle('rotate-90', !isHidden);
-      }
-    }
-
-    function closeCustomerUtangDetail() {
-      document.getElementById('utang-detail-modal').classList.add('hidden');
-    }
-
-    function markUtangPaid(utangId) {
-      const target = state.utangRecords.find((u) => u.id === utangId);
-      if (!target) return;
-      const normName = String(target.customerName || '').trim().toLowerCase();
-      const nowIso = new Date().toISOString();
-
-      state.utangRecords.forEach((u) => {
-        if (!u.paid && String(u.customerName || '').trim().toLowerCase() === normName) {
-          u.paidAmount = Number(u.amount) || 0;
-          u.paid = true;
-          u.paidAt = nowIso;
-        }
-      });
-
-      saveState();
-      renderUtangTab();
-      showToast(`Marked ${target.customerName}'s utang as PAID`, 'success');
-    }
-
     function openPartialUtangModal(utangId) {
       const rec = state.utangRecords.find((u) => u.id === utangId);
       if (!rec) return;
-      const normName = String(rec.customerName || '').trim().toLowerCase();
-      const matching = state.utangRecords.filter(
-        (u) => !u.paid && String(u.customerName || '').trim().toLowerCase() === normName
-      );
-      const totalAmt = matching.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const totalPaid = matching.reduce((s, x) => s + (Number(x.paidAmount) || 0), 0);
-      const remaining = Math.max(0, totalAmt - totalPaid);
-
+      const rem = Math.max(0, (Number(rec.amount) || 0) - (Number(rec.paidAmount) || 0));
       document.getElementById('partial-utang-id').value = rec.id;
-      document.getElementById('partial-utang-subtitle').textContent = `${rec.customerName} • Combined Balance`;
-      document.getElementById('partial-utang-remaining').textContent = formatCurrency(remaining);
-      document.getElementById('partial-utang-remaining').dataset.remaining = String(remaining);
+      document.getElementById('partial-utang-subtitle').textContent = rec.customerName;
+      document.getElementById('partial-utang-remaining').textContent = formatCurrency(rem);
       document.getElementById('partial-utang-amount').value = '';
       document.getElementById('partial-utang-note').value = '';
       document.getElementById('partial-utang-modal').classList.remove('hidden');
@@ -2862,219 +2687,213 @@
     }
 
     function setQuickPartialAmount(val) {
-      const rem = Number(document.getElementById('partial-utang-remaining').dataset.remaining) || 0;
-      document.getElementById('partial-utang-amount').value = Math.min(rem, val);
+      document.getElementById('partial-utang-amount').value = val;
     }
 
     function setFullRemainingPartialAmount() {
-      const rem = Number(document.getElementById('partial-utang-remaining').dataset.remaining) || 0;
-      document.getElementById('partial-utang-amount').value = rem;
+      const id = document.getElementById('partial-utang-id').value;
+      const rec = state.utangRecords.find((u) => u.id === id);
+      if (!rec) return;
+      const rem = Math.max(0, (Number(rec.amount) || 0) - (Number(rec.paidAmount) || 0));
+      document.getElementById('partial-utang-amount').value = rem.toFixed(2);
     }
 
     function submitPartialUtangPayment(e) {
       e.preventDefault();
       const id = document.getElementById('partial-utang-id').value;
-      let payAmt = Number(document.getElementById('partial-utang-amount').value) || 0;
+      const payAmt = Number(document.getElementById('partial-utang-amount').value) || 0;
       const note = (document.getElementById('partial-utang-note').value || '').trim();
-      const anchor = state.utangRecords.find((u) => u.id === id);
-      if (!anchor || payAmt <= 0) return;
+      const rec = state.utangRecords.find((u) => u.id === id);
+      if (!rec || payAmt <= 0) return;
 
-      const normName = String(anchor.customerName || '').trim().toLowerCase();
-      const matching = state.utangRecords.filter(
-        (u) => !u.paid && String(u.customerName || '').trim().toLowerCase() === normName
-      );
-      const nowIso = new Date().toISOString();
+      const totalAmt = Number(rec.amount) || 0;
+      const prevPaid = Number(rec.paidAmount) || 0;
+      const rem = Math.max(0, totalAmt - prevPaid);
+      const applied = Math.min(rem, payAmt);
 
-      for (const rec of matching) {
-        if (payAmt <= 0) break;
-        const total = Number(rec.amount) || 0;
-        const prevPaid = Number(rec.paidAmount) || 0;
-        const rem = Math.max(0, total - prevPaid);
-        if (rem <= 0) continue;
-
-        const applied = Math.min(rem, payAmt);
-        rec.paidAmount = prevPaid + applied;
-        payAmt -= applied;
-
-        if (!Array.isArray(rec.payments)) rec.payments = [];
-        rec.payments.push({ amount: applied, note, createdAt: nowIso });
-        if (rec.paidAmount >= total) {
-          rec.paid = true;
-          rec.paidAt = nowIso;
-        }
+      rec.paidAmount = prevPaid + applied;
+      if (!Array.isArray(rec.payments)) rec.payments = [];
+      rec.payments.push({ amount: applied, note, createdAt: new Date().toISOString() });
+      if (rec.paidAmount >= totalAmt - 0.009) {
+        rec.paid = true;
+        rec.paidAt = new Date().toISOString();
       }
 
       saveState();
       closePartialUtangModal();
       renderUtangTab();
-      showToast('Partial payment saved!', 'success');
+      showToast(`Payment of ${formatCurrency(applied)} recorded!`, 'success');
     }
 
-    function deleteUtangRecord(utangId) {
-      const target = state.utangRecords.find((u) => u.id === utangId);
-      if (!target) return;
-      const normName = String(target.customerName || '').trim().toLowerCase();
-      const isPaid = Boolean(target.paid);
-      state.utangRecords = state.utangRecords.filter(
-        (u) => !(Boolean(u.paid) === isPaid && String(u.customerName || '').trim().toLowerCase() === normName)
-      );
+    function markUtangPaid(utangId) {
+      const rec = state.utangRecords.find((u) => u.id === utangId);
+      if (!rec) return;
+      const totalAmt = Number(rec.amount) || 0;
+      const prevPaid = Number(rec.paidAmount) || 0;
+      const rem = Math.max(0, totalAmt - prevPaid);
+      rec.paidAmount = totalAmt;
+      rec.paid = true;
+      rec.paidAt = new Date().toISOString();
+      if (!Array.isArray(rec.payments)) rec.payments = [];
+      if (rem > 0) rec.payments.push({ amount: rem, note: 'Full Settlement', createdAt: new Date().toISOString() });
       saveState();
       renderUtangTab();
-      showToast(`Deleted ${target.customerName}'s utang record.`, 'info');
+      showToast(`${rec.customerName} marked as Paid!`, 'success');
+    }
+
+    function openCustomerUtangDetail(utangId) {
+      const rec = state.utangRecords.find((u) => u.id === utangId);
+      if (!rec) return;
+      const totalAmt = Number(rec.amount) || 0;
+      const paidAmt = Number(rec.paidAmount) || 0;
+      const rem = Math.max(0, totalAmt - paidAmt);
+      const payments = Array.isArray(rec.payments) ? rec.payments : [];
+
+      const content = document.getElementById('utang-detail-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-slate-900">${escapeHtml(rec.customerName)}</h3>
+            <p class="text-[11px] font-semibold text-slate-500">
+              ${rec.contactNumber ? `📞 ${escapeHtml(rec.contactNumber)}` : 'No contact number'}
+              ${rec.dueDate ? ` • Due: ${escapeHtml(rec.dueDate)}` : ''}
+            </p>
+          </div>
+          <button type="button" onclick="closeCustomerUtangDetail()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 space-y-1 text-xs">
+          <p class="font-bold text-slate-700">Items / Note: <span class="font-semibold text-slate-600">${escapeHtml(rec.note || '-')}</span></p>
+          <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+            <div><p class="text-[10px] text-slate-500 font-bold">Total</p><p class="font-black text-slate-900">${formatCurrency(totalAmt)}</p></div>
+            <div><p class="text-[10px] text-emerald-600 font-bold">Paid</p><p class="font-black text-emerald-700">${formatCurrency(paidAmt)}</p></div>
+            <div><p class="text-[10px] text-amber-700 font-bold">Balance</p><p class="font-black text-amber-800">${formatCurrency(rem)}</p></div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-black uppercase text-slate-600">Payment History</p>
+          ${payments.length ? payments.map((p) => `
+            <div class="flex items-center justify-between text-xs bg-emerald-50/60 border border-emerald-100 rounded-xl px-3 py-2">
+              <span class="font-bold text-slate-700">${escapeHtml(p.note || 'Payment')} • ${new Date(p.createdAt).toLocaleDateString('en-PH')}</span>
+              <span class="font-black text-emerald-700">${formatCurrency(p.amount)}</span>
+            </div>
+          `).join('') : `<p class="text-xs text-slate-400 font-semibold">No payments recorded yet.</p>`}
+        </div>
+        ${!rec.paid ? `
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="closeCustomerUtangDetail(); openPartialUtangModal('${escapeHtml(rec.id)}');"
+              class="flex-1 py-2.5 rounded-2xl bg-amber-100 text-amber-900 text-xs font-extrabold">Partial Pay</button>
+            <button type="button" onclick="markUtangPaid('${escapeHtml(rec.id)}'); closeCustomerUtangDetail();"
+              class="flex-1 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-black">Mark Paid</button>
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('utang-detail-modal').classList.remove('hidden');
+    }
+
+    function closeCustomerUtangDetail() {
+      document.getElementById('utang-detail-modal').classList.add('hidden');
     }
 
     function renderUtangTab() {
-      const consolidated = getConsolidatedUtangEntries();
-      let unpaidTotal = 0;
-      let paidTotal = 0;
-      let activeCount = 0;
-
-      consolidated.forEach((u) => {
-        const total = Number(u.amount) || 0;
-        const paidAmt = u.paid ? total : (Number(u.paidAmount) || 0);
-        const rem = Math.max(0, total - paidAmt);
-        paidTotal += paidAmt;
+      let unpaidTotal = 0, paidTotal = 0;
+      const customerSet = new Set();
+      state.utangRecords.forEach((u) => {
+        if (!u) return;
+        customerSet.add((u.customerName || '').toLowerCase());
+        const totalAmt = Number(u.amount) || 0;
+        const paidAmt = u.paid ? totalAmt : (Number(u.paidAmount) || 0);
+        const rem = Math.max(0, totalAmt - paidAmt);
         unpaidTotal += rem;
-        if (!u.paid && rem > 0) activeCount += 1;
+        paidTotal += paidAmt;
       });
 
       document.getElementById('utang-unpaid-banner').textContent = formatCurrency(unpaidTotal);
       document.getElementById('utang-paid-banner').textContent = formatCurrency(paidTotal);
-      document.getElementById('utang-count-banner').textContent = String(activeCount);
+      document.getElementById('utang-count-banner').textContent = String(customerSet.size);
 
-      const q = (document.getElementById('utang-search')?.value || '').trim().toLowerCase();
-      const filtered = consolidated.filter((u) => {
-        const isPaid = Boolean(u.paid);
-        if (utangFilter === 'unpaid' && isPaid) return false;
-        if (utangFilter === 'paid' && !isPaid) return false;
-        if (q && !(u.customerName || '').toLowerCase().includes(q) && !(u.note || '').toLowerCase().includes(q)) return false;
-        return true;
+      const query = (document.getElementById('utang-search')?.value || '').trim().toLowerCase();
+      const todayKey = getLocalDayKey();
+      const filtered = state.utangRecords.filter((u) => {
+        if (utangFilter === 'unpaid' && u.paid) return false;
+        if (utangFilter === 'paid' && !u.paid) return false;
+        if (!query) return true;
+        return (u.customerName || '').toLowerCase().includes(query) ||
+               (u.note || '').toLowerCase().includes(query) ||
+               (u.contactNumber || '').toLowerCase().includes(query);
       });
 
       const list = document.getElementById('utang-list');
       if (!filtered.length) {
-        list.innerHTML = `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No utang records found.</div>`;
+        list.innerHTML = `<p class="col-span-full text-xs font-semibold text-slate-400 text-center py-8">No utang records in this filter.</p>`;
         return;
       }
 
       list.innerHTML = filtered.map((u) => {
-        const total = Number(u.amount) || 0;
-        const paidAmt = u.paid ? total : (Number(u.paidAmount) || 0);
-        const rem = Math.max(0, total - paidAmt);
-        const uniqueDates = Array.from(new Set(
-          (u.itemsLog || [])
-            .map((item) => item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' }) : '')
-            .filter(Boolean)
-        ));
-        const datePillsHtml = uniqueDates.map((dLabel) => `
-          <button type="button" onclick="openCustomerUtangDetail('${u.id}', ${Boolean(u.paid)})"
-            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-brand-purple text-[10px] font-extrabold transition">
-            <span>📅 ${escapeHtml(dLabel)}</span>
-          </button>
-        `).join('');
+        const totalAmt = Number(u.amount) || 0;
+        const paidAmt = u.paid ? totalAmt : (Number(u.paidAmount) || 0);
+        const rem = Math.max(0, totalAmt - paidAmt);
+        const isOverdue = !u.paid && u.dueDate && u.dueDate < todayKey;
+        const isDueToday = !u.paid && u.dueDate && u.dueDate === todayKey;
 
         return `
-          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100 space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
+          <div class="bg-white rounded-3xl p-4 shadow-card border ${u.paid ? 'border-emerald-100' : isOverdue ? 'border-rose-300' : 'border-amber-200'} space-y-2.5">
+            <div onclick="openCustomerUtangDetail('${escapeHtml(u.id)}')" class="cursor-pointer flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <h3 class="text-sm font-black text-slate-900 truncate">${escapeHtml(u.customerName)}</h3>
-                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${u.paid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                    ${u.paid ? 'PAID' : 'UNPAID'}
-                  </span>
+                  <h4 class="text-sm font-black text-slate-900 truncate">${escapeHtml(u.customerName)}</h4>
+                  ${isOverdue ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">OVERDUE</span>` : ''}
+                  ${isDueToday ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">DUE TODAY</span>` : ''}
                 </div>
-                <p class="text-xs font-semibold text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(u.note || '')}</p>
-                <div class="flex items-center gap-1 flex-wrap mt-1.5">${datePillsHtml}</div>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5">
+                  ${u.contactNumber ? `📞 ${escapeHtml(u.contactNumber)}` : ''}
+                  ${u.dueDate ? `${u.contactNumber ? ' • ' : ''}Due: ${escapeHtml(u.dueDate)}` : ''}
+                </p>
+                <p class="text-xs font-semibold text-slate-600 mt-1 line-clamp-1">${escapeHtml(u.note || '')}</p>
               </div>
               <div class="text-right shrink-0">
-                <p class="text-sm font-black ${u.paid ? 'text-emerald-700' : 'text-amber-700'}">${formatCurrency(rem)}</p>
-                ${paidAmt > 0 && !u.paid ? `<p class="text-[10px] font-bold text-slate-400">Paid: ${formatCurrency(paidAmt)} / ${formatCurrency(total)}</p>` : ''}
+                <p class="text-sm font-black ${u.paid ? 'text-emerald-700' : 'text-amber-800'}">${formatCurrency(u.paid ? totalAmt : rem)}</p>
+                <p class="text-[10px] font-bold ${u.paid ? 'text-emerald-600' : 'text-slate-400'}">${u.paid ? 'PAID' : `of ${formatCurrency(totalAmt)}`}</p>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 pt-1">
-              <button type="button" onclick="openCustomerUtangDetail('${u.id}', ${Boolean(u.paid)})"
-                class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-brand-purple border border-purple-200 text-xs font-extrabold">
-                View
-              </button>
-              ${!u.paid ? `
-                <button type="button" onclick="openPartialUtangModal('${u.id}')"
-                  class="flex-1 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold">
+            ${!u.paid ? `
+              <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
+                <button type="button" onclick="openPartialUtangModal('${escapeHtml(u.id)}')"
+                  class="flex-1 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">
                   Partial Pay
                 </button>
-                <button type="button" onclick="markUtangPaid('${u.id}')"
-                  class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                <button type="button" onclick="markUtangPaid('${escapeHtml(u.id)}')"
+                  class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black">
                   Mark Paid
                 </button>
-              ` : ''}
-              <button type="button" onclick="deleteUtangRecord('${u.id}')"
-                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-extrabold">
-                Delete
-              </button>
-            </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
     }
 
-    // EXPENSES
-    function openExpenseModal() {
-      const defaultCounter = ['store', 'softdrinks', 'cigarettes', 'gcash'].includes(currentTab) ? currentTab : 'store';
-      document.getElementById('expense-counter').value = defaultCounter;
-      document.getElementById('expense-desc').value = '';
-      document.getElementById('expense-amount').value = '';
-      document.getElementById('expense-modal').classList.remove('hidden');
-    }
-
-    function closeExpenseModal() {
-      document.getElementById('expense-modal').classList.add('hidden');
-    }
-
-    function recordExpense(e) {
-      e.preventDefault();
-      const counter = document.getElementById('expense-counter').value;
-      const desc = document.getElementById('expense-desc').value.trim();
-      const amount = Number(document.getElementById('expense-amount').value) || 0;
-      if (!desc || amount <= 0) return;
-
-      const nowIso = new Date().toISOString();
-      const id = `exp-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
-      state.expenses.unshift({ id, counter, desc, amount, createdAt: nowIso, voided: false });
-      state.transactions.unshift({
-        id,
-        kind: 'expense',
-        counter,
-        summary: `Expense (${counter}): ${desc}`,
-        amount,
-        total: amount,
-        createdAt: nowIso,
-        voided: false
+    // REPORTS, MONTHLY CALENDAR & DATE DETAILS MODAL
+    function getSalesAndProfitByDayMap() {
+      const byDay = {};
+      state.transactions.forEach((tx) => {
+        if (!tx || tx.voided || tx.kind === 'expense') return;
+        const dt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+        if (Number.isNaN(dt.getTime())) return;
+        const dayKey = getLocalDayKey(dt);
+        if (!byDay[dayKey]) byDay[dayKey] = { grossSales: 0, profit: 0, txCount: 0 };
+        const { txSales, txProfit } = extractTxNumbers(tx);
+        byDay[dayKey].grossSales += txSales;
+        byDay[dayKey].profit += txProfit;
+        byDay[dayKey].txCount += 1;
       });
-
-      saveState();
-      closeExpenseModal();
-      renderAll();
-      showToast(`Expense recorded: ${formatCurrency(amount)}`, 'info');
+      return byDay;
     }
 
-    // REPORTS & LEDGER
-    function onReportDateChange(dateVal, openDetails = false) {
-      selectedReportDate = (dateVal || '').trim();
-      if (selectedReportDate) {
-        showPastLedgerDays = false;
-      }
-      renderReports();
-      if (openDetails && selectedReportDate) {
-        openReportDateDetailModal(selectedReportDate);
-      }
-    }
-
-    function clearReportDateFilter() {
-      selectedReportDate = '';
-      const picker = document.getElementById('report-date-picker');
-      if (picker) picker.value = '';
-      const sel = document.getElementById('report-date-select');
-      if (sel) sel.value = '';
-      renderReports();
+    function changeReportCalendarMonth(delta) {
+      const [y, m] = (selectedCalendarMonth || getLocalMonthKey()).split('-').map(Number);
+      const dt = new Date(y, (m - 1) + delta, 1);
+      selectedCalendarMonth = getLocalMonthKey(dt);
+      renderMonthlySalesCalendar();
     }
 
     function onReportCalendarMonthChange(monthVal) {
@@ -3083,823 +2902,482 @@
       renderMonthlySalesCalendar();
     }
 
-    function changeReportCalendarMonth(delta) {
-      const base = selectedCalendarMonth || getLocalMonthKey();
-      const parts = base.split('-').map(Number);
-      const year = parts[0] || new Date().getFullYear();
-      const monthIdx = (parts[1] || (new Date().getMonth() + 1)) - 1;
-      const d = new Date(year, monthIdx + delta, 1);
-      selectedCalendarMonth = getLocalMonthKey(d);
-      renderMonthlySalesCalendar();
-    }
+    function renderMonthlySalesCalendar() {
+      const monthKey = selectedCalendarMonth || getLocalMonthKey();
+      const monthInput = document.getElementById('report-calendar-month');
+      if (monthInput && monthInput.value !== monthKey) monthInput.value = monthKey;
 
-    function selectCalendarDay(dayKey) {
-      if (!dayKey) return;
-      const monthKey = dayKey.slice(0, 7);
-      if (monthKey) {
-        selectedCalendarMonth = monthKey;
+      const [year, month] = monthKey.split('-').map(Number);
+      const firstDayDt = new Date(year, month - 1, 1);
+      const startWeekday = firstDayDt.getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const monthLabel = firstDayDt.toLocaleDateString('en-PH', { month: 'long', year: 'numeric' });
+
+      const byDay = getSalesAndProfitByDayMap();
+      let monthGross = 0;
+      let monthProfit = 0;
+      for (let d = 1; d <= daysInMonth; d += 1) {
+        const dk = `${monthKey}-${String(d).padStart(2, '0')}`;
+        if (byDay[dk]) {
+          monthGross += byDay[dk].grossSales;
+          monthProfit += byDay[dk].profit;
+        }
       }
-      onReportDateChange(dayKey, true);
-    }
 
-    function closeReportDateDetailModal() {
-      const modal = document.getElementById('report-date-detail-modal');
-      if (modal) modal.classList.add('hidden');
+      const labelEl = document.getElementById('rep-calendar-month-label');
+      const grossEl = document.getElementById('rep-calendar-month-gross');
+      const profitEl = document.getElementById('rep-calendar-month-profit');
+      if (labelEl) labelEl.textContent = `${monthLabel} Gross Sales`;
+      if (grossEl) grossEl.textContent = formatCurrency(monthGross);
+      if (profitEl) profitEl.textContent = formatCurrency(monthProfit);
+
+      const todayKey = getLocalDayKey();
+      const activeDay = selectedReportDate || todayKey;
+      const grid = document.getElementById('report-monthly-calendar-grid');
+      if (!grid) return;
+
+      let cellsHtml = '';
+      for (let i = 0; i < startWeekday; i += 1) {
+        cellsHtml += `<div class="rounded-2xl bg-slate-50/50 min-h-[54px]"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d += 1) {
+        const dk = `${monthKey}-${String(d).padStart(2, '0')}`;
+        const info = byDay[dk];
+        const hasSales = info && info.grossSales > 0;
+        const isSelected = dk === activeDay;
+        const isToday = dk === todayKey;
+
+        cellsHtml += `
+          <button type="button" onclick="onReportDateChange('${dk}', true)"
+            class="rounded-2xl p-1.5 min-h-[56px] border text-left flex flex-col justify-between transition ${
+              isSelected
+                ? 'bg-brand-purple text-white border-brand-purple shadow-xs'
+                : hasSales
+                  ? 'bg-emerald-50/80 border-emerald-200 text-slate-900 hover:bg-emerald-100/70'
+                  : 'bg-slate-50 border-slate-100 text-slate-600 hover:bg-slate-100'
+            }">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[11px] font-black">${d}</span>
+              ${isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-brand-purple'}"></span>` : ''}
+            </div>
+            <span class="text-[9px] font-extrabold leading-tight truncate w-full ${
+              isSelected ? 'text-white' : hasSales ? 'text-emerald-700' : 'text-slate-400'
+            }">
+              ${hasSales ? '₱' + Math.round(info.grossSales).toLocaleString('en-PH') : '—'}
+            </span>
+          </button>
+        `;
+      }
+      grid.innerHTML = cellsHtml;
     }
 
     function openReportDateDetailModal(dayKey) {
-      const modal = document.getElementById('report-date-detail-modal');
-      const content = document.getElementById('report-date-detail-content');
-      if (!modal || !content || !dayKey) return;
+      const targetDay = dayKey || getLocalDayKey();
+      let dayGrossSales = 0;
+      let dayProfit = 0;
+      let dayExpenses = 0;
 
-      const parsedDate = new Date(`${dayKey}T00:00:00`);
-      const formattedDate = Number.isNaN(parsedDate.getTime())
-        ? dayKey
-        : parsedDate.toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-
-      const dm = computeSpecificDateMetrics(dayKey);
-      const dayTxList = state.transactions.filter((tx) => {
-        if (!tx) return false;
-        const p = tx.createdAt ? new Date(tx.createdAt) : null;
-        if (!p || Number.isNaN(p.getTime())) return false;
-        return getLocalDayKey(p) === dayKey;
+      const dayTxs = state.transactions.filter((tx) => {
+        if (!tx || tx.voided) return false;
+        const dt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+        if (Number.isNaN(dt.getTime())) return false;
+        return getLocalDayKey(dt) === targetDay;
       });
 
-      const txHtml = dayTxList.length
-        ? dayTxList.map((tx) => {
-            const timeLabel = tx.createdAt
-              ? new Date(tx.createdAt).toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' })
-              : '';
-            const itemsSum = Array.isArray(tx.items)
-              ? tx.items.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
-              : 0;
-            const summaryAmtMatch = String(tx.summary || '').match(/₱\s*([0-9,.]+)/);
-            const summaryAmt = summaryAmtMatch ? (Number(String(summaryAmtMatch[1]).replace(/,/g, '')) || 0) : 0;
-            const rawTotal = Number(tx.total ?? tx.subtotal ?? 0) || 0;
-            const rawAmount = Number(tx.amount ?? 0) || 0;
-            const amt = tx.kind === 'gcash'
-              ? (rawAmount || summaryAmt || rawTotal)
-              : (rawTotal || itemsSum || rawAmount || summaryAmt);
+      dayTxs.forEach((tx) => {
+        if (tx.kind === 'expense') {
+          dayExpenses += Number(tx.amount ?? tx.total ?? 0) || 0;
+        } else {
+          const { txSales, txProfit } = extractTxNumbers(tx);
+          dayGrossSales += txSales;
+          dayProfit += txProfit;
+        }
+      });
 
-            const feeMatch = String(tx.summary || '').match(/Fee(?:\s*Earned)?:\s*₱?\s*([0-9,.]+)/i);
-            const fallbackGcashFee = (() => {
-              if (tx.kind !== 'gcash') return 0;
-              if (Number(tx.profit) > 0) return Number(tx.profit);
-              if (amt > 0) {
-                const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
-                if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
-                return Math.max(1, Math.ceil(amt / 500)) * 10;
-              }
-              return 0;
-            })();
-            const displayFee = (Number(tx.fee) || 0) || (feeMatch ? (Number(String(feeMatch[1]).replace(/,/g, '')) || 0) : fallbackGcashFee);
-            const displaySummary = tx.summary || (Array.isArray(tx.items) && tx.items.length
-              ? tx.items.map((i) => `${i.qty}x ${i.name}`).join(', ')
-              : `${String(tx.kind || 'sale').toUpperCase()} transaction`);
+      state.expenses.forEach((exp) => {
+        if (!exp || exp.voided) return;
+        const dt = exp.createdAt ? new Date(exp.createdAt) : new Date();
+        if (!Number.isNaN(dt.getTime()) && getLocalDayKey(dt) === targetDay) {
+          dayExpenses += Number(exp.amount) || 0;
+        }
+      });
 
-            const isVoided = Boolean(tx.voided);
+      const content = document.getElementById('report-date-detail-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-slate-900">${escapeHtml(formatDayLabel(targetDay))} (${escapeHtml(targetDay)})</h3>
+            <p class="text-[11px] font-semibold text-slate-500">${dayTxs.length} recorded transaction(s)</p>
+          </div>
+          <button type="button" onclick="closeReportDateDetailModal()" class="text-xs font-extrabold text-slate-500 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+        </div>
+        <div class="bg-brand-dark text-white rounded-2xl p-3.5 grid grid-cols-3 gap-2 text-center">
+          <div>
+            <p class="text-[10px] font-bold uppercase text-pink-200">Gross Sales</p>
+            <p class="text-sm font-black mt-0.5">${formatCurrency(dayGrossSales)}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase text-emerald-300">Profit</p>
+            <p class="text-sm font-black text-emerald-300 mt-0.5">${formatCurrency(dayProfit)}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase text-rose-300">Expenses</p>
+            <p class="text-sm font-black text-rose-300 mt-0.5">${formatCurrency(dayExpenses)}</p>
+          </div>
+        </div>
+        <div class="space-y-2 max-h-72 overflow-y-auto">
+          ${dayTxs.length ? dayTxs.map((tx) => {
+            const dt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+            const timeStr = dt.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' });
+            const amt = tx.kind === 'gcash' ? (Number(tx.fee) || 0) : (Number(tx.total ?? tx.amount) || 0);
             return `
-              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70 flex items-start justify-between gap-2 ${isVoided ? 'opacity-50' : ''}">
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${tx.kind === 'expense' ? 'bg-rose-100 text-rose-700' : tx.kind === 'gcash' ? 'bg-sky-100 text-sky-700' : 'bg-purple-100 text-brand-purple'}">
-                      ${escapeHtml(tx.counter || resolveTxCounterKey(tx) || tx.kind || 'sale')}
-                    </span>
-                    ${isVoided ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">VOIDED</span>` : ''}
-                    ${timeLabel ? `<span class="text-[10px] font-semibold text-slate-400">${escapeHtml(timeLabel)}</span>` : ''}
-                  </div>
-                  <p class="text-xs font-extrabold text-slate-900 mt-1">${escapeHtml(displaySummary)}</p>
-                  ${tx.kind === 'gcash' ? `<p class="text-[11px] font-bold text-emerald-700">Fee Earned: ${formatCurrency(displayFee)}</p>` : ''}
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(tx.summary || 'Transaction')}</p>
+                  <p class="text-[10px] font-semibold text-slate-500 uppercase">${escapeHtml(resolveTxCounterKey(tx))} • ${escapeHtml(tx.paymentMethod || 'Cash')} • ${timeStr}</p>
                 </div>
-                <div class="text-right shrink-0">
-                  <p class="text-xs font-black ${tx.kind === 'expense' ? 'text-rose-600' : 'text-slate-900'}">${tx.kind === 'expense' ? '-' : ''}${formatCurrency(amt)}</p>
-                </div>
+                <span class="text-xs font-black text-brand-purple shrink-0">${formatCurrency(amt)}</span>
               </div>
             `;
-          }).join('')
-        : `<p class="text-xs font-semibold text-slate-400 text-center py-6">No transactions recorded on this date.</p>`;
-
-      content.innerHTML = `
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-brand-purple">DATE DETAILS</span>
-            <h3 class="text-base font-black text-slate-900 mt-1">${escapeHtml(formattedDate)}</h3>
-          </div>
-          <button type="button" onclick="closeReportDateDetailModal()" class="text-xs font-extrabold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-slate-100">Close</button>
+          }).join('') : `<p class="text-xs font-semibold text-slate-400 text-center py-6">No transactions recorded on this date.</p>`}
         </div>
-
-        <div class="grid grid-cols-3 gap-2 bg-brand-dark text-white rounded-2xl p-3 text-center">
-          <div>
-            <p class="text-[10px] font-bold text-pink-200 uppercase">Gross Sales</p>
-            <p class="text-xs font-black mt-0.5">${formatCurrency(dm.sales)}</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold text-emerald-300 uppercase">Profit</p>
-            <p class="text-xs font-black text-emerald-300 mt-0.5">${formatCurrency(dm.profit)}</p>
-          </div>
-          <div>
-            <p class="text-[10px] font-bold text-rose-300 uppercase">Expenses</p>
-            <p class="text-xs font-black text-rose-300 mt-0.5">${formatCurrency(dm.expenses)}</p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Transactions (${dayTxList.length})</p>
-          <div class="space-y-2 max-h-64 overflow-y-auto">${txHtml}</div>
-        </div>
-
-        <button type="button" onclick="closeReportDateDetailModal()" class="w-full py-2.5 rounded-2xl bg-brand-purple text-white text-xs font-black">
-          Done
-        </button>
       `;
-
-      modal.classList.remove('hidden');
+      document.getElementById('report-date-detail-modal').classList.remove('hidden');
     }
 
-    function renderMonthlySalesCalendar() {
-      const grid = document.getElementById('report-monthly-calendar-grid');
-      const monthInput = document.getElementById('report-calendar-month');
-      const monthLabelEl = document.getElementById('rep-calendar-month-label');
-      const monthGrossEl = document.getElementById('rep-calendar-month-gross');
-      const monthProfitEl = document.getElementById('rep-calendar-month-profit');
-      if (!grid) return;
-
-      const activeMonth = selectedCalendarMonth || getLocalMonthKey();
-      const [yStr, mStr] = activeMonth.split('-');
-      const year = Number(yStr) || new Date().getFullYear();
-      const monthIndex = Math.max(0, Math.min(11, (Number(mStr) || (new Date().getMonth() + 1)) - 1));
-      const normalizedMonthKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
-      selectedCalendarMonth = normalizedMonthKey;
-
-      if (monthInput && monthInput.value !== normalizedMonthKey) {
-        monthInput.value = normalizedMonthKey;
-      }
-
-      const monthDate = new Date(year, monthIndex, 1);
-      const formattedMonthTitle = monthDate.toLocaleDateString('en-PH', { month: 'long', year: 'numeric' });
-      if (monthLabelEl) {
-        monthLabelEl.textContent = `${formattedMonthTitle} Gross Sales`;
-      }
-
-      const firstWeekday = new Date(year, monthIndex, 1).getDay();
-      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-      const todayKey = getLocalDayKey();
-
-      // Aggregate gross sales and profit per day for the selected month
-      const dailyTotals = {};
-      let monthGrossSales = 0;
-      let monthProfit = 0;
-
-      state.transactions.forEach((tx) => {
-        if (!tx || tx.voided) return;
-        const parsed = tx.createdAt ? new Date(tx.createdAt) : null;
-        if (!parsed || Number.isNaN(parsed.getTime())) return;
-        const txMonthKey = getLocalMonthKey(parsed);
-        if (txMonthKey !== normalizedMonthKey) return;
-
-        const kind = tx.kind || 'sale';
-        if (kind === 'expense') return;
-
-        const itemsSubtotal = Array.isArray(tx.items)
-          ? tx.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
-          : 0;
-        const discountVal = Number(tx.discount) || 0;
-        const inferredSaleAmt = Math.max(0, Number(tx.total ?? tx.amount ?? tx.subtotal ?? (itemsSubtotal - discountVal)) || 0);
-        const inferredFee = (() => {
-          if (tx.fee !== undefined && tx.fee !== null && Number(tx.fee) > 0) return Number(tx.fee);
-          if (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) > 0) return Number(tx.profit);
-          if (kind === 'gcash') {
-            const amt = Number(tx.amount ?? tx.total ?? 0) || 0;
-            if (amt > 0) {
-              const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
-              if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
-              return Math.max(1, Math.ceil(amt / 500)) * 10;
-            }
-          }
-          return 0;
-        })();
-        const computedItemProfit = Array.isArray(tx.items)
-          ? tx.items.reduce((sum, it) => sum + ((Number(it.price) || 0) - (Number(it.cost) || 0)) * (Number(it.qty) || 0), 0) - discountVal
-          : 0;
-
-        const dayGross = kind === 'gcash' ? inferredFee : inferredSaleAmt;
-        const dayProfit = kind === 'gcash'
-          ? inferredFee
-          : (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) !== 0 ? (Number(tx.profit) || 0) : computedItemProfit);
-
-        const dayKey = getLocalDayKey(parsed);
-        if (!dailyTotals[dayKey]) {
-          dailyTotals[dayKey] = { gross: 0, profit: 0 };
-        }
-        dailyTotals[dayKey].gross += dayGross;
-        dailyTotals[dayKey].profit += dayProfit;
-        monthGrossSales += dayGross;
-        monthProfit += dayProfit;
-      });
-
-      if (monthGrossEl) monthGrossEl.textContent = formatCurrency(monthGrossSales);
-      if (monthProfitEl) monthProfitEl.textContent = formatCurrency(monthProfit);
-
-      const cells = [];
-      for (let i = 0; i < firstWeekday; i += 1) {
-        cells.push(`<div class="min-h-[54px] rounded-xl bg-slate-50/40"></div>`);
-      }
-
-      for (let day = 1; day <= daysInMonth; day += 1) {
-        const dayKey = `${normalizedMonthKey}-${String(day).padStart(2, '0')}`;
-        const dayData = dailyTotals[dayKey] || { gross: 0, profit: 0 };
-        const hasSales = dayData.gross > 0;
-        const isSelected = selectedReportDate === dayKey;
-        const isToday = dayKey === todayKey;
-
-        const compactGross = dayData.gross >= 1000
-          ? `₱${(dayData.gross / 1000).toFixed(1).replace(/\.0$/, '')}k`
-          : `₱${Math.round(dayData.gross)}`;
-
-        cells.push(`
-          <button type="button" onclick="selectCalendarDay('${dayKey}')"
-            title="${dayKey}: Gross Sales ${formatCurrency(dayData.gross)} | Profit ${formatCurrency(dayData.profit)}"
-            class="min-h-[56px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition ${
-              isSelected
-                ? 'bg-brand-purple text-white border-brand-purpleDark shadow-xs'
-                : hasSales
-                  ? 'bg-emerald-50/80 hover:bg-emerald-100/80 text-slate-900 border-emerald-200'
-                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/70'
-            } ${isToday && !isSelected ? 'ring-2 ring-brand-purple/50' : ''}">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-[11px] font-black leading-none">${day}</span>
-              ${isToday ? `<span class="text-[8px] font-black uppercase px-1 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-brand-purple/15 text-brand-purple'}">Now</span>` : ''}
-            </div>
-            <span class="text-[10px] font-extrabold truncate leading-tight ${
-              isSelected ? 'text-white' : hasSales ? 'text-emerald-800' : 'text-slate-400'
-            }">
-              ${hasSales ? compactGross : '₱0'}
-            </span>
-          </button>
-        `);
-      }
-
-      grid.innerHTML = cells.join('');
+    function closeReportDateDetailModal() {
+      document.getElementById('report-date-detail-modal').classList.add('hidden');
     }
 
-    function getAvailableReportDates() {
-      const dateSet = new Set();
-      const todayKey = getLocalDayKey();
-      dateSet.add(todayKey);
-
-      const collectDate = (raw) => {
-        if (!raw) return;
-        const d = new Date(raw);
-        if (!Number.isNaN(d.getTime())) {
-          dateSet.add(getLocalDayKey(d));
-        }
-      };
-
-      state.transactions.forEach((tx) => collectDate(tx && tx.createdAt));
-      state.expenses.forEach((exp) => collectDate(exp && exp.createdAt));
-
-      return Array.from(dateSet).sort((a, b) => b.localeCompare(a));
+    function onReportDateChange(dayVal, openDetail = false) {
+      selectedReportDate = dayVal || '';
+      if (selectedReportDate) {
+        selectedCalendarMonth = selectedReportDate.slice(0, 7);
+      }
+      renderReports();
+      if (openDetail && dayVal) {
+        openReportDateDetailModal(dayVal);
+      }
     }
 
-    function computeSpecificDateMetrics(dayKey) {
-      let sales = 0;
-      let profit = 0;
-      let expenses = 0;
+    function clearReportDateFilter() {
+      selectedReportDate = '';
+      showPastLedgerDays = false;
+      renderReports();
+    }
 
-      state.transactions.forEach((tx) => {
-        if (!tx || tx.voided) return;
-        const parsed = tx.createdAt ? new Date(tx.createdAt) : null;
-        if (!parsed || Number.isNaN(parsed.getTime())) return;
-        if (getLocalDayKey(parsed) !== dayKey) return;
+    function togglePastLedgerView() {
+      showPastLedgerDays = !showPastLedgerDays;
+      if (showPastLedgerDays) selectedReportDate = '';
+      renderReports();
+    }
 
-        const kind = tx.kind || 'sale';
-        if (kind === 'expense') return;
-
-        const itemsSubtotal = Array.isArray(tx.items)
-          ? tx.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
-          : 0;
-        const discountVal = Number(tx.discount) || 0;
-        const inferredSaleAmt = Math.max(0, Number(tx.total ?? tx.amount ?? tx.subtotal ?? (itemsSubtotal - discountVal)) || 0);
-        const inferredFee = (() => {
-          if (tx.fee !== undefined && tx.fee !== null && Number(tx.fee) > 0) return Number(tx.fee);
-          if (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) > 0) return Number(tx.profit);
-          if (kind === 'gcash') {
-            const amt = Number(tx.amount ?? tx.total ?? 0) || 0;
-            if (amt > 0) {
-              const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
-              if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
-              return Math.max(1, Math.ceil(amt / 500)) * 10;
-            }
-          }
-          return 0;
-        })();
-        const computedItemProfit = Array.isArray(tx.items)
-          ? tx.items.reduce((sum, it) => sum + ((Number(it.price) || 0) - (Number(it.cost) || 0)) * (Number(it.qty) || 0), 0) - discountVal
-          : 0;
-
-        sales += kind === 'gcash' ? inferredFee : inferredSaleAmt;
-        profit += kind === 'gcash'
-          ? inferredFee
-          : (tx.profit !== undefined && tx.profit !== null && Number(tx.profit) !== 0 ? (Number(tx.profit) || 0) : computedItemProfit);
-      });
-
-      const seenExp = new Set();
-      const collectDateExp = (exp) => {
-        if (!exp || exp.voided) return;
-        const parsed = exp.createdAt ? new Date(exp.createdAt) : null;
-        if (!parsed || Number.isNaN(parsed.getTime())) return;
-        if (getLocalDayKey(parsed) !== dayKey) return;
-        const amt = Math.max(0, Number(exp.amount ?? exp.total) || 0);
-        if (amt <= 0) return;
-        const key = exp.id ? String(exp.id).replace(/^exp-/, '') : `${amt}|${exp.desc || exp.summary || ''}`;
-        if (seenExp.has(key)) return;
-        seenExp.add(key);
-        expenses += amt;
-      };
-      state.expenses.forEach(collectDateExp);
-      state.transactions.forEach((tx) => {
-        if (tx && !tx.voided && tx.kind === 'expense') collectDateExp(tx);
-      });
-
-      return { sales, profit, expenses };
+    function setReportFilter(filter) {
+      selectedReportFilter = filter;
+      renderReports();
     }
 
     function renderReports() {
-      const overall = computeTimeMetrics(null);
+      const m = computeTimeMetrics(null);
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
-      setTxt('rep-gross-sales', formatCurrency(overall.dailySales));
-      setTxt('rep-gross-profit', formatCurrency(overall.dailyProfit));
-      setTxt('rep-total-expenses', formatCurrency(overall.dailyExpenses));
-      setTxt('rep-total-amount', formatCurrency(overall.dailyAmount));
-      setTxt('rep-weekly-sales', formatCurrency(overall.weeklySales));
-      setTxt('rep-weekly-profit', formatCurrency(overall.weeklyProfit));
-      setTxt('rep-monthly-sales', formatCurrency(overall.monthlySales));
-      setTxt('rep-monthly-profit', formatCurrency(overall.monthlyProfit));
-      setTxt('rep-monthly-expenses', formatCurrency(overall.monthlyExpenses));
+      setTxt('rep-gross-sales', formatCurrency(m.dailySales));
+      setTxt('rep-gross-profit', formatCurrency(m.dailyProfit));
+      setTxt('rep-total-amount', formatCurrency(m.dailyAmount));
+      setTxt('rep-total-expenses', formatCurrency(m.dailyExpenses));
+      setTxt('rep-monthly-sales', formatCurrency(m.monthlySales));
+      setTxt('rep-weekly-profit', formatCurrency(m.weeklyProfit));
+      setTxt('rep-monthly-profit', formatCurrency(m.monthlyProfit));
 
+      // Counter breakdown cards
       const counters = [
         { key: 'store', label: 'Store' },
-        { key: 'softdrinks', label: 'Softdrinks' },
-        { key: 'cigarettes', label: 'Cigarettes' },
+        { key: 'softdrinks', label: 'Drinks' },
+        { key: 'cigarettes', label: 'Yosi' },
         { key: 'gcash', label: 'GCash' }
       ];
-      const counterWrap = document.getElementById('rep-counter-cards');
-      if (counterWrap) {
-        counterWrap.innerHTML = counters.map((c) => {
-          const m = computeTimeMetrics(makeCounterFilter(c.key));
+      const cardsEl = document.getElementById('rep-counter-cards');
+      if (cardsEl) {
+        cardsEl.innerHTML = counters.map((c) => {
+          const cm = computeTimeMetrics(makeCounterFilter(c.key));
           return `
-            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-              <p class="text-[10px] font-extrabold uppercase text-slate-500">${c.label}</p>
-              <p class="text-xs font-black text-slate-900 mt-1">Today: ${formatCurrency(m.dailySales)}</p>
-              <p class="text-[11px] font-bold text-emerald-700">Profit: ${formatCurrency(m.dailyProfit)}</p>
-              <p class="text-[10px] font-semibold text-slate-500 mt-0.5">Month Net: ${formatCurrency(m.monthlySales)}</p>
+            <div class="bg-white rounded-2xl p-3 shadow-card border border-slate-100">
+              <p class="text-[10px] font-black uppercase text-slate-400">${c.label} Today</p>
+              <p class="text-sm font-black text-slate-900 mt-0.5">${formatCurrency(cm.dailySales)}</p>
+              <p class="text-[10px] font-bold text-emerald-700 mt-0.5">Profit: ${formatCurrency(cm.dailyProfit)}</p>
             </div>
           `;
         }).join('');
       }
 
-      // Daily Top 10 Sales
-      const todayKey = getLocalDayKey();
-      const todayQtyMap = {};
-      const allQtyMap = {};
+      renderMonthlySalesCalendar();
+
+      // Daily Top 10 Best-Selling
+      const dailyTop = getTodayTopSellingProducts().slice(0, 10);
+      const totalTodayQty = dailyTop.reduce((s, i) => s + i.qty, 0);
+      setTxt('rep-daily-top10-summary', `${totalTodayQty} sold today`);
+      const dailyChartEl = document.getElementById('rep-daily-top10-chart');
+      if (dailyChartEl) {
+        const maxQty = dailyTop.length ? dailyTop[0].qty : 1;
+        dailyChartEl.innerHTML = dailyTop.length ? dailyTop.map((item, idx) => `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-slate-800 truncate">#${idx + 1} ${escapeHtml(item.name)}</span>
+              <span class="font-black text-brand-purple shrink-0">${item.qty} sold</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full bg-brand-purple" style="width: ${Math.max(8, Math.round((item.qty / maxQty) * 100))}%"></div>
+            </div>
+          </div>
+        `).join('') : `<p class="text-xs font-semibold text-slate-400 text-center py-3">No product sales yet today.</p>`;
+      }
+
+      // Overall Top 10
+      const overallMap = {};
       state.transactions.forEach((tx) => {
         if (!tx || tx.voided || tx.kind !== 'sale' || !Array.isArray(tx.items)) return;
-        const isToday = !tx.createdAt || getLocalDayKey(new Date(tx.createdAt)) === todayKey;
         tx.items.forEach((it) => {
-          const qty = Number(it.qty) || 0;
-          const rev = (Number(it.price) || 0) * qty;
-          if (!allQtyMap[it.name]) allQtyMap[it.name] = { name: it.name, qty: 0, rev: 0 };
-          allQtyMap[it.name].qty += qty;
-          allQtyMap[it.name].rev += rev;
-
-          if (isToday) {
-            if (!todayQtyMap[it.name]) todayQtyMap[it.name] = { name: it.name, qty: 0, rev: 0 };
-            todayQtyMap[it.name].qty += qty;
-            todayQtyMap[it.name].rev += rev;
-          }
+          const k = it.productId || it.name;
+          if (!overallMap[k]) overallMap[k] = { name: it.name, qty: 0 };
+          overallMap[k].qty += Number(it.qty) || 0;
         });
       });
-
-      const top10Today = Object.values(todayQtyMap).sort((a, b) => b.qty - a.qty).slice(0, 10);
-      const totalSoldToday = top10Today.reduce((s, x) => s + x.qty, 0);
-      setTxt('rep-daily-top10-summary', `${totalSoldToday} sold today`);
-      const top10El = document.getElementById('rep-daily-top10-chart');
-      if (top10El) {
-        if (!top10Today.length) {
-          top10El.innerHTML = `<p class="text-xs font-semibold text-slate-400 text-center py-3">No sales recorded yet today.</p>`;
-        } else {
-          const maxQ = top10Today[0].qty || 1;
-          top10El.innerHTML = top10Today.map((item, idx) => `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-extrabold text-slate-800 truncate">#${idx + 1} ${escapeHtml(item.name)}</span>
-                <span class="font-black text-brand-purple shrink-0">${item.qty} sold (${formatCurrency(item.rev)})</span>
-              </div>
-              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-brand-purple rounded-full" style="width: ${Math.max(8, Math.round((item.qty / maxQ) * 100))}%"></div>
-              </div>
+      const overallTop = Object.values(overallMap).sort((a, b) => b.qty - a.qty).slice(0, 10);
+      const overallEl = document.getElementById('rep-product-sales-chart');
+      if (overallEl) {
+        const maxOverall = overallTop.length ? overallTop[0].qty : 1;
+        overallEl.innerHTML = overallTop.length ? overallTop.map((item, idx) => `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-slate-800 truncate">#${idx + 1} ${escapeHtml(item.name)}</span>
+              <span class="font-black text-emerald-700 shrink-0">${item.qty} pcs</span>
             </div>
-          `).join('');
-        }
-      }
-
-      // Overall Product Ranking
-      const rankedProducts = Object.values(allQtyMap).sort((a, b) => b.qty - a.qty);
-      const top10Overall = rankedProducts.slice(0, 10);
-      setTxt('rep-product-chart-summary', `Top ${top10Overall.length} of ${rankedProducts.length}`);
-      const rankEl = document.getElementById('rep-product-sales-chart');
-      if (rankEl) {
-        if (!top10Overall.length) {
-          rankEl.innerHTML = `<p class="text-xs font-semibold text-slate-400 text-center py-3">No product sales history yet.</p>`;
-        } else {
-          const maxAll = top10Overall[0].qty || 1;
-          rankEl.innerHTML = top10Overall.map((item, idx) => `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-700 truncate">#${idx + 1} ${escapeHtml(item.name)}</span>
-                <span class="font-extrabold text-slate-900 shrink-0">${item.qty} pcs • ${formatCurrency(item.rev)}</span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-500 rounded-full" style="width: ${Math.max(6, Math.round((item.qty / maxAll) * 100))}%"></div>
-              </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-500" style="width: ${Math.max(8, Math.round((item.qty / maxOverall) * 100))}%"></div>
             </div>
-          `).join('');
-        }
+          </div>
+        `).join('') : `<p class="text-xs font-semibold text-slate-400 text-center py-3">No overall sales data yet.</p>`;
       }
 
-      // Ledger Scope & Filters
-      const scopeLabel = document.getElementById('ledger-scope-label');
-      const toggleBtn = document.getElementById('toggle-past-ledger-btn');
-      const clearDateBtn = document.getElementById('clear-report-date-btn');
-      const dateSummaryCard = document.getElementById('selected-date-summary-card');
-      const pickerEl = document.getElementById('report-date-picker');
-      const selectEl = document.getElementById('report-date-select');
-      const pillsWrap = document.getElementById('report-date-pills');
+      // Date controls & Pills
+      const todayKey = getLocalDayKey();
+      const allDays = Array.from(new Set([
+        todayKey,
+        ...state.transactions.map((tx) => tx.createdAt ? getLocalDayKey(new Date(tx.createdAt)) : todayKey)
+      ])).sort((a, b) => b.localeCompare(a));
 
-      const availableDates = getAvailableReportDates();
-      const formatShortDateLabel = (dk) => {
-        if (dk === todayKey) return 'Today';
-        const d = new Date(`${dk}T00:00:00`);
-        return Number.isNaN(d.getTime())
-          ? dk
-          : d.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
-      };
-
-      if (selectEl) {
-        selectEl.innerHTML = availableDates.map((dk) => {
-          const val = dk === todayKey ? '' : dk;
-          return `<option value="${val}">${escapeHtml(formatShortDateLabel(dk))}</option>`;
-        }).join('');
-        selectEl.value = selectedReportDate || '';
+      const dateSelect = document.getElementById('report-date-select');
+      if (dateSelect) {
+        dateSelect.innerHTML = allDays.map((dk) => `<option value="${dk}" ${(selectedReportDate || todayKey) === dk ? 'selected' : ''}>${escapeHtml(formatDayLabel(dk))}</option>`).join('');
       }
+      const datePicker = document.getElementById('report-date-picker');
+      if (datePicker) datePicker.value = selectedReportDate || todayKey;
 
-      if (pillsWrap) {
-        pillsWrap.innerHTML = availableDates.map((dk) => {
-          const isTodayItem = dk === todayKey;
-          const isActive = (!selectedReportDate && !showPastLedgerDays && isTodayItem) || (selectedReportDate === dk);
-          const clickVal = isTodayItem ? '' : dk;
-          return `<button type="button" onclick="onReportDateChange('${clickVal}', true)"
-            class="px-3 py-1.5 rounded-2xl text-[11px] font-extrabold whitespace-nowrap transition ${isActive ? 'bg-brand-dark text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-            ${escapeHtml(formatShortDateLabel(dk))}
-          </button>`;
+      const clearBtn = document.getElementById('clear-report-date-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !selectedReportDate || selectedReportDate === todayKey);
+
+      const pastBtn = document.getElementById('toggle-past-ledger-btn');
+      if (pastBtn) pastBtn.textContent = showPastLedgerDays ? 'Today Only' : 'Show Past Days';
+
+      const pillsEl = document.getElementById('report-date-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = allDays.slice(0, 10).map((dk) => {
+          const active = !showPastLedgerDays && (selectedReportDate || todayKey) === dk;
+          return `
+            <button type="button" onclick="onReportDateChange('${dk}', true)"
+              class="px-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 transition ${active ? 'bg-brand-purple text-white' : 'bg-slate-100 text-slate-700'}">
+              ${escapeHtml(formatDayLabel(dk))}
+            </button>
+          `;
         }).join('');
       }
 
-      if (pickerEl && pickerEl.value !== selectedReportDate) {
-        pickerEl.value = selectedReportDate;
-      }
-
-      if (selectedReportDate) {
-        const dateMonth = selectedReportDate.slice(0, 7);
-        if (dateMonth) selectedCalendarMonth = dateMonth;
-        const formattedDate = new Date(`${selectedReportDate}T00:00:00`).toLocaleDateString('en-PH', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric'
-        });
-        if (scopeLabel) scopeLabel.textContent = `Transactions for ${formattedDate}`;
-        if (clearDateBtn) clearDateBtn.classList.remove('hidden');
-        if (dateSummaryCard) {
-          const dm = computeSpecificDateMetrics(selectedReportDate);
-          setTxt('sel-date-sales', formatCurrency(dm.sales));
-          setTxt('sel-date-profit', formatCurrency(dm.profit));
-          setTxt('sel-date-expenses', formatCurrency(dm.expenses));
-          dateSummaryCard.classList.remove('hidden');
-        }
-      } else {
-        if (scopeLabel) scopeLabel.textContent = showPastLedgerDays ? 'All Transactions (Including Past Days)' : "Today's Transactions";
-        if (clearDateBtn) clearDateBtn.classList.add('hidden');
-        if (dateSummaryCard) dateSummaryCard.classList.add('hidden');
-      }
-      if (toggleBtn) toggleBtn.textContent = showPastLedgerDays ? 'Hide Past Days' : 'Show Past Days';
-
-      const filters = [
-        { key: 'all', label: 'All' },
-        { key: 'store', label: 'Store' },
-        { key: 'softdrinks', label: 'Softdrinks' },
-        { key: 'cigarettes', label: 'Cigarettes' },
-        { key: 'gcash', label: 'GCash' },
-        { key: 'expense', label: 'Expenses' }
-      ];
-      const filterWrap = document.getElementById('report-filters');
-      if (filterWrap) {
-        filterWrap.innerHTML = filters.map((f) => {
-          const active = selectedReportFilter === f.key;
-          return `<button type="button" onclick="selectedReportFilter='${f.key}';renderReports();"
-            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition ${active ? 'bg-brand-purple text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+      const filtersEl = document.getElementById('report-filters');
+      if (filtersEl) {
+        const fOpts = [
+          { key: 'all', label: 'All' },
+          { key: 'store', label: 'Store' },
+          { key: 'softdrinks', label: 'Drinks' },
+          { key: 'cigarettes', label: 'Yosi' },
+          { key: 'gcash', label: 'GCash' },
+          { key: 'expense', label: 'Expenses' }
+        ];
+        filtersEl.innerHTML = fOpts.map((f) => `
+          <button type="button" onclick="setReportFilter('${f.key}')"
+            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 ${selectedReportFilter === f.key ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}">
             ${f.label}
-          </button>`;
-        }).join('');
+          </button>
+        `).join('');
       }
+
+      const targetDate = selectedReportDate || todayKey;
+      const scopeLabel = document.getElementById('ledger-scope-label');
+      if (scopeLabel) {
+        scopeLabel.textContent = showPastLedgerDays ? 'All Past Transactions' : `${formatDayLabel(targetDate)}'s Transactions`;
+      }
+
+      const filteredTxs = state.transactions.filter((tx) => {
+        if (!tx) return false;
+        const dt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+        const dk = getLocalDayKey(dt);
+        if (!showPastLedgerDays && dk !== targetDate) return false;
+        if (selectedReportFilter === 'expense') return tx.kind === 'expense';
+        if (selectedReportFilter !== 'all') return resolveTxCounterKey(tx) === selectedReportFilter;
+        return true;
+      });
 
       const ledgerEl = document.getElementById('transactions-ledger');
       if (ledgerEl) {
-        const startOfTodayMs = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 0, 0, 0, 0).getTime();
-        const filteredTx = state.transactions.filter((tx) => {
-          if (!tx) return false;
-          const parsed = tx.createdAt ? new Date(tx.createdAt) : null;
-          const hasValidDate = parsed && !Number.isNaN(parsed.getTime());
-          const txDayKey = hasValidDate ? getLocalDayKey(parsed) : todayKey;
-
-          if (selectedReportDate) {
-            if (!hasValidDate || txDayKey !== selectedReportDate) return false;
-          } else {
-            const isTxToday = !tx.createdAt || !hasValidDate || txDayKey === todayKey || parsed.getTime() >= startOfTodayMs;
-            if (!showPastLedgerDays && !isTxToday) {
-              return false;
-            }
-          }
-          if (selectedReportFilter === 'all') return true;
-          if (selectedReportFilter === 'expense') return tx.kind === 'expense';
-          return resolveTxCounterKey(tx) === selectedReportFilter;
-        });
-
-        if (!filteredTx.length) {
-          ledgerEl.innerHTML = `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No transactions for this view.</div>`;
-        } else {
-          ledgerEl.innerHTML = filteredTx.map((tx) => {
-            const dt = tx.createdAt ? new Date(tx.createdAt).toLocaleString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-            const itemsSum = Array.isArray(tx.items)
-              ? tx.items.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0)
-              : 0;
-            const summaryAmtMatch = String(tx.summary || '').match(/₱\s*([0-9,.]+)/);
-            const summaryAmt = summaryAmtMatch ? (Number(String(summaryAmtMatch[1]).replace(/,/g, '')) || 0) : 0;
-            const rawTotal = Number(tx.total ?? tx.subtotal ?? 0) || 0;
-            const rawAmount = Number(tx.amount ?? 0) || 0;
-            const amt = tx.kind === 'gcash'
-              ? (rawAmount || summaryAmt || rawTotal)
-              : (rawTotal || itemsSum || rawAmount || summaryAmt);
-
-            const feeMatch = String(tx.summary || '').match(/Fee(?:\s*Earned)?:\s*₱?\s*([0-9,.]+)/i);
-            const fallbackGcashFee = (() => {
-              if (tx.kind !== 'gcash') return 0;
-              if (Number(tx.profit) > 0) return Number(tx.profit);
-              if (amt > 0) {
-                const gType = String(tx.gcashType || tx.summary || '').toLowerCase();
-                if (gType.includes('load') || gType.includes('e-load')) return amt <= 50 ? 3 : 5;
-                return Math.max(1, Math.ceil(amt / 500)) * 10;
-              }
-              return 0;
-            })();
-            const displayFee = (Number(tx.fee) || 0) || (feeMatch ? (Number(String(feeMatch[1]).replace(/,/g, '')) || 0) : fallbackGcashFee);
-            const displaySummary = tx.summary || (Array.isArray(tx.items) && tx.items.length
-              ? tx.items.map((i) => `${i.qty}x ${i.name}`).join(', ')
-              : `${String(tx.kind || 'sale').toUpperCase()} transaction`);
-
-            const isVoided = Boolean(tx.voided);
-            return `
-              <div class="bg-white rounded-3xl p-3.5 shadow-card border border-slate-100 flex items-start justify-between gap-2.5 ${isVoided ? 'opacity-55' : ''}">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${tx.kind === 'expense' ? 'bg-rose-100 text-rose-700' : tx.kind === 'gcash' ? 'bg-sky-100 text-sky-700' : 'bg-purple-100 text-brand-purple'}">
-                      ${escapeHtml(resolveTxCounterKey(tx) === 'gcash' && tx.kind !== 'gcash' ? 'gcash' : (tx.counter || resolveTxCounterKey(tx) || tx.kind || 'sale'))}
-                    </span>
-                    ${isVoided ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">VOIDED</span>` : ''}
-                    <span class="text-[10px] font-semibold text-slate-400">${dt}</span>
-                  </div>
-                  <p class="text-xs font-extrabold text-slate-900 mt-1">${escapeHtml(displaySummary)}</p>
-                  ${tx.kind === 'gcash' ? `<p class="text-[11px] font-bold text-emerald-700">Fee Earned: ${formatCurrency(displayFee)}</p>` : ''}
-                </div>
-                <div class="text-right shrink-0 space-y-1">
-                  <p class="text-sm font-black ${tx.kind === 'expense' ? 'text-rose-600' : 'text-slate-900'}">${tx.kind === 'expense' ? '-' : ''}${formatCurrency(amt)}</p>
-                  ${!isVoided ? `<button type="button" onclick="openVoidModal('${tx.id}')" class="text-[10px] font-extrabold text-rose-600 hover:underline">Void</button>` : ''}
-                </div>
+        ledgerEl.innerHTML = filteredTxs.length ? filteredTxs.map((tx) => {
+          const dt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+          const timeStr = dt.toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          const amt = tx.kind === 'gcash' ? (Number(tx.fee) || 0) : (Number(tx.total ?? tx.amount) || 0);
+          return `
+            <div class="bg-slate-50 rounded-2xl p-3 border ${tx.voided ? 'border-rose-200 opacity-60' : 'border-slate-100'} flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate ${tx.voided ? 'line-through' : ''}">${escapeHtml(tx.summary || 'Transaction')}</p>
+                <p class="text-[10px] font-semibold text-slate-500 uppercase">${escapeHtml(resolveTxCounterKey(tx))} • ${escapeHtml(tx.paymentMethod || 'Cash')} • ${timeStr}</p>
               </div>
-            `;
-          }).join('');
-        }
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-black ${tx.kind === 'expense' ? 'text-rose-600' : 'text-slate-900'}">${tx.kind === 'expense' ? '-' : ''}${formatCurrency(amt)}</span>
+                ${!tx.voided ? `<button type="button" onclick="openVoidModal('${escapeHtml(tx.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-100 text-rose-700">Void</button>` : `<span class="text-[10px] font-black text-rose-600">VOID</span>`}
+              </div>
+            </div>
+          `;
+        }).join('') : `<p class="col-span-full text-xs font-semibold text-slate-400 text-center py-6">No transactions for this selection.</p>`;
       }
-
-      renderMonthlySalesCalendar();
     }
 
-    // VOID SYSTEM
-    let pendingVoidTxId = null;
+    // EXPENSE & VOID MODALS
+    function openExpenseModal() {
+      document.getElementById('expense-modal').classList.remove('hidden');
+    }
+    function closeExpenseModal() {
+      document.getElementById('expense-modal').classList.add('hidden');
+    }
+    function recordExpense(e) {
+      e.preventDefault();
+      const counter = document.getElementById('expense-counter').value || 'store';
+      const desc = document.getElementById('expense-desc').value.trim();
+      const amount = Number(document.getElementById('expense-amount').value) || 0;
+      if (!desc || amount <= 0) return;
 
+      const nowIso = new Date().toISOString();
+      const id = `exp-${Date.now()}`;
+      state.expenses.unshift({ id, counter, desc, amount, createdAt: nowIso, voided: false });
+      state.transactions.unshift({
+        id: `tx-${id}`,
+        kind: 'expense',
+        counter,
+        amount,
+        total: amount,
+        summary: `Expense: ${desc} (₱${amount})`,
+        paymentMethod: 'Cash',
+        createdAt: nowIso,
+        voided: false
+      });
+
+      document.getElementById('expense-desc').value = '';
+      document.getElementById('expense-amount').value = '';
+      saveState();
+      closeExpenseModal();
+      renderAll();
+      showToast(`Expense recorded (-${formatCurrency(amount)})`, 'info');
+    }
+
+    let pendingVoidTxId = null;
     function getVoidPassword() {
       return localStorage.getItem(VOID_PASSWORD_KEY) || '1234';
     }
-
     function openVoidModal(txId) {
       const tx = state.transactions.find((t) => t.id === txId);
-      if (!tx || tx.voided) return;
+      if (!tx) return;
       pendingVoidTxId = txId;
       document.getElementById('void-modal-desc').textContent = tx.summary || 'Void this transaction?';
       document.getElementById('void-password-input').value = '';
       document.getElementById('void-password-error').classList.add('hidden');
-      document.getElementById('void-password-hint').textContent = getVoidPassword() === '1234' ? '1234' : '••••';
-      toggleChangeVoidPasswordBox(false);
       document.getElementById('void-confirm-btn').onclick = confirmVoidTransaction;
       document.getElementById('void-modal').classList.remove('hidden');
     }
-
     function closeVoidModal() {
-      pendingVoidTxId = null;
       document.getElementById('void-modal').classList.add('hidden');
+      pendingVoidTxId = null;
     }
-
-    function toggleChangeVoidPasswordBox(forceState) {
-      const box = document.getElementById('change-void-pass-box');
-      if (typeof forceState === 'boolean') {
-        box.classList.toggle('hidden', !forceState);
-      } else {
-        box.classList.toggle('hidden');
-      }
+    function toggleChangeVoidPasswordBox() {
+      document.getElementById('change-void-pass-box').classList.toggle('hidden');
     }
-
     function saveNewVoidPassword() {
       const cur = document.getElementById('void-current-pass-input').value;
-      const next = document.getElementById('void-new-pass-input').value.trim();
-      if (cur !== getVoidPassword() || !next) {
-        showToast('Invalid current or new void password.', 'error');
+      const nxt = document.getElementById('void-new-pass-input').value.trim();
+      if (cur !== getVoidPassword() || !nxt) {
+        showToast('Invalid current or new password.', 'error');
         return;
       }
-      localStorage.setItem(VOID_PASSWORD_KEY, next);
-      document.getElementById('void-current-pass-input').value = '';
-      document.getElementById('void-new-pass-input').value = '';
-      toggleChangeVoidPasswordBox(false);
+      localStorage.setItem(VOID_PASSWORD_KEY, nxt);
+      document.getElementById('void-password-hint').textContent = '****';
+      toggleChangeVoidPasswordBox();
       showToast('Void password updated!', 'success');
     }
-
     function confirmVoidTransaction() {
       const pass = document.getElementById('void-password-input').value;
       if (pass !== getVoidPassword()) {
         document.getElementById('void-password-error').classList.remove('hidden');
         return;
       }
-      if (pendingVoidTxId) {
-        executeVoidTransaction(pendingVoidTxId);
+      const tx = state.transactions.find((t) => t.id === pendingVoidTxId);
+      if (tx && !tx.voided) {
+        tx.voided = true;
+        if (tx.kind === 'sale' && Array.isArray(tx.items)) {
+          tx.items.forEach((it) => {
+            const p = state.products.find((pr) => pr.id === it.productId);
+            if (p) p.stock = (Number(p.stock) || 0) + (Number(it.qty) || 0);
+          });
+        }
+        saveState();
+        renderAll();
+        showToast('Transaction voided & stock restored.', 'info');
       }
       closeVoidModal();
     }
 
-    function executeVoidTransaction(txId) {
-      const tx = state.transactions.find((t) => t.id === txId);
-      if (!tx || tx.voided) return;
-      tx.voided = true;
-
-      if (tx.kind === 'sale' && Array.isArray(tx.items)) {
-        tx.items.forEach((it) => {
-          const prod = state.products.find((p) => p.id === it.productId);
-          if (prod) {
-            prod.stock = (Number(prod.stock) || 0) + (Number(it.qty) || 0);
-          }
-        });
-        if (tx.paymentMethod === 'Utang') {
-          state.utangRecords = state.utangRecords.filter((u) => u.txId !== tx.id);
-        }
-      } else if (tx.kind === 'gcash') {
-        const amt = Number(tx.amount) || 0;
-        if (tx.gcashType === 'cash_out' || tx.gcashType === 'eload') {
-          state.gcashPuhunan = (Number(state.gcashPuhunan) || 0) + amt;
-        } else if (tx.gcashType === 'cash_in') {
-          state.gcashPuhunan = Math.max(0, (Number(state.gcashPuhunan) || 0) - amt);
-        }
-      } else if (tx.kind === 'expense') {
-        const exp = state.expenses.find((e) => e.id === tx.id);
-        if (exp) exp.voided = true;
-      }
-
-      saveState();
-      renderAll();
-      showToast('Transaction voided and stock/capital restored.', 'info');
+    // BARCODE SCANNER
+    function openBarcodeScanner(mode = 'pos') {
+      barcodeMode = mode;
+      document.getElementById('barcode-unmatched-box').classList.add('hidden');
+      document.getElementById('barcode-manual-input').value = '';
+      document.getElementById('barcode-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('barcode-manual-input')?.focus(), 80);
     }
-
-    // CLOUD SYNC & JSON BACKUP
-    function getSyncCode() {
-      return (localStorage.getItem(SYNC_CODE_KEY) || '').trim();
+    function closeBarcodeScanner() {
+      document.getElementById('barcode-modal').classList.add('hidden');
     }
-
-    function toggleAutoSync() {
-      autoSyncEnabled = !autoSyncEnabled;
-      localStorage.setItem(AUTOSYNC_KEY, String(autoSyncEnabled));
-      updateAutoSyncUI();
-      showToast(`Auto Sync ${autoSyncEnabled ? 'ON' : 'OFF'}`, 'info');
-    }
-
-    function updateAutoSyncUI() {
-      const btn = document.getElementById('autosync-toggle-btn');
-      if (btn) {
-        btn.textContent = `Auto Sync: ${autoSyncEnabled ? 'ON' : 'OFF'}`;
-        btn.className = autoSyncEnabled
-          ? 'min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold transition'
-          : 'min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-extrabold transition';
-      }
-      const statusText = document.getElementById('autosync-status-text');
-      const code = getSyncCode();
-      if (statusText) {
-        statusText.textContent = code ? `Room: ${code}` : 'Local Only';
-      }
-    }
-
-    function openCloudSyncModal() {
-      document.getElementById('cloud-sync-code-input').value = getSyncCode();
-      document.getElementById('cloud-sync-modal').classList.remove('hidden');
-    }
-
-    function closeCloudSyncModal() {
-      document.getElementById('cloud-sync-modal').classList.add('hidden');
-    }
-
-    function generateSyncCode() {
-      const code = `sari-${Math.random().toString(36).slice(2, 8)}-${new Date().getFullYear()}`;
-      document.getElementById('cloud-sync-code-input').value = code;
-    }
-
-    async function saveSyncCodeAndPull() {
-      const code = (document.getElementById('cloud-sync-code-input').value || '').trim();
-      if (!code) {
-        showToast('Enter a Sync Code first.', 'error');
+    function submitManualBarcode(e) {
+      e.preventDefault();
+      const code = (document.getElementById('barcode-manual-input').value || '').trim();
+      if (!code) return;
+      if (barcodeMode === 'editor') {
+        document.getElementById('editor-barcode').value = code;
+        closeBarcodeScanner();
         return;
       }
-      localStorage.setItem(SYNC_CODE_KEY, code);
-      updateAutoSyncUI();
-      await pullFromCloud(true);
-    }
-
-    async function pushAllToCloud(notify = false) {
-      const code = getSyncCode();
-      if (!code || isCloudSyncing) return;
-      isCloudSyncing = true;
-      const detail = document.getElementById('cloud-sync-status-detail');
-      if (detail) detail.textContent = 'Status: Pushing data...';
-      try {
-        const body = JSON.stringify(state);
-        for (const base of CLOUD_SYNC_ENDPOINTS) {
-          try {
-            const res = await fetch(`${base}${encodeURIComponent(code)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body
-            });
-            if (res.ok) break;
-          } catch (e) {}
-        }
-        if (detail) detail.textContent = `Status: Synced (${new Date().toLocaleTimeString()})`;
-        if (notify) showToast('Data pushed to sync room!', 'success');
-      } finally {
-        isCloudSyncing = false;
+      const prod = state.products.find((p) => String(p.barcode || '').trim() === code);
+      if (prod) {
+        addToCart(prod.id, 1);
+        closeBarcodeScanner();
+        showToast(`Added ${prod.name} to cart!`, 'success');
+      } else {
+        lastUnmatchedBarcode = code;
+        document.getElementById('barcode-unmatched-code').textContent = code;
+        document.getElementById('barcode-unmatched-box').classList.remove('hidden');
       }
     }
-
-    async function pullFromCloud(notify = false) {
-      const code = getSyncCode();
-      if (!code || isCloudSyncing) return;
-      isCloudSyncing = true;
-      const detail = document.getElementById('cloud-sync-status-detail');
-      if (detail) detail.textContent = 'Status: Checking remote updates...';
-      try {
-        for (const base of CLOUD_SYNC_ENDPOINTS) {
-          try {
-            const res = await fetch(`${base}${encodeURIComponent(code)}`);
-            if (res.ok) {
-              const remote = await res.json();
-              if (remote && Array.isArray(remote.products) && (Number(remote.updatedAt) || 0) > (Number(state.updatedAt) || 0)) {
-                state = {
-                  products: remote.products,
-                  transactions: Array.isArray(remote.transactions) ? remote.transactions : [],
-                  expenses: Array.isArray(remote.expenses) ? remote.expenses : [],
-                  utangRecords: Array.isArray(remote.utangRecords) ? remote.utangRecords : [],
-                  gcashPuhunan: Number(remote.gcashPuhunan) || 0,
-                  updatedAt: Number(remote.updatedAt) || Date.now()
-                };
-                saveState(false);
-                renderAll();
-                if (notify) showToast('Synced latest data from cloud!', 'success');
-              } else if (notify) {
-                showToast('Already up to date!', 'info');
-              }
-              break;
-            }
-          } catch (e) {}
-        }
-        if (detail) detail.textContent = `Status: Connected (${new Date().toLocaleTimeString()})`;
-      } finally {
-        isCloudSyncing = false;
-      }
+    function createProductFromScannedBarcode() {
+      closeBarcodeScanner();
+      openEditorModal(getActiveCartPos(), '', false);
+      document.getElementById('editor-barcode').value = lastUnmatchedBarcode;
     }
 
+    // JSON BACKUP & CLOUD SYNC
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -3908,9 +3386,8 @@
       a.download = `sarisari-backup-${getLocalDayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON downloaded!', 'success');
+      showToast('JSON backup downloaded!', 'success');
     }
-
     function importBackupJSON(event) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -3918,344 +3395,122 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
-          if (!Array.isArray(parsed.products)) throw new Error('Invalid backup');
-          state = {
-            products: parsed.products,
-            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-            utangRecords: Array.isArray(parsed.utangRecords) ? parsed.utangRecords : [],
-            gcashPuhunan: Number(parsed.gcashPuhunan) || 0,
-            updatedAt: Date.now()
-          };
+          if (Array.isArray(parsed.products)) state.products = parsed.products;
+          if (Array.isArray(parsed.transactions)) state.transactions = parsed.transactions;
+          if (Array.isArray(parsed.expenses)) state.expenses = parsed.expenses;
+          if (Array.isArray(parsed.utangRecords)) state.utangRecords = parsed.utangRecords;
+          if (parsed.gcashPuhunan !== undefined) state.gcashPuhunan = Number(parsed.gcashPuhunan) || 0;
           saveState();
           renderAll();
-          showToast('Backup imported successfully!', 'success');
+          showToast('JSON backup imported!', 'success');
         } catch (err) {
-          showToast('Invalid JSON backup file.', 'error');
+          showToast('Invalid JSON file.', 'error');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
     }
-
     function copyJsonBackup() {
-      const text = JSON.stringify(state);
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = JSON.stringify(state);
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('Backup JSON copied to clipboard!', 'success');
+      showToast('JSON copied to clipboard!', 'success');
     }
-
     function openJsonRestoreModal() {
       document.getElementById('json-restore-textarea').value = '';
       document.getElementById('json-restore-modal').classList.remove('hidden');
     }
-
     function closeJsonRestoreModal() {
       document.getElementById('json-restore-modal').classList.add('hidden');
     }
-
     function applyJsonBackupFromModal() {
       try {
-        const raw = document.getElementById('json-restore-textarea').value.trim();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.products)) throw new Error('Invalid');
-        state = {
-          products: parsed.products,
-          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-          utangRecords: Array.isArray(parsed.utangRecords) ? parsed.utangRecords : [],
-          gcashPuhunan: Number(parsed.gcashPuhunan) || 0,
-          updatedAt: Date.now()
-        };
+        const parsed = JSON.parse(document.getElementById('json-restore-textarea').value || '{}');
+        if (Array.isArray(parsed.products)) state.products = parsed.products;
+        if (Array.isArray(parsed.transactions)) state.transactions = parsed.transactions;
+        if (Array.isArray(parsed.expenses)) state.expenses = parsed.expenses;
+        if (Array.isArray(parsed.utangRecords)) state.utangRecords = parsed.utangRecords;
+        if (parsed.gcashPuhunan !== undefined) state.gcashPuhunan = Number(parsed.gcashPuhunan) || 0;
         saveState();
         closeJsonRestoreModal();
         renderAll();
-        showToast('JSON backup restored!', 'success');
-      } catch (err) {
-        showToast('Invalid JSON format.', 'error');
+        showToast('JSON backup applied!', 'success');
+      } catch (e) {
+        showToast('Invalid JSON text.', 'error');
       }
     }
 
-    // BARCODE SCANNER
-    async function openBarcodeScanner(mode = 'pos') {
-      barcodeMode = mode;
-      lastUnmatchedBarcode = '';
-      document.getElementById('barcode-unmatched-box').classList.add('hidden');
-      document.getElementById('barcode-manual-input').value = '';
-      document.getElementById('barcode-modal').classList.remove('hidden');
-
-      const video = document.getElementById('barcode-video');
-      const fallback = document.getElementById('barcode-camera-fallback');
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-          video.srcObject = barcodeStream;
-          await video.play();
-          fallback.classList.add('hidden');
-
-          if ('BarcodeDetector' in window) {
-            const detector = new window.BarcodeDetector();
-            barcodeScanInterval = setInterval(async () => {
-              try {
-                const codes = await detector.detect(video);
-                if (codes && codes.length > 0 && codes[0].rawValue) {
-                  handleDetectedBarcode(codes[0].rawValue);
-                }
-              } catch (e) {}
-            }, 400);
-          } else if (window.ZXing && window.ZXing.BrowserMultiFormatReader) {
-            zxingReader = new window.ZXing.BrowserMultiFormatReader();
-            zxingReader.decodeFromVideoElement(video, (result) => {
-              if (result && result.text) {
-                handleDetectedBarcode(result.text);
-              }
-            });
-          }
-        } else {
-          fallback.classList.remove('hidden');
-        }
-      } catch (err) {
-        fallback.classList.remove('hidden');
-      }
+    function getSyncCode() {
+      return (localStorage.getItem(SYNC_CODE_KEY) || '').trim();
     }
-
-    function closeBarcodeScanner() {
-      clearInterval(barcodeScanInterval);
-      barcodeScanInterval = null;
-      if (zxingReader) {
-        try { zxingReader.reset(); } catch (e) {}
-        zxingReader = null;
-      }
-      if (barcodeStream) {
-        barcodeStream.getTracks().forEach((t) => t.stop());
-        barcodeStream = null;
-      }
-      document.getElementById('barcode-modal').classList.add('hidden');
+    function toggleAutoSync() {
+      autoSyncEnabled = !autoSyncEnabled;
+      localStorage.setItem(AUTOSYNC_KEY, String(autoSyncEnabled));
+      updateSyncStatusUI();
     }
-
-    function submitManualBarcode(e) {
-      e.preventDefault();
-      const code = (document.getElementById('barcode-manual-input').value || '').trim();
+    function updateSyncStatusUI() {
+      const btn = document.getElementById('autosync-toggle-btn');
+      const txt = document.getElementById('autosync-status-text');
+      const code = getSyncCode();
+      if (btn) btn.textContent = `Auto Sync: ${autoSyncEnabled ? 'ON' : 'OFF'}`;
+      if (txt) txt.textContent = code ? `Room: ${code}` : 'Local Only (No Sync Room)';
+    }
+    function openCloudSyncModal() {
+      document.getElementById('cloud-sync-code-input').value = getSyncCode();
+      document.getElementById('cloud-sync-modal').classList.remove('hidden');
+    }
+    function closeCloudSyncModal() {
+      document.getElementById('cloud-sync-modal').classList.add('hidden');
+    }
+    function generateSyncCode() {
+      const code = `sari-${Math.random().toString(36).slice(2, 8)}`;
+      document.getElementById('cloud-sync-code-input').value = code;
+    }
+    async function saveSyncCodeAndPull() {
+      const code = (document.getElementById('cloud-sync-code-input').value || '').trim();
       if (!code) return;
-      handleDetectedBarcode(code);
+      localStorage.setItem(SYNC_CODE_KEY, code);
+      updateSyncStatusUI();
+      showToast('Connected to sync room!', 'success');
+      closeCloudSyncModal();
     }
-
-    function handleDetectedBarcode(code) {
-      const clean = String(code || '').trim();
-      if (!clean) return;
-      if (barcodeMode === 'editor') {
-        document.getElementById('editor-barcode').value = clean;
-        closeBarcodeScanner();
-        showToast(`Barcode set: ${clean}`, 'success');
-        return;
-      }
-
-      const matched = state.products.find((p) => (p.barcode || '').trim() === clean);
-      if (matched) {
-        closeBarcodeScanner();
-        switchTab(matched.pos || 'store');
-        addToCart(matched.id, 1);
-        showToast(`Added ${matched.name} to cart!`, 'success');
-      } else {
-        lastUnmatchedBarcode = clean;
-        document.getElementById('barcode-unmatched-code').textContent = clean;
-        document.getElementById('barcode-unmatched-box').classList.remove('hidden');
-      }
-    }
-
-    function createProductFromScannedBarcode() {
-      const code = lastUnmatchedBarcode;
-      const defaultPos = ['store', 'softdrinks', 'cigarettes'].includes(currentTab) ? currentTab : 'store';
-      closeBarcodeScanner();
-      openEditorModal(defaultPos);
-      document.getElementById('editor-barcode').value = code;
-    }
-
-    // CATALOG RENDERING & PRODUCT EDITOR
-    function renderCatalogByPos(pos) {
-      if (pos === 'softdrinks') renderSoftdrinksCatalog();
-      else if (pos === 'cigarettes') renderCigarettesCatalog();
-      else renderStoreCatalog();
-    }
-
-    function renderStoreCatalog() {
-      updateCounterBannerAndAlerts('store');
-      const storeProducts = state.products.filter((p) => (p.pos || 'store') === 'store');
-      const categories = ['All', ...new Set(storeProducts.map((p) => (p.category || 'General').trim()).filter(Boolean))];
-      if (!categories.includes(selectedStoreCategory)) selectedStoreCategory = 'All';
-
-      const chipsEl = document.getElementById('store-category-chips');
-      if (chipsEl) {
-        chipsEl.innerHTML = categories.map((cat) => {
-          const active = selectedStoreCategory === cat;
-          return `<button type="button" onclick="selectedStoreCategory='${escapeHtml(cat)}';renderStoreCatalog();"
-            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition ${active ? 'bg-brand-purple text-white' : 'bg-white text-slate-600 border border-pink-200/80'}">
-            ${escapeHtml(cat)}
-          </button>`;
-        }).join('');
-      }
-
-      const q = (document.getElementById('store-search')?.value || '').trim().toLowerCase();
-      const filtered = storeProducts.filter((p) => {
-        if (selectedStoreCategory !== 'All' && (p.category || 'General').trim() !== selectedStoreCategory) return false;
-        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.barcode || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      const grid = document.getElementById('store-catalog-grid');
-      if (grid) {
-        grid.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No store products found.</div>`;
-      }
-    }
-
-    function renderSoftdrinksCatalog() {
-      updateCounterBannerAndAlerts('softdrinks');
-      const q = (document.getElementById('softdrinks-search')?.value || '').trim().toLowerCase();
-      const filtered = state.products.filter((p) => {
-        if ((p.pos || 'store') !== 'softdrinks') return false;
-        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.barcode || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-      const grid = document.getElementById('softdrinks-catalog-grid');
-      if (grid) {
-        grid.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No softdrinks found.</div>`;
-      }
-    }
-
-    function renderCigarettesCatalog() {
-      updateCounterBannerAndAlerts('cigarettes');
-      const q = (document.getElementById('cigarettes-search')?.value || '').trim().toLowerCase();
-      const filtered = state.products.filter((p) => {
-        if ((p.pos || 'store') !== 'cigarettes') return false;
-        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.barcode || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-      const grid = document.getElementById('cigarettes-catalog-grid');
-      if (grid) {
-        grid.innerHTML = filtered.length
-          ? filtered.map(renderProductCard).join('')
-          : `<div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">No cigarettes found.</div>`;
-      }
-    }
-
-    function openProductDetail(productId) {
-      const prod = state.products.find((p) => p.id === productId);
-      if (!prod) return;
-      openEditorModal(prod.pos || 'store', prod.id);
-    }
-
-    function openEditorModal(pos = 'store', productId = '') {
-      const prod = productId ? state.products.find((p) => p.id === productId) : null;
-      document.getElementById('editor-modal-title').textContent = prod ? 'Edit Product' : 'Add New Product';
-      document.getElementById('editor-product-id').value = prod ? prod.id : '';
-      document.getElementById('editor-pos').value = prod ? (prod.pos || pos) : pos;
-      document.getElementById('editor-category').value = prod ? (prod.category || '') : (pos === 'softdrinks' ? 'Softdrinks' : pos === 'cigarettes' ? 'Sticks' : 'General');
-      document.getElementById('editor-name').value = prod ? (prod.name || '') : '';
-      document.getElementById('editor-price').value = prod ? (prod.price ?? '') : '';
-      document.getElementById('editor-cost').value = prod ? (prod.cost ?? '') : '';
-      document.getElementById('editor-stock').value = prod ? (prod.stock ?? 0) : '';
-      document.getElementById('editor-low-stock').value = prod ? (prod.lowStockThreshold ?? 5) : 5;
-      document.getElementById('editor-barcode').value = prod ? (prod.barcode || '') : '';
-      document.getElementById('editor-image').value = prod ? (prod.image || '') : '';
-
-      const delBtn = document.getElementById('editor-delete-btn');
-      if (delBtn) delBtn.classList.toggle('hidden', !prod);
-      document.getElementById('product-editor-modal').classList.remove('hidden');
-    }
-
-    function closeEditorModal() {
-      document.getElementById('product-editor-modal').classList.add('hidden');
-    }
-
-    function saveProductFromEditor(e) {
-      e.preventDefault();
-      const id = document.getElementById('editor-product-id').value;
-      const pos = document.getElementById('editor-pos').value || 'store';
-      const category = (document.getElementById('editor-category').value || 'General').trim();
-      const name = (document.getElementById('editor-name').value || '').trim();
-      const price = Math.max(0, Number(document.getElementById('editor-price').value) || 0);
-      const cost = Math.max(0, Number(document.getElementById('editor-cost').value) || 0);
-      const stock = Math.max(0, Number(document.getElementById('editor-stock').value) || 0);
-      const lowStockThreshold = Math.max(0, Number(document.getElementById('editor-low-stock').value) || 5);
-      const barcode = (document.getElementById('editor-barcode').value || '').trim();
-      const customImg = (document.getElementById('editor-image').value || '').trim();
-      const fallbackImg = `https://placehold.co/300x300/fce7f3/be185d?text=${encodeURIComponent(name.slice(0, 14) || 'Item')}`;
-
-      if (!name) return;
-
-      if (id) {
-        const existing = state.products.find((p) => p.id === id);
-        if (existing) {
-          existing.pos = pos;
-          existing.category = category;
-          existing.name = name;
-          existing.price = price;
-          existing.cost = cost;
-          existing.stock = stock;
-          existing.lowStockThreshold = lowStockThreshold;
-          existing.barcode = barcode;
-          existing.image = customImg || existing.image || fallbackImg;
-        }
-      } else {
-        state.products.unshift({
-          id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          pos,
-          category,
-          name,
-          price,
-          cost,
-          stock,
-          lowStockThreshold,
-          barcode,
-          image: customImg || fallbackImg
+    async function pushAllToCloud(notify = false) {
+      const code = getSyncCode();
+      if (!code || isCloudSyncing) return;
+      isCloudSyncing = true;
+      try {
+        await fetch(`${CLOUD_SYNC_ENDPOINTS[0]}${encodeURIComponent(code)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
         });
+        if (notify) showToast('Synced to cloud!', 'success');
+      } catch (e) {
+        if (notify) showToast('Cloud sync offline, saved locally.', 'info');
+      } finally {
+        isCloudSyncing = false;
       }
-
-      saveState();
-      closeEditorModal();
-      renderAll();
-      showToast(id ? 'Product updated!' : 'New product added!', 'success');
-    }
-
-    function deleteProductFromEditor() {
-      const id = document.getElementById('editor-product-id').value;
-      if (!id) return;
-      state.products = state.products.filter((p) => p.id !== id);
-      saveState();
-      closeEditorModal();
-      renderAll();
-      showToast('Product deleted.', 'info');
     }
 
     function renderAll() {
-      try { applyBestSellerColorTheme(); } catch (e) {}
-      try { renderStoreCatalog(); } catch (e) {}
-      try { renderSoftdrinksCatalog(); } catch (e) {}
-      try { renderCigarettesCatalog(); } catch (e) {}
-      try { renderGcashTab(); } catch (e) {}
-      try { renderUtangTab(); } catch (e) {}
-      try { renderReports(); } catch (e) {}
-      try { updateFloatingCartBar(); } catch (e) {}
-      try { updateAutoSyncUI(); } catch (e) {}
-      try { updateHeaderStockBellBadge(); } catch (e) {}
+      applyBestSellerColorTheme();
+      renderStoreCatalog();
+      renderSoftdrinksCatalog();
+      renderCigarettesCatalog();
+      renderGcashTab();
+      renderUtangTab();
+      renderReports();
+      updateHeaderStockBellBadge();
+      updateFloatingCartBar();
+      updateSyncStatusUI();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       checkDailySalesReset(false);
       renderAll();
-      setInterval(() => checkDailySalesReset(true), 60000);
-      if (autoSyncEnabled && getSyncCode()) {
-        pullFromCloud(false);
-      }
     });
   </script>
 </body>
